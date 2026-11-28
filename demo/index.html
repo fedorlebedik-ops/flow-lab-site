@@ -929,7 +929,7 @@ document.addEventListener('input',function(e){
 });
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='npName')npOk()});
 
-if(S.role)showApp();else $('#login').hidden=false;
+S.role=null;$('#login').hidden=false; /* по ссылке всегда начинаем со входа */
 $('#inBrand').textContent='Flow Lab × '+C.client+' · демо';
 function introOpen(){$('#intro').hidden=false;$('#intro').scrollTop=0}
 function introClose(){$('#intro').hidden=true;S.seen=1;save()}
