@@ -333,6 +333,36 @@ main{padding:64px 0 96px}
 .done{background:var(--soft);padding:22px 24px;margin-top:26px}
 .done b{display:block;font:400 20px/1.2 var(--head);text-transform:uppercase;margin-bottom:6px}
 
+/* вводный слайд */
+#intro{position:fixed;inset:0;z-index:70;background:var(--bg);overflow-y:auto;animation:fade .25s}
+#intro .wrap{max-width:1080px;padding-top:calc(48px + env(safe-area-inset-top));padding-bottom:calc(48px + env(safe-area-inset-bottom));position:relative}
+#intro .ix{position:absolute;right:var(--gut);top:calc(28px + env(safe-area-inset-top));font-size:40px;line-height:1;color:var(--ink2);padding:6px}
+#intro .ix:hover{color:var(--ink)}
+#intro h1{margin-top:14px}
+.flow{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:stretch;margin-top:48px}
+.flow .bx{border:1px solid var(--ink);padding:24px 24px 22px}
+.flow .bx.f{background:var(--ink);color:var(--on)}
+.flow .bx.f span{color:var(--on);opacity:.7}
+.flow .bx b{display:block;font:400 22px/1.15 var(--head);text-transform:uppercase;letter-spacing:.04em}
+.flow .bx span{display:block;color:var(--ink2);font-size:14px;margin-top:8px}
+.flow .ar{display:flex;align-items:center;justify-content:center;font:300 30px/1 var(--head);color:var(--ink2)}
+.what{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
+.what b{display:block;font:400 17px/1.2 var(--head);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.what p{margin:0;color:var(--ink2);font-size:15px}
+.try{display:flex;gap:40px;align-items:center;justify-content:space-between;margin-top:44px;background:var(--soft);padding:26px 30px;flex-wrap:wrap}
+.try ol{margin:0;padding:0;list-style:none;display:flex;gap:28px;flex-wrap:wrap;counter-reset:t}
+.try li{counter-increment:t;display:flex;gap:10px;align-items:baseline}
+.try li::before{content:counter(t);font:400 14px/1 var(--head);width:24px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--ink2);border-radius:50%;transform:translateY(-1px)}
+.howlnk{font-size:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:820px){
+  .flow{grid-template-columns:1fr;gap:0}
+  .flow .ar{height:40px;transform:rotate(90deg)}
+  .what{grid-template-columns:1fr;gap:22px}
+  .try{padding:22px 20px}
+  .try ol{flex-direction:column;gap:10px}
+  .try .btn{width:100%}
+  #intro .ix{top:calc(18px + env(safe-area-inset-top))}
+}
 #toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--on);padding:14px 22px;font-size:15px;z-index:60;max-width:calc(100% - 32px);text-align:center;animation:fade .2s}
 .pfoot{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-size:14px;color:var(--ink2)}
 .pfoot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -405,7 +435,7 @@ main{padding:64px 0 96px}
     </div>
     <div id="keyMsg" class="mute"></div>
   </div>
-  <div class="foot"><div class="wrap">Демо Flow Lab. Данные условные, ничего не уходит наружу. Ключи: GAP-350, BIM-350, ARCH-350.</div></div>
+  <div class="foot"><div class="wrap">Демо Flow Lab. Данные условные, ничего не уходит наружу. Ключи: GAP-350, BIM-350, ARCH-350. &nbsp;<button class="howlnk" data-intro-open>Как устроен пульт</button></div></div>
 </div>
 
 <div id="app" hidden>
@@ -427,9 +457,31 @@ main{padding:64px 0 96px}
     <button class="x" id="gHide">Скрыть</button>
   </div></div>
   <main><div class="wrap" id="view"></div></main>
-  <div class="pfoot"><div class="wrap"><span id="fTxt"></span><span><button id="swMob" class="mobonly">Сменить роль</button> &nbsp; <button id="resetBtn">Сбросить демо</button></span></div></div>
+  <div class="pfoot"><div class="wrap"><span id="fTxt"></span><span><button id="swMob" class="mobonly">Сменить роль</button> &nbsp; <button data-intro-open>Как устроен пульт</button> &nbsp; <button id="resetBtn">Сбросить демо</button></span></div></div>
 </div>
 
+<div id="intro" hidden role="dialog" aria-modal="true" aria-label="Как устроен пульт"><div class="wrap">
+  <button class="ix" data-intro-close aria-label="Закрыть">×</button>
+  <div class="cap" id="inBrand"></div>
+  <h1>Как устроен<br>пульт проекта</h1>
+  <p class="lead">Одно место, где живут стандарты и семейства проекта. Модель каждого в команде берёт их отсюда.</p>
+  <div class="flow">
+    <div class="bx"><b>Пульт</b><span>ГАП или BIM-менеджер меняет стандарты, параметры и семейства</span></div>
+    <div class="ar">→</div>
+    <div class="bx f"><b>Обновить проект</b><span>Одна кнопка в Revit. Видно, что придёт: было → станет</span></div>
+    <div class="ar">→</div>
+    <div class="bx"><b>Модель</b><span>У каждого в команде всё одинаково. Ручные правки не стираются</span></div>
+  </div>
+  <div class="what">
+    <div><b>Стандарты</b><p>Типы стен, полов, потолков и других категорий: цвет на планах, слои, толщины, класс КМ.</p></div>
+    <div><b>Параметры</b><p>Вписали значение один раз, и его получают все типы и семейства выбранных категорий.</p></div>
+    <div><b>Семейства</b><p>Новая версия в пульте приходит всем. Правка в модели остаётся у автора, пока ГАП не отправит её в пульт.</p></div>
+  </div>
+  <div class="try">
+    <ol><li>Войдите как ГАП</li><li>Поменяйте цвет любой стены</li><li>Нажмите «Обновить проект»</li></ol>
+    <button class="btn" data-intro-close>Попробовать</button>
+  </div>
+</div></div>
 <div id="layer"></div>
 <div id="toast" hidden></div>
 <input type="file" id="rfa" accept=".rfa" hidden>
@@ -494,7 +546,7 @@ function tryKey(){
 $('#keyGo').onclick=tryKey;$('#keyIn').onkeydown=function(e){if(e.key==='Enter')tryKey()};
 function logout(){S.role=null;save();closeLayer();$('#app').hidden=true;$('#login').hidden=false;$('#keyIn').value='';$('#keyMsg').textContent='';window.scrollTo(0,0)}
 $('#switchBtn').onclick=logout;$('#swMob').onclick=logout;
-$('#resetBtn').onclick=function(){var r=S.role,w=S.who;S=fresh();S.role=r;S.who=w;save();V.cat=null;render();toast('Демо сброшено к началу')};
+$('#resetBtn').onclick=function(){var r=S.role,w=S.who;S=fresh();S.role=r;S.who=w;S.seen=1;save();V.cat=null;render();toast('Демо сброшено к началу')};
 
 function showApp(){$('#login').hidden=true;$('#app').hidden=false;$('#hWho').textContent=S.who+(GAP()?' · правит':' · просмотр');render();window.scrollTo(0,0)}
 
@@ -878,6 +930,12 @@ document.addEventListener('input',function(e){
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='npName')npOk()});
 
 if(S.role)showApp();else $('#login').hidden=false;
+$('#inBrand').textContent='Flow Lab × '+C.client+' · демо';
+function introOpen(){$('#intro').hidden=false;$('#intro').scrollTop=0}
+function introClose(){$('#intro').hidden=true;S.seen=1;save()}
+document.addEventListener('click',function(e){if(e.target.closest('[data-intro-close]'))introClose();else if(e.target.closest('[data-intro-open]'))introOpen()},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#intro').hidden)introClose()});
+if(!S.seen)introOpen();
 })();
 </script>
 
