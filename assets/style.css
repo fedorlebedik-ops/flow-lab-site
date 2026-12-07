@@ -202,3 +202,9 @@ footer a:hover{color:var(--ink)}
 footer .fl{display:flex;gap:22px;flex-wrap:wrap}
 @media(max-width:900px){.founder{grid-template-columns:1fr}}
 @media(max-width:760px){.pains,.princ{grid-template-columns:1fr}.pains div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.bgx:before{-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.25));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.25));--bgop:.45}}
+
+.bgfull{overflow:visible}
+.bgfull:before{inset:auto;top:-16vh;right:-11vw;width:124vw;aspect-ratio:2688/1520;background-size:contain;background-position:right top;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,rgba(0,0,0,.4) 30%,#000 58%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,rgba(0,0,0,.4) 30%,#000 58%);mask-composite:intersect}
+.bgfull+.end{border-top-color:transparent}
+@media(max-width:760px){.bgfull:before{top:8vh;right:-100vw;width:240vw;--bgop:.4}}
+.bgfull li span,.bgfull li b{text-shadow:0 0 18px #000,0 0 6px #000}
