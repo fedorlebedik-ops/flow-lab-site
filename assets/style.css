@@ -210,7 +210,7 @@ footer .fl{display:flex;gap:22px;flex-wrap:wrap}
 .bgfull li span,.bgfull li b{text-shadow:0 0 18px #000,0 0 6px #000}
 
 .fhero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 max(5vw,16px) 14vh;overflow:hidden;border-top:1px solid var(--line)}
-.fimg{position:absolute;right:0;bottom:0;height:100%;width:min(62vw,1000px);object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 55%,transparent 98%),linear-gradient(90deg,transparent 0,#000 34%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 55%,transparent 98%),linear-gradient(90deg,transparent 0,#000 34%,#000 88%,transparent 100%);mask-composite:intersect}
+.fimg{position:absolute;right:0;bottom:0;height:100%;width:min(62vw,1000px);object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 50%,transparent 97%),linear-gradient(90deg,transparent 0,#000 42%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 50%,transparent 97%),linear-gradient(90deg,transparent 0,#000 42%);mask-composite:intersect}
 .ft{position:relative;z-index:1}
 .fname{font-weight:500;font-size:clamp(64px,10vw,168px);letter-spacing:-.055em;line-height:.9;margin:14px 0 0}
 .frole{color:var(--mute);font-size:clamp(18px,1.6vw,22px);margin-top:26px}
