@@ -1,978 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flow Lab (Флоу Лаб) — лаборатория автоматизации Revit для архитектурных бюро</title>
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
-<link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#17130F">
-<meta name="description" content="Flow Lab (Флоу Лаб) — лаборатория автоматизации Revit для архитектурных бюро: изучаем процесс команды, настраиваем кнопки под EIR девелопера и замеряем время до и после.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow Lab — стандарты, модели и проверка проекта в Revit</title>
+<meta name="description" content="Система Flow Lab для архитектурных бюро: база стандартов проекта на сайте, правки расходятся по всем моделям Revit, замечания из Pilot-BIM, проверка модели перед выдачей.">
 <link rel="canonical" href="https://flow-lab.pro/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:site_name" content="Flow Lab">
-<meta property="og:title" content="Flow Lab (Флоу Лаб) — лаборатория автоматизации Revit">
-<meta property="og:description" content="Рабочая документация в Revit на кнопках под EIR девелопера. Изучаем процесс команды, настраиваем кнопки под ваши правила, замеряем время до и после.">
-<meta property="og:url" content="https://flow-lab.pro/">
-<meta property="og:image" content="https://flow-lab.pro/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon-120.png" type="image/png" sizes="120x120">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&amp;display=swap">
-<style>
-body{margin:0;background:#EDE8E2;color:#1B1613;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-html{scroll-behavior:smooth}
-a{color:#B5401F}a:hover{color:#8E2F15}
-button,input{font-family:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #E8A06A;outline-offset:3px}
-.fs-glow{animation:fsBreath 9s ease-in-out infinite alternate}
-@keyframes fsBreath{from{transform:scale(1) translate(0,0);opacity:.92}to{transform:scale(1.12) translate(3%,-2%);opacity:1}}
-@media (prefers-reduced-motion:reduce){.fs-glow{animation:none}html{scroll-behavior:auto}}
-.lf-frame{height:780px}
-@media (max-width:600px){.lf-frame{height:960px}}
-/* лента Revit 2022 (светлая тема) */
-.rv-win{border-radius:10px;overflow:hidden;background:#F9F9F9;box-shadow:0 30px 80px -40px rgba(60,30,15,.45),0 0 0 1px rgba(27,22,19,.14);font-family:"Segoe UI",Tahoma,Arial,system-ui,sans-serif}
-.rv-title{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;background:#3B3F45;color:#E8E8E8;font-size:12px}
-.rv-logo{flex:none;width:20px;height:20px;border-radius:3px;background:#1B6FB6;color:#fff;font:700 13px/20px Arial,sans-serif;text-align:center}
-.rv-qat{flex:none;display:flex;gap:6px}.rv-qat i{width:12px;height:12px;border-radius:2px;background:#6A7079}
-.rv-tt{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:0 auto;padding-right:40px;opacity:.9}
-.rv-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.rv-tabs{display:flex;align-items:flex-end;min-width:max-content;height:26px;background:#E9E9E9;border-bottom:1px solid #C9C9C9;font-size:12px;color:#2B2B2B;padding-left:2px}
-.rv-tabs span{padding:4px 10px 5px;white-space:nowrap}
-.rv-tabs .rv-file{background:#1B6FB6;color:#fff;padding:4px 16px 5px;margin-right:2px}
-.rv-tabs .rv-on{background:#F9F9F9;border:1px solid #C9C9C9;border-bottom-color:#F9F9F9;margin-bottom:-1px;font-weight:600;color:#1B1613}
-.rv-ribbon{display:flex;min-width:max-content;background:#F9F9F9;border-bottom:1px solid #C9C9C9}
-.rv-panel{display:flex;flex-direction:column;border-right:1px solid #D4D4D4}
-.rv-body{flex:1;display:flex;align-items:stretch;gap:2px;padding:4px 4px 3px;min-height:88px}
-.rv-big{width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 3px 4px;border:1px solid transparent;border-radius:2px;background:transparent;color:#1E1E1E;font:400 12px/1.2 "Segoe UI",Tahoma,Arial,system-ui,sans-serif;text-align:center;cursor:pointer}
-.rv-big img{display:block;width:32px;height:32px}
-.rv-big:hover{background:#E5F1FB;border-color:#A8D2F2}
-.rv-big[aria-pressed="true"]{background:#CCE4F7;border-color:#6FB0E3}
-.rv-big:focus-visible{outline:1px dotted #1B6FB6;outline-offset:-3px}
-.rv-bigwrap{position:relative;display:flex}
-.rv-stack{display:flex;flex-direction:column;gap:1px;padding:1px 2px}
-.rv-small{display:flex;align-items:center;gap:6px;height:22px;padding:0 6px 0 3px;font:400 12px/1 "Segoe UI",Tahoma,Arial,system-ui,sans-serif;color:#1E1E1E;white-space:nowrap;border:1px solid transparent;border-radius:2px;background:transparent;cursor:pointer;text-align:left;width:100%}
-.rv-small img,.rv-mi img{width:16px;height:16px;flex:none}
-.rv-small:hover,.rv-mi:hover{background:#E5F1FB;border-color:#A8D2F2}
-.rv-small[aria-pressed="true"],.rv-mi[aria-pressed="true"]{background:#CCE4F7;border-color:#6FB0E3}
-.rv-small[aria-expanded="true"],.rv-big[aria-expanded="true"]{background:#CCE4F7;border-color:#6FB0E3}
-.rv-caret{font-size:9px;color:#555;margin-left:2px}
-.rv-big .rv-caret{margin:0;line-height:1}
-.rv-menu{position:absolute;top:100%;left:0;z-index:5;min-width:100%;display:flex;flex-direction:column;padding:3px;background:#FFFFFF;border:1px solid #A9A9A9;box-shadow:2px 3px 8px rgba(0,0,0,.18)}
-.rv-mi{display:flex;align-items:center;gap:8px;height:26px;padding:0 14px 0 6px;font:400 12px/1 "Segoe UI",Tahoma,Arial,system-ui,sans-serif;color:#1E1E1E;white-space:nowrap;border:1px solid transparent;border-radius:2px;background:transparent;cursor:pointer;text-align:left}
-.rv-out{display:flex;align-items:flex-start;gap:20px;padding:clamp(22px,3.6vw,40px);background:#EDE8E2;border-top:1px solid rgba(27,22,19,.1);font-family:'Onest',system-ui,sans-serif}
-.rv-out>img{flex:none;width:48px;height:48px}
-.rv-scroll{transition:padding-bottom .2s ease;background:#EDE8E2}
-.rv-ptitle{height:20px;display:flex;align-items:center;justify-content:center;padding:0 10px;background:#EBEBEB;border-top:1px solid #DADADA;font-size:11px;color:#3C3C3C;white-space:nowrap}
-/* тихие картинки под заголовками */
-.q-fig{margin:36px 0 0 76px;max-width:220px;display:flex;flex-direction:column;gap:10px}
-.q-img{overflow:hidden;border-radius:3px;aspect-ratio:4/5;background:#E4DDD5}
-.q-img img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(.95);opacity:.88;transform:scale(1.08)}
-.q-fig figcaption{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8C7F74}
-@supports (animation-timeline: view()){
-  .q-img img{animation:qPar linear both;animation-timeline:view()}
-  .q-fig{animation:qIn linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
-}
-@keyframes qPar{from{transform:translateY(-5%) scale(1.1)}to{transform:translateY(5%) scale(1.1)}}
-@keyframes qIn{from{opacity:.25}to{opacity:1}}
-.q-fig--aside{margin:22px 0 0;max-width:240px}
-.q-fig--proc{margin:0 0 0 auto;flex:none;width:220px;align-self:flex-start}
-.q-fig--card{position:absolute;right:clamp(28px,4vw,52px);top:50%;transform:translateY(-50%);margin:0;width:300px;max-width:none}
-.q-fig--card .q-img{aspect-ratio:3/2;background:#2A231E}
-.q-fig--card .q-img img{opacity:.8}
-@media (max-width:1100px){.q-fig--card{display:none}}
-@media (max-width:700px){.q-fig{display:none}}
-/* фон первого экрана: ролик, под ним постер */
-.hero-bg{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;max-height:100%;pointer-events:none;background:#1B1613 center/cover no-repeat}
-.hero-bg.is-still{background-image:url(video/flow_hero_full.jpg)}
-.hero-bg.is-still.no-vid .hero-vid{display:none}
-.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,22,19,.55) 0%,rgba(27,22,19,.25) 50%,rgba(27,22,19,0) 75%),linear-gradient(0deg,#1B1613 0%,rgba(27,22,19,.6) 18%,rgba(27,22,19,0) 45%)}
-header .fs-glow{opacity:.3}
-@media (max-width:700px){.hero-scrim{background:linear-gradient(0deg,#1B1613 0%,rgba(27,22,19,.7) 30%,rgba(27,22,19,.62) 100%)}}
-@media (prefers-reduced-motion:reduce){.hero-vid{display:none}.hero-bg{background-image:url(video/flow_hero_full.jpg)}}
-@media (prefers-reduced-motion:reduce){.q-img img,.q-fig{animation:none}}
-/* объём: список блоков */
-.pr-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
-.pr-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:20px 22px;border-radius:14px;background:#FBFAF7;box-shadow:0 0 0 1px rgba(27,22,19,.08);font-size:17px;line-height:1.35}
-.pr-plus{flex:none;font-weight:600;font-size:20px;line-height:1}
-.pr-name{flex:1 1 0;min-width:0}
-.pr-price{flex:1 1 100%;padding-left:24px;font-size:15px;font-weight:600}
-/* липкая кнопка: компактная, не закрывает текст */
-.cta-sticky{position:fixed;z-index:50;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 20px;border-radius:999px;
-  background:rgba(27,22,19,.92);color:#F4F4F0;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
-  box-shadow:0 10px 30px -12px rgba(27,22,19,.6),0 0 0 1px rgba(232,160,106,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:ctaIn .35s ease both}
-.cta-sticky span{color:#E8A06A;transition:transform .2s ease}
-.cta-sticky:hover{color:#F4F4F0;background:#1B1613}.cta-sticky:hover span{transform:translateX(3px)}
-@keyframes ctaIn{from{opacity:0;transform:translateY(8px)}}
-@media (max-width:600px){.cta-sticky{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));justify-content:center;height:48px}
-  footer{padding-bottom:72px}}
-@media (prefers-reduced-motion:reduce){.cta-sticky{animation:none}}
-/* ===== заставка Flow Lab (один показ, ~7,6 с) ===== */
-.fl-intro{position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:none;container-type:size;--ease:cubic-bezier(.45,.05,.35,1)}
-.fl-intro__paper{position:absolute;inset:0;background:#F4F4F0;animation:flFade 1.69s var(--ease) 5.26s both}
-.fl-intro__cloud{position:absolute;border-radius:50%;will-change:transform,opacity;background:radial-gradient(closest-side,rgba(244,244,240,1) 0%,rgba(244,244,240,.95) 40%,rgba(244,244,240,.6) 66%,rgba(244,244,240,0) 100%);animation:flDrift 2.44s var(--ease) 5.17s both}
-.fl-intro__in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7%;animation:flMist 1.79s var(--ease) 5.17s both}
-.fl-intro__h{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:#1B1613;font-size:clamp(40px,8.4cqw,104px);line-height:1.04;letter-spacing:-.005em;text-wrap:balance;animation:flIn 1.5s var(--ease) 1.41s both}
-.fl-intro__s{margin:.9em 0 0;font-family:Onest,system-ui,sans-serif;font-weight:400;color:#5E544D;font-size:clamp(15px,2.1cqw,24px);letter-spacing:.01em;animation:flIn 1.22s var(--ease) 3.67s both}
-.fl-intro__s b{font-weight:600;color:#B5401F}
-.fl-intro__skip{pointer-events:auto;position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font:500 13px Onest,system-ui,sans-serif;color:#5E544D;background:rgba(244,244,240,.7);border:1px solid #C9C4BE;border-radius:999px;padding:7px 15px;cursor:pointer;animation:flFade .94s var(--ease) 5.17s both}
-.fl-intro__skip:hover{color:#1B1613;border-color:#1B1613}
-.fl-intro.is-skip{animation:flFade .7s var(--ease) both}
-@keyframes flIn{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
-@keyframes flMist{from{opacity:1;filter:blur(0);transform:scale(1)}to{opacity:0;filter:blur(16px);transform:scale(1.06)}}
-@keyframes flDrift{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.35)}}
-@keyframes flFade{to{opacity:0;visibility:hidden}}
-/* верхнее меню (общее для всех страниц) */
-.fl-nav{position:relative;z-index:5;max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,48px);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.fl-logo{color:#F4F4F0;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
-.fl-links{display:flex;gap:26px;align-items:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.fl-links a{color:rgba(244,244,240,.78);text-decoration:none;white-space:nowrap}
-.fl-links a:hover,.fl-links a[aria-current="page"]{color:#F4F4F0}
-.fl-links a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#E8A06A}
-.fl-right{display:flex;align-items:center;gap:10px}
-.fl-call{color:#1B1613;background:#F4F4F0;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:13px 20px;border-radius:999px;white-space:nowrap}
-.fl-call:hover{color:#1B1613;background:#fff}
-.fl-menu-btn{display:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(244,244,240,.4);background:transparent;color:#F4F4F0;font:600 13px 'Onest',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.fl-menu{display:none;position:fixed;inset:0;z-index:900;background:#1B1613;color:#F4F4F0;overflow-y:auto;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(32px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;flex-direction:column;gap:28px}
-.fl-menu::before{content:"";position:absolute;left:-30%;bottom:-40%;width:120%;height:90%;border-radius:50%;background:radial-gradient(closest-side,rgba(240,120,47,.55),rgba(196,66,30,.2) 55%,rgba(27,22,19,0));pointer-events:none}
-html.fl-menu-open{overflow:hidden}
-html.fl-menu-open .fl-menu{display:flex}
-.fl-menu__top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.fl-menu__list{position:relative;display:flex;flex-direction:column;margin-top:12px}
-.fl-menu__list a{color:#F4F4F0;text-decoration:none;font-size:clamp(24px,7vw,34px);font-weight:600;text-transform:uppercase;letter-spacing:.01em;padding:14px 0;border-top:1px solid rgba(244,244,240,.18)}
-.fl-menu__list a[aria-current="page"]{color:#E8A06A}
-.fl-menu .fl-call{position:relative;align-self:flex-start;padding:16px 24px;font-size:14px}
-.fl-menu__note{position:relative;margin:auto 0 0;font-size:14px;color:rgba(244,244,240,.7)}
-@media (max-width:1100px){.fl-links{display:none}.fl-menu-btn{display:inline-flex;align-items:center}}
-@media (max-width:560px){.fl-nav .fl-call{display:none}}
-/* ===== v3: спокойная лента ===== */
-.v3-sec{max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,150px) clamp(16px,4vw,48px) 0;box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(32px,4vw,56px)}
-#faq.v3-sec{padding-bottom:clamp(90px,11vw,160px)}
-.v3-split{flex-direction:row;flex-wrap:wrap;gap:40px clamp(40px,6vw,96px)}
-.v3-split>.v3-side{flex:1 1 340px;min-width:0;display:flex;flex-direction:column}
-.v3-split>:not(.v3-side){flex:999 1 560px;min-width:0}
-.v3-h2{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.05;font-weight:600;font-style:italic;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
-.v3-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.v3-list li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 20px;padding:clamp(22px,2.6vw,32px) 0;border-top:1px solid rgba(27,22,19,.14)}
-.v3-list li:last-child{border-bottom:1px solid rgba(27,22,19,.14)}
-.v3-n{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(36px,4vw,52px);line-height:.9;color:#B5401F}
-.v3-list h3,.v3-steps h3{margin:0;font-size:clamp(21px,2.2vw,28px);font-weight:600;line-height:1.2}
-.v3-proof{margin:28px 0 0;padding-left:20px;border-left:2px solid #E8A06A;max-width:620px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(21px,2vw,26px);line-height:1.3;color:#1B1613}
-.v3-list p,.v3-steps p{margin:8px 0 0;max-width:560px;font-size:17px;line-height:1.6;color:#5E544D}
-.v3-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(24px,3vw,48px)}
-.v3-steps li{position:relative;padding-top:22px;border-top:1px solid rgba(27,22,19,.18);display:flex;flex-direction:column;gap:12px}
-.v3-steps li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:#B5401F}
-.v3-steps p{margin:0}
-.v3-more{align-self:flex-start;color:#1B1613;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-underline-offset:6px;text-decoration-color:rgba(181,64,31,.5)}
-.v3-more span{color:#B5401F}
-.v3-big{margin:0;max-width:760px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(26px,2.9vw,38px);line-height:1.28;color:#1B1613}
-.v3-note{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;padding-top:24px;border-top:1px solid rgba(27,22,19,.14)}
-.v3-note p{margin:0;flex:1 1 420px;min-width:0;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:#3A302A}
-.v3-note b{color:#B5401F;font-weight:600}
-.v3-note a{color:#1B1613;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-underline-offset:6px;text-decoration-color:rgba(181,64,31,.5);white-space:nowrap}
-.v3-note a span{color:#B5401F}
-.v3-fade-down{height:clamp(120px,14vw,220px);background:linear-gradient(180deg,#1B1613 0%,#2E2019 14%,#5A3F31 34%,#9C8676 60%,#D3C8BD 82%,#EDE8E2 100%);margin-top:-1px}
-.v3-fade-up{height:clamp(140px,16vw,240px);background:linear-gradient(0deg,#1B1613 0%,#2E2019 14%,#5A3F31 34%,#9C8676 60%,#D3C8BD 82%,#EDE8E2 100%);margin-bottom:-1px}
-#faq .q-fig,#what .q-fig{margin:36px 0 0 76px}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Flow Lab", "alternateName": ["Флоу Лаб", "Flow Lab — лаборатория автоматизации Revit"], "url": "https://flow-lab.pro/", "logo": "https://flow-lab.pro/icon-512.png", "description": "Лаборатория автоматизации рабочей документации в Revit для архитектурных бюро: кнопки под EIR девелопера, шаблон, BEP, сопровождение до сдачи.", "telephone": "+7 950 033-70-66", "areaServed": "RU", "founder": {"@type": "Person", "name": "Фёдор Лебедик"}, "sameAs": ["https://t.me/Flow_lab_pro"]}</script>
-<link rel="stylesheet" href="/fl-extra.css">
-<script src="/fl-extra.js" defer></script>
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Flow Lab — стандарты, модели и проверка проекта в Revit"><meta property="og:description" content="Система Flow Lab для архитектурных бюро: база стандартов проекта на сайте, правки расходятся по всем моделям Revit, замечания из Pilot-BIM, проверка модели перед выдачей.">
+<meta property="og:url" content="https://flow-lab.pro/"><meta property="og:image" content="https://flow-lab.pro/og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261207">
 </head>
 <body>
-<div id="app"></div>
-<template id="tpl">
+<nav class="nav ld" id="nav"><a class="logo" href="/">Flow Lab</a><a class="hide" href="/kak-rabotaem/">Как <i>это </i>работает</a><a class="hide" href="/pro-proekt/">О проекте</a><a class="in" href="/demo/">Войти</a></nav>
 
-<div style="background: #EDE8E2; color: #1B1613; font-family: 'Onest', system-ui, sans-serif; overflow-x: hidden; min-width: 0">
-
-<!-- ═══════════ HERO ═══════════ -->
-<header style="position: relative; overflow: hidden; background: #1B1613; color: #F4F4F0">
-  <div class="hero-bg" aria-hidden="true">
-    <video class="hero-vid" autoplay muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1">
-      <source src="video/flow_hero_full.webm" type="video/webm">
-      <source src="video/flow_hero_full.mp4" type="video/mp4">
-    </video>
-    <div class="hero-scrim"></div>
+<section class="hwrap" id="hwrap">
+ <header class="hero" id="hero">
+  <div class="pic"><img id="hand" src="/assets/img/hand.jpg" alt="Рука, к которой стекаются курсоры"><canvas id="swarm"></canvas></div>
+  <div class="t">
+   <h1 class="ld" style="animation-delay:.5s">Стандарты, модели и проверка проекта в одной системе</h1>
+   <p class="lead ld" style="animation-delay:.8s">Для бюро, которые проектируют в Revit.</p>
+   <div class="ld" style="animation-delay:1s"><a class="btn" href="#contact">Обсудить внедрение</a></div>
   </div>
-  <div class="fs-glow" aria-hidden="true" style="position: absolute; left: -18%; bottom: -55%; width: 95%; height: 140%; border-radius: 50%; background: radial-gradient(closest-side, #F0782F 0%, #C4421E 32%, rgba(140,40,14,0.55) 60%, rgba(27,22,19,0) 100%); filter: blur(10px); pointer-events: none"></div>
-  <div class="fs-glow" aria-hidden="true" style="position: absolute; right: -20%; top: -40%; width: 60%; height: 90%; border-radius: 50%; background: radial-gradient(closest-side, rgba(232,160,106,0.35) 0%, rgba(196,66,30,0.18) 45%, rgba(27,22,19,0) 100%); pointer-events: none"></div>
-
-  <nav class="fl-nav" aria-label="Главное меню">
-    <a class="fl-logo" href="#top">Flow&#160;Lab</a>
-    <div class="fl-links"><a href="#buttons">Что автоматизируем</a><a href="/kak-rabotaem/">Как мы работаем</a><a href="#price">Стоимость</a><a href="#faq">Вопросы</a><a href="/kontakty/">Контакты</a><a href="/pro-proekt/">Про проект</a></div>
-    <div class="fl-right"><a class="fl-call" href="#form">Записаться на&#160;созвон</a><button type="button" class="fl-menu-btn" data-fl-menu="open" aria-controls="fl-menu" aria-expanded="false">Меню</button></div>
-  </nav>
-
-  <div id="top" style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(48px, 9vw, 120px) clamp(16px, 4vw, 48px) clamp(64px, 10vw, 140px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
-    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-      <p style="margin: 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8A06A">[ лаборатория автоматизации рабочей документации в&#160;Revit ]</p>
-      <h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 6.6vw, 92px); line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase">Автоматизируем Revit под задачи бюро, чтобы архитектор занимался проектом</h1>
-      <p style="margin: 0; max-width: 640px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.22; color: #F1D9C4">Начнём с&#160;пилота на&#160;одном объекте, чтобы вы увидели результат на&#160;своей модели.</p>
-
-      <div style="display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 4px">
-        <a href="#form" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px; border-radius: 999px; background: #E8A06A; color: #1B1613; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase">Записаться на созвон <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-
-  </div>
-</header>
-
-<!-- ═══════════ ПЕРЕХОД ИЗ ТЁМНОГО ═══════════ -->
-<div class="v3-fade-down" aria-hidden="true"></div>
-
-<!-- ═══════════ ЧТО МЫ ДЕЛАЕМ ═══════════ -->
-<section id="what" aria-labelledby="what-h" class="v3-sec v3-split">
-  <div class="v3-side">
-    <div style="display: flex; align-items: flex-start; gap: 20px">
-      <span aria-hidden="true" style="flex: none; width: 56px; height: 1px; background: #1B1613; margin-top: 0.62em"></span>
-      <h2 id="what-h" class="v3-h2">Что мы делаем</h2>
-    </div>
-    <figure class="q-fig" aria-hidden="true"><div class="q-img"><img src="img/quiet_plan.jpg" alt="" loading="lazy" decoding="async" width="720" height="900"></div></figure>
-  </div>
-  <div>
-  <ol class="v3-list">
-    <li><span class="v3-n" aria-hidden="true">01</span><div><h3>Требования заказчика сразу заложены в&#160;модель.</h3></div></li>
-    <li><span class="v3-n" aria-hidden="true">02</span><div><h3>Наполнение модели типами и&#160;семействами делается кнопками.</h3></div></li>
-    <li><span class="v3-n" aria-hidden="true">03</span><div><h3>Единое управление всеми моделями одного объекта.</h3><p>Обновление у&#160;всей команды одной кнопкой.</p></div></li>
-  </ol>
-  <p class="v3-proof">Более 60 автоматизаций уже работают на&#160;большом жилом объекте из&#160;нескольких корпусов.</p>
-  </div>
+  <div class="corner ld" style="animation-delay:2.6s">Revit 2021–2026<br>Интеграция с Pilot-BIM</div>
+ </header>
 </section>
 
-<!-- ═══════════ ЛЕНТА REVIT ═══════════ -->
-<section id="buttons" aria-labelledby="rib-h" style="max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 110px) clamp(16px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
-  <div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; justify-content: space-between">
-    <div style="display: flex; align-items: center; gap: 20px">
-      <span aria-hidden="true" style="flex: none; width: 56px; height: 1px; background: #1B1613"></span>
-      <h2 id="rib-h" style="margin: 0; font-size: clamp(24px, 2.8vw, 34px); font-weight: 600; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em">Вкладка Flow в&#160;вашем Revit</h2>
-    </div>
-    <p style="margin: 0; max-width: 520px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.25; color: #5E544D">Пример из&#160;нашей работы. Нажмите на&#160;кнопку.</p>
+<section class="words" id="words">
+ <div class="stick">
+  <ul class="wl">
+   <li><span class="cube"><b>Стандарты</b><i>Стандарты</i></span><span class="d">Типы, цвета и марки раздела на сайте. У каждого свой вход.</span></li>
+   <li><span class="cube"><b>Модели</b><i>Модели</i></span><span class="d">ГАП меняет тип стены. Получают все модели.</span></li>
+   <li><span class="cube"><b>Замечания</b><i>Замечания</i></span><span class="d">Приходят из Pilot-BIM сразу к исполнителю.</span></li>
+   <li><span class="cube"><b>Проверка</b><i>Проверка</i></span><span class="d">Модель проверена по правилам заказчика до выдачи.</span></li>
+   <li><span class="cube"><b>Плагины</b><i>Плагины</i></span><span class="d">Авторские кнопки под ваш раздел. По желанию.</span></li>
+  </ul>
+  <div class="deck">
+   <div class="cards" id="cards">
+    <img src="/assets/img/s_std.jpg" alt="Карточка типа стены в базе">
+    <img src="/assets/img/s_models.jpg" alt="Список моделей проекта с версией базы">
+    <img src="/assets/img/s_pilot.jpg" alt="Замечания из Pilot-BIM с исполнителями">
+    <img src="/assets/img/s_check.jpg" alt="Проверка модели перед выдачей">
+    <img src="/assets/img/s_plug.jpg" alt="Вкладка Flow Lab в Revit">
+   </div>
+   <div class="caps" id="caps">
+    <p class="on">ГАП открыл стены, поменял цвет и описание. Правка подписана.</p>
+    <p>Правка разошлась по проекту: пять моделей из пяти.</p>
+    <p>Замечания с автором и разделом, сразу у исполнителя.</p>
+    <p>Что можно исправить без человека, система исправляет сама.</p>
+    <p>Отделка, развёртки, ведомости. До четырёх кнопок на раздел, по желанию.</p>
+   </div>
+   <div class="prog" id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   </div>
-
-  <!-- макет окна: Revit 2022, светлая тема; вкладка Flow -->
-  <div class="rv-win">
-    <div class="rv-title">
-      <span class="rv-logo" aria-hidden="true">R</span>
-      <span class="rv-qat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="rv-tt">Autodesk Revit 2022 · Демо-модель.rvt · План этажа: 3 этаж</span>
-    </div>
-    <div class="rv-scroll" style="padding-bottom: {{rvPad}}">
-      <div class="rv-tabs" aria-hidden="true">
-        <span class="rv-file">Файл</span>
-        <sc-for list="{{rvTabs}}" as="t"><span>{{t}}</span></sc-for>
-        <span class="rv-on">Flow</span>
-      </div>
-      <div class="rv-ribbon" role="toolbar" aria-label="Вкладка Flow">
-        <sc-for list="{{rvPanels}}" as="pn">
-          <div class="rv-panel">
-            <div class="rv-body">
-              <sc-for list="{{pn.cols}}" as="c">
-                <sc-if value="{{c.isBig}}">
-                  <div class="rv-bigwrap">
-                    <button type="button" class="rv-big" onClick="{{c.b.pick}}" aria-pressed="{{c.b.pressed}}" aria-expanded="{{c.b.expanded}}">
-                      <img src="{{c.b.img}}" width="32" height="32" alt="">
-                      <span>{{c.b.label}}</span>
-                      <sc-if value="{{c.b.isDrop}}"><span class="rv-caret" aria-hidden="true">▾</span></sc-if>
-                    </button>
-                    <sc-if value="{{c.b.open}}">
-                      <div class="rv-menu" role="menu">
-                        <sc-for list="{{c.b.items}}" as="it">
-                          <button type="button" role="menuitem" class="rv-mi" onClick="{{it.pick}}" aria-pressed="{{it.pressed}}"><img src="{{it.img}}" width="16" height="16" alt="">{{it.label}}</button>
-                        </sc-for>
-                      </div>
-                    </sc-if>
-                  </div>
-                </sc-if>
-                <sc-if value="{{c.isStack}}">
-                  <div class="rv-stack">
-                    <sc-for list="{{c.items}}" as="m">
-                      <div class="rv-bigwrap">
-                        <button type="button" class="rv-small" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" aria-expanded="{{m.expanded}}"><img src="{{m.img}}" width="16" height="16" alt="">{{m.label}}<sc-if value="{{m.isDrop}}"><span class="rv-caret" aria-hidden="true">▾</span></sc-if></button>
-                        <sc-if value="{{m.open}}">
-                          <div class="rv-menu" role="menu">
-                            <sc-for list="{{m.items}}" as="it">
-                              <button type="button" role="menuitem" class="rv-mi" onClick="{{it.pick}}" aria-pressed="{{it.pressed}}"><img src="{{it.img}}" width="16" height="16" alt="">{{it.label}}</button>
-                            </sc-for>
-                          </div>
-                        </sc-if>
-                      </div>
-                    </sc-for>
-                  </div>
-                </sc-if>
-              </sc-for>
-            </div>
-            <div class="rv-ptitle">{{pn.title}}</div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-
-    <!-- результат нажатия -->
-    <div class="rv-out" aria-live="polite">
-      <img src="{{rvCur.img}}" width="48" height="48" alt="">
-      <div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
-        <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: {{accent}}">{{rvCur.panel}}</p>
-        <h3 style="margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; line-height: 1.15">{{rvCur.label}}</h3>
-        <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; color: #1B1613">{{rvCur.phrase}}</p>
-      </div>
-    </div>
-  </div>
-  <div class="v3-note">
-    <p><b>Ваши кнопки будут другими.</b> Пишем их под&#160;ваш проект и&#160;задачи вашей команды.</p>
-    <a href="#form">Разобрать мой проект <span aria-hidden="true">→</span></a>
-  </div>
+ </div>
 </section>
 
-<!-- ═══════════ КАК НАЧИНАЕМ ═══════════ -->
-<section id="start" aria-labelledby="start-h" class="v3-sec">
-  <div style="display: flex; align-items: flex-start; gap: 20px">
-      <span aria-hidden="true" style="flex: none; width: 56px; height: 1px; background: #1B1613; margin-top: 0.62em"></span>
-      <h2 id="start-h" class="v3-h2">Как начинаем</h2>
-    </div>
-  <ol class="v3-steps">
-    <li><span class="v3-n" aria-hidden="true">01</span><h3>Созвон.</h3><p>Разбираем ваш EIR и&#160;задачи команды.</p></li>
-    <li><span class="v3-n" aria-hidden="true">02</span><h3>Пилот.</h3><p>Кнопки на&#160;одном этаже вашей модели.</p></li>
-    <li><span class="v3-n" aria-hidden="true">03</span><h3>Весь проект.</h3><p>Кнопки на&#160;все планы и&#160;ведение до&#160;сдачи.</p></li>
-  </ol>
-  <a class="v3-more" href="/kak-rabotaem/">Подробнее о&#160;том, как мы работаем <span aria-hidden="true">→</span></a>
+<section class="band" id="team">
+ <p class="kick">Команда</p>
+ <h2>Что получает каждый в команде</h2>
+ <div class="rgrid">
+  <article class="role rv"><div class="rimg"><img src="/assets/img/r_gap.jpg" alt="" loading="lazy"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#f2f2f0" stroke="#000" stroke-width="1.4"/></svg><em style="background:#f2f2f0">ГАП</em></div></div><h3>ГАП</h3><p>Меняет стандарт сам, в браузере. Без BIM-отдела и без Revit.</p></article>
+  <article class="role rv"><div class="rimg"><img src="/assets/img/r_arch.jpg" alt="" loading="lazy"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#c9c3b5" stroke="#000" stroke-width="1.4"/></svg><em style="background:#c9c3b5">Архитектор</em></div></div><h3>Архитектор</h3><p>Не ищет актуальные типы. Нажал «Получить из базы», и модель как в стандарте.</p></article>
+  <article class="role rv"><div class="rimg"><img src="/assets/img/r_bim.jpg" alt="" loading="lazy"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#9aa59c" stroke="#000" stroke-width="1.4"/></svg><em style="background:#9aa59c">BIM-менеджер</em></div></div><h3>BIM-менеджер</h3><p>Не правит каждую модель руками. Проверка перед выдачей, исправления кнопкой.</p></article>
+ </div>
 </section>
 
-<!-- ═══════════ СТОИМОСТЬ ═══════════ -->
-<section id="price" aria-labelledby="price-h" class="v3-sec v3-split">
-  <div class="v3-side"><div style="display: flex; align-items: flex-start; gap: 20px">
-      <span aria-hidden="true" style="flex: none; width: 56px; height: 1px; background: #1B1613; margin-top: 0.62em"></span>
-      <h2 id="price-h" class="v3-h2">Стоимость</h2>
-    </div></div>
-  <p class="v3-big">Цену называем после разбора EIR, ТЗ и&#160;модели АР. Она складывается из&#160;шаблона, BEP, кнопок, пилота и&#160;ведения. Тиражируемые этажи бесплатно.</p>
+<section class="band" style="padding-top:0">
+ <p class="kick">Интеграции</p>
+ <h2>Работает там, где вы уже работаете</h2>
+ <div class="ints">
+  <div><b>Revit 2021–2026</b><span>Две кнопки во вкладке: получить из базы и внести в базу.</span></div>
+  <div><b>Pilot-BIM</b><span>Замечания заказчика попадают в систему с автором и разделом.</span></div>
+  <div><b>Ваша СОД</b><span>Если у вас другая среда общих данных, подключим её.</span></div>
+ </div>
 </section>
 
-<!-- ═══════════ FAQ ═══════════ -->
-<section id="faq" aria-labelledby="faq-h" class="v3-sec v3-split">
-  <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column">
-    <div style="display: flex; align-items: flex-start; gap: 20px">
-    <span aria-hidden="true" style="flex: none; width: 56px; height: 1px; background: #1B1613; margin-top: 18px"></span>
-    <h2 id="faq-h" style="margin: 0; font-size: clamp(24px, 2.8vw, 34px); font-weight: 600; font-style: italic; text-transform: uppercase; letter-spacing: 0.02em">Частые вопросы</h2>
-    </div>
-    <figure class="q-fig" aria-hidden="true"><div class="q-img"><img src="img/quiet_desk.jpg" alt="" loading="lazy" decoding="async" width="720" height="900"></div></figure>
-  </div>
-  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
-    <sc-for list="{{faq}}" as="q" hint-placeholder-count="7">
-      <div style="border-top: 1px solid rgba(27,22,19,0.16)">
-        <button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; min-height: 64px; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; border: 0; background: transparent; color: #1B1613; text-align: left; font-size: clamp(17px, 1.6vw, 19px); font-weight: 500; cursor: pointer">
-          <span>{{q.q}}</span>
-          <span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(27,22,19,0.2); color: {{accent}}; font-size: 20px; line-height: 1">{{q.sign}}</span>
-        </button>
-        <sc-if value="{{q.open}}" hint-placeholder-val="{{false}}">
-          <p style="margin: 0; padding: 0 56px 22px 0; font-size: 16px; line-height: 1.6; color: #5E544D">{{q.a}}</p>
-        </sc-if>
-      </div>
-    </sc-for>
-  </div>
+<section class="band flow bgx" style="--bgimg:url(/assets/img/bg_slabs2.jpg);--bgop:.5">
+ <p class="kick">Как начинаем</p>
+ <h2>Месяц на одном проекте</h2>
+ <ol>
+  <li><b>Разбор</b><span>Исходные и требования заказчика разбираем за сутки.</span></li>
+  <li><b>Внедрение</b><span>Собираем базу, учим команду, ведём проект вместе.</span></li>
+  <li><b>Подписка</b><span>Со второго месяца. Новые проекты подключаем в той же системе.</span></li>
+ </ol>
+ <p class="note">Цены в коммерческом предложении. <a href="/kak-rabotaem/">Подробно, как это работает</a></p>
 </section>
-
-<div class="v3-fade-up" aria-hidden="true"></div>
-
-<!-- ═══════════ ФОРМА ═══════════ -->
-<section id="form" aria-labelledby="form-h" style="position: relative; overflow: hidden; background: #1B1613; color: #F4F4F0">
-  <div class="fs-glow" aria-hidden="true" style="position: absolute; left: -25%; top: 10%; width: 90%; height: 120%; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,120,47,0.75) 0%, rgba(196,66,30,0.38) 45%, rgba(27,22,19,0) 100%)"></div>
-  <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(16px, 4vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 64px">
-    <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px">
-      <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8A06A">Консультация · 30 минут</p>
-      <h2 id="form-h" style="margin: 0; font-size: clamp(32px, 4.4vw, 58px); font-weight: 600; line-height: 1; text-transform: uppercase">Записаться на&#160;созвон</h2>
-      <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 26px; line-height: 1.25; color: #F1D9C4">Разберём ваш EIR и&#160;покажем, какие операции стоит отдать кнопкам в&#160;первую очередь.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px">
-        <a href="https://t.me/F_Lebedik" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #F4F4F0; color: #1B1613; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7L23 4.9c.2-1-.6-1.8-1.5-1.4Z" fill="#1B1613"/><path d="m8 14 9.5-6.5" stroke="#F4F4F0" stroke-width="1.6" stroke-linecap="round"/></svg>Написать в&#160;Telegram</a>
-        <span style="font-size: 15px; color: rgba(244,244,240,0.85); user-select: all">+7 950 033-70-66</span>
-      </div>
-    </div>
-
-    <div style="flex: 999 1 520px; min-width: 0; border-radius: 18px; background: #F4F4F0; color: #1B1613; padding: clamp(22px, 3.4vw, 40px); box-shadow: 0 40px 90px -40px rgba(0,0,0,0.6)">
-      <sc-if value="{{formOpen}}" hint-placeholder-val="{{true}}">
-        <form novalidate onSubmit="{{formSubmit}}" style="margin: 0; display: flex; flex-direction: column; gap: 20px">
-          <p style="margin: 0; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600">Оставьте контакт, мы&#160;перезвоним</p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5E544D">Имя *
-              <input type="text" name="name" autocomplete="name" required value="{{f.name}}" onChange="{{on_name}}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(27,22,19,0.24); background: #FFFFFF; color: #1B1613; font-size: 16px">
-            </label>
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5E544D">Телефон *
-              <input type="tel" name="phone" autocomplete="tel" required placeholder="+7 ___ ___-__-__" value="{{f.phone}}" onChange="{{on_phone}}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(27,22,19,0.24); background: #FFFFFF; color: #1B1613; font-size: 16px">
-            </label>
-          </div>
-          <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
-            <legend style="padding: 0; margin-bottom: 8px; font-size: 13px; color: #5E544D">Где удобнее связаться</legend>
-            <div role="radiogroup" style="display: flex; flex-wrap: wrap; gap: 10px">
-              <sc-for list="{{vias}}" as="v" hint-placeholder-count="3">
-                <button type="button" role="radio" aria-checked="{{v.pressed}}" onClick="{{v.pick}}" style="min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid {{v.border}}; background: {{v.bg}}; color: {{v.fg}}; font-size: 15px; cursor: pointer">{{v.label}}</button>
-              </sc-for>
-            </div>
-          </fieldset>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5E544D"><span>Email <span style="opacity: 0.7">· необязательно</span></span>
-              <input type="email" name="email" autocomplete="email" placeholder="name@buro.ru" value="{{f.email}}" onChange="{{on_email}}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(27,22,19,0.24); background: #FFFFFF; color: #1B1613; font-size: 16px">
-            </label>
-            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5E544D"><span>Что хотите ускорить <span style="opacity: 0.7">· необязательно</span></span>
-              <input type="text" name="req" placeholder="например, развёртки и ведомости" value="{{f.req}}" onChange="{{on_req}}" style="min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(27,22,19,0.24); background: #FFFFFF; color: #1B1613; font-size: 16px">
-            </label>
-          </div>
-          <label style="display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.45; color: #5E544D; cursor: pointer">
-            <input type="checkbox" name="consent" required checked="{{f.consent}}" onChange="{{onConsent}}" style="width: 22px; height: 22px; margin: 0; flex: none; accent-color: #B5401F">
-            <span>Согласен на&#160;обработку персональных данных по&#160;<a href="/privacy/" style="color: #B5401F">политике конфиденциальности</a> *</span>
-          </label>
-          <sc-if value="{{formError}}" hint-placeholder-val="{{false}}">
-            <p role="alert" style="margin: 0; font-size: 14px; color: #A3361A">{{formErrorText}}</p>
-          </sc-if>
-          <button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 0; background: #1B1613; color: #F4F4F0; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; cursor: pointer">Записаться →</button>
-        </form>
-      </sc-if>
-
-      <sc-if value="{{formDone}}" hint-placeholder-val="{{false}}">
-        <div role="status" style="display: flex; flex-direction: column; gap: 18px">
-          <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.1; color: #B5401F">{{f.name}}, спасибо</p>
-          <p style="margin: 0; font-size: 17px; line-height: 1.55">Если удобнее, напишите Фёдору в&#160;Telegram или позвоните, он&#160;ответит сам.</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px">
-            <a href="https://t.me/F_Lebedik" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #1B1613; color: #F4F4F0; text-decoration: none; font-weight: 600; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.7L23 4.9c.2-1-.6-1.8-1.5-1.4Z" fill="#F4F4F0"/></svg>Telegram @F_Lebedik</a>
-            <a href="tel:+79500337066" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(27,22,19,0.24); color: #1B1613; text-decoration: none; font-weight: 600; font-size: 15px">Позвонить +7&#160;950&#160;033-70-66</a>
-          </div>
-          <button type="button" onClick="{{formEdit}}" style="align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #5E544D; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">← Вернуться к&#160;форме</button>
-        </div>
-      </sc-if>
-
-      <sc-if value="{{formIframe}}" hint-placeholder-val="{{false}}">
-        <div style="display: flex; flex-direction: column; gap: 14px">
-          <p style="margin: 0; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600">Оставьте контакт, мы&#160;перезвоним</p>
-          <iframe class="lf-frame" src="{{leadUrl}}" name="ya-form-6aeb5a90c45c07e917e41cd0" title="Заявка на созвон" loading="lazy" scrolling="no" style="display: block; width: 100%; border: 0; background: transparent; {{frameStyle}}"></iframe>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5E544D">Не&#160;грузится форма? Напишите в&#160;<a href="https://t.me/F_Lebedik" target="_blank" rel="noopener" style="color: #B5401F">Telegram @F_Lebedik</a> или позвоните +7&#160;950&#160;033-70-66.</p>
-        </div>
-      </sc-if>
-    </div>
+<section class="band end" id="contact">
+ <div>
+  <h2>Обсудить внедрение</h2>
+  <p class="lead">Расскажите про проект. Ответим в течение рабочего дня.</p>
+ </div>
+ <div>
+  <form id="lead" novalidate>
+   <div class="f2">
+    <label for="f-name">Имя<input id="f-name" name="name" autocomplete="name" required></label>
+    <label for="f-firm">Бюро<input id="f-firm" name="firm" autocomplete="organization"></label>
+   </div>
+   <label for="f-contact">Телефон или почта<input id="f-contact" name="contact" required></label>
+   <label for="f-msg">Проект<textarea id="f-msg" name="msg" placeholder="Раздел, стадия, есть ли требования заказчика"></textarea></label>
+   <label class="cons" for="f-ok"><input type="checkbox" id="f-ok"> <span>Согласен на обработку персональных данных по <a href="/privacy/">политике</a></span></label>
+   <button class="btn" type="submit">Отправить заявку</button>
+   <p id="fmsg"></p>
+  </form>
+  <div class="done" id="done">
+   <h3>Заявка готова</h3>
+   <p>Отправьте её письмом или в Telegram, удобным вам способом.</p>
+   <div class="row"><a class="btn" id="mailGo" href="mailto:fedor@flow-lab.pro">Отправить письмом</a><a class="btn ghost" href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Написать в Telegram</a><button class="btn ghost" id="copyGo" type="button">Скопировать текст</button></div>
   </div>
+ </div>
 </section>
-
-<!-- ═══════════ ФИНАЛ ═══════════ -->
-<footer style="position: relative; overflow: hidden; background: #1B1613; color: #F4F4F0">
-  <div class="fs-glow" aria-hidden="true" style="position: absolute; left: 10%; top: 20%; width: 110%; height: 140%; border-radius: 50%; background: radial-gradient(closest-side, #F0782F 0%, #C4421E 30%, rgba(120,34,12,0.5) 58%, rgba(27,22,19,0) 100%); filter: blur(12px)"></div>
-  <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(90px, 14vw, 200px) clamp(16px, 4vw, 48px) 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(60px, 9vw, 120px)">
-    <div style="display: flex; flex-direction: column; gap: 18px">
-      <p style="margin: 0; font-size: 14px; letter-spacing: 0.24em; text-transform: uppercase">Flow Lab <span style="opacity: 0.6">·</span> Флоу Лаб</p>
-      <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(46px, 8.4vw, 120px); line-height: 0.95">Чувствуете, как свободно?</p>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between">
-      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">
-        <a href="#form" style="color: #F4F4F0; text-underline-offset: 6px">→ Записаться на&#160;созвон</a>
-        <a href="https://t.me/F_Lebedik" target="_blank" rel="noopener" style="color: #F4F4F0; text-underline-offset: 6px">→ Telegram @F_Lebedik</a>
-        <span style="color: #F4F4F0; user-select: all">→ +7 950 033-70-66</span>
-        <span style="color: #F4F4F0; user-select: all; text-transform: none; letter-spacing: 0.02em">→ fedorlebedik2@mail.ru</span>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; color: rgba(244,244,240,0.72); max-width: 420px">
-        <span>ИП Лебедик Фёдор Михайлович, ИНН&#160;693500325895, ОГРНИП&#160;325508100024836</span>
-        <a id="policy" href="/privacy/" style="color: rgba(244,244,240,0.85)">Политика обработки персональных данных</a>
-        <span>Москва, 2026</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<div id="fl-menu" class="fl-menu" role="dialog" aria-modal="true" aria-label="Меню">
-  <div class="fl-menu__top"><a class="fl-logo" href="#top" data-fl-menu="close">Flow&#160;Lab</a><button type="button" class="fl-menu-btn" style="display:inline-flex;align-items:center" data-fl-menu="close">Закрыть</button></div>
-  <div class="fl-menu__list"><a href="#buttons" data-fl-menu="close">Что автоматизируем</a><a href="/kak-rabotaem/" data-fl-menu="close">Как мы работаем</a><a href="#price" data-fl-menu="close">Стоимость</a><a href="#faq" data-fl-menu="close">Вопросы</a><a href="/kontakty/" data-fl-menu="close">Контакты</a><a href="/pro-proekt/" data-fl-menu="close">Про проект</a></div>
-  <a class="fl-call" href="#form" data-fl-menu="close">Записаться на&#160;созвон →</a>
-  <p class="fl-menu__note">Telegram @F_Lebedik · +7&#160;950&#160;033-70-66</p>
-</div>
-
-<!-- липкая кнопка -->
-<sc-if value="{{stickyOn}}" hint-placeholder-val="{{false}}">
-  <a href="#form" class="cta-sticky">Записаться на&#160;созвон <span aria-hidden="true">→</span></a>
-</sc-if>
-
-</div>
-</template>
-<script>
-/* Мини-движок шаблона: {{путь}}, <sc-for list as>, <sc-if value>, onClick/onChange. Без внешних зависимостей. */
-(function(){
-  function look(scope, expr){
-    expr = expr.trim();
-    if (expr === 'true') return true; if (expr === 'false') return false;
-    if (/^-?\d+(\.\d+)?$/.test(expr)) return +expr;
-    var parts = expr.split('.'), v = scope;
-    for (var i = 0; i < parts.length; i++){ if (v == null) return undefined; v = v[parts[i]]; }
-    return v;
-  }
-  var RE = /\{\{([^}]*)\}\}/g;
-  function interp(str, scope){
-    var m = str.match(/^\{\{([^}]*)\}\}$/);
-    if (m) return look(scope, m[1]);
-    return str.replace(RE, function(_, e){ var v = look(scope, e); return v == null ? '' : String(v); });
-  }
-  // строит "виртуальные" узлы из шаблона
-  function build(node, scope, out){
-    if (node.nodeType === 3){ out.push({t: '#', v: interp(node.nodeValue, scope)}); return; }
-    if (node.nodeType !== 1) return;
-    var tag = node.tagName.toLowerCase();
-    if (tag === 'sc-for'){
-      var list = look(scope, node.getAttribute('list').replace(/[{}]/g, '')) || [], as = node.getAttribute('as');
-      list.forEach(function(item){ var s = Object.create(scope); s[as] = item; kids(node, s, out); });
-      return;
-    }
-    if (tag === 'sc-if'){ if (interp(node.getAttribute('value'), scope)) kids(node, scope, out); return; }
-    var v = {t: tag, a: {}, on: {}, p: {}, c: []};
-    for (var i = 0; i < node.attributes.length; i++){
-      var at = node.attributes[i], n = at.name;
-      if (n.indexOf('hint-') === 0) continue;
-      var val = interp(at.value, scope);
-      if (n === 'onclick') v.on.click = val;
-      else if (n === 'onchange') v.on.change = val;
-      else if (n === 'onsubmit') v.on.submit = val;
-      else if (n === 'checked') v.p.checked = !!val;
-      else if (n === 'value' && (tag === 'input' || tag === 'textarea')) v.p.value = val == null ? '' : String(val);
-      else if (val === false || val == null) continue;
-      else v.a[n] = val === true ? (n.indexOf('aria-') === 0 ? 'true' : '') : String(val);
-    }
-    if (tag === 'textarea'){ var txt = ''; node.childNodes.forEach(function(c){ if (c.nodeType === 3) txt += interp(c.nodeValue, scope); }); v.p.value = txt; }
-    else kids(node, scope, v.c);
-    out.push(v);
-  }
-  function kids(node, scope, out){ var src = node.content || node; for (var c = src.firstChild; c; c = c.nextSibling) build(c, scope, out); }
-  function create(v){
-    if (v.t === '#') return document.createTextNode(v.v);
-    var el = /^(svg|path|circle|rect|line|polyline|polygon|g|defs|lineargradient|radialgradient|stop|text|tspan|ellipse|use)$/.test(v.t) || v.svg
-      ? document.createElementNS('http://www.w3.org/2000/svg', v.t) : document.createElement(v.t);
-    patchEl(el, v); return el;
-  }
-  function patchEl(el, v){
-    var a = v.a, k;
-    for (var i = el.attributes.length - 1; i >= 0; i--){ k = el.attributes[i].name; if (!(k in a)) el.removeAttribute(k); }
-    for (k in a) if (el.getAttribute(k) !== a[k]) el.setAttribute(k, a[k]);
-    el.__on = v.on;
-    if ('checked' in v.p && el.checked !== v.p.checked) el.checked = v.p.checked;
-    if ('value' in v.p && el.value !== v.p.value) el.value = v.p.value;
-    if (v.t !== 'textarea') morphKids(el, v.c);
-  }
-  function morphKids(el, list){
-    var i = 0, cur = el.firstChild;
-    for (; i < list.length; i++){
-      var v = list[i];
-      if (!cur){ el.appendChild(create(v)); continue; }
-      var next = cur.nextSibling;
-      if (v.t === '#'){
-        if (cur.nodeType === 3){ if (cur.nodeValue !== v.v) cur.nodeValue = v.v; }
-        else el.replaceChild(create(v), cur);
-      } else if (cur.nodeType === 1 && cur.localName === v.t) patchEl(cur, v);
-      else el.replaceChild(create(v), cur);
-      cur = next;
-    }
-    while (cur){ var n = cur.nextSibling; el.removeChild(cur); cur = n; }
-  }
-  // svg: потомки svg создаём в пространстве SVG
-  var _create = create;
-  create = function(v, inSvg){
-    if (v.t === 'svg' || inSvg){ return svgCreate(v); }
-    return _create(v);
-  };
-  function svgCreate(v){
-    if (v.t === '#') return document.createTextNode(v.v);
-    var el = document.createElementNS('http://www.w3.org/2000/svg', v.t);
-    for (var k in v.a) el.setAttribute(k, v.a[k]);
-    el.__on = v.on;
-    v.c.forEach(function(c){ el.appendChild(svgCreate(c)); });
-    return el;
-  }
-  function DCLogic(props){ this.props = props || {}; this.state = {}; }
-  DCLogic.prototype.setState = function(patch){
-    var s = typeof patch === 'function' ? patch(this.state) : patch;
-    this.state = Object.assign({}, this.state, s);
-    var self = this;
-    if (!self.__q){ self.__q = true; Promise.resolve().then(function(){ self.__q = false; self.__render(); if (self.componentDidUpdate) self.componentDidUpdate(); }); }
-  };
-  function fire(type, e){
-    for (var n = e.target; n && n !== document; n = n.parentNode){
-      if (n.__on && n.__on[type]){ n.__on[type](e); return; }
-    }
-  }
-  window.DCLite = {
-    DCLogic: DCLogic,
-    mount: function(Comp, root, tpl, props){
-      var inst = new Comp(props);
-      inst.__render = function(){ var out = []; kids(tpl, inst.renderVals(), out); morphKids(root, out); };
-      inst.__render();
-      document.addEventListener('click', function(e){ fire('click', e); });
-      document.addEventListener('input', function(e){ fire('change', e); });
-      document.addEventListener('submit', function(e){ e.preventDefault(); fire('submit', e); });
-      document.addEventListener('change', function(e){ if (e.target.type === 'checkbox' || e.target.type === 'radio' || e.target.tagName === 'SELECT') fire('change', e); });
-      if (inst.componentDidMount) inst.componentDidMount();
-      return inst;
-    }
-  };
-})();
-
-var DCLogic = DCLite.DCLogic;
-// Адрес Яндекс Формы для заявок (ссылка для встраивания).
-// Задан: вместо нашей формы показываем iframe с Яндекс Формой.
-// Пусто: наша форма, после отправки экран с Telegram и телефоном.
-const LEAD_FORM_URL = 'https://forms.yandex.ru/u/6aeb5a90c45c07e917e41cd0/?iframe=1';
-const VIAS = [{ id: 'telegram', label: 'Telegram' }, { id: 'max', label: 'MAX' }, { id: 'call', label: 'Звонок' }];
-
-class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = {
-      role: 'gendir', op: 'floor', counts: { room: 20, unfold: 6, furn: 2, eir: 4, floor: 2 }, people: 5,
-      proc: 'steps', step: 0, faqOpen: 0, scrolled: false, rvSel: 'Проект - Обновить проект', rvOpen: '',
-      fstep: 0, done: false, err: '',
-      f: { name: '', phone: '', via: 'telegram', email: '', req: '', consent: false }, tasks: [], size: ''
-    };
-    this.onScroll = () => {
-      const fe = document.getElementById('form'), r = fe ? fe.getBoundingClientRect() : null;
-      const s = (window.scrollY || document.documentElement.scrollTop || 0) > 500 && !(r && r.top < window.innerHeight && r.bottom > 0);
-      if (s !== this.state.scrolled) this.setState({ scrolled: s });
-    };
-  }
-  // Заставка: один раз на посетителя, не показываем при «уменьшить движение». Текст сайта остаётся в HTML под ней.
-  runIntro() {
-    try {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (window.localStorage.getItem('flowlab-intro-v1')) return;
-      window.localStorage.setItem('flowlab-intro-v1', '1');
-    } catch (e) { return; }
-    const N = [[-10,-15],[30,-20],[70,-15],[-15,25],[25,20],[60,25],[95,15],[-5,65],[35,62],[72,68],[100,60],[15,95],[55,98],[90,95]];
-    let cl = '';
-    N.forEach(([x, y], i) => {
-      const w = 55 + ((i * 37) % 25), dx = (x + w / 2 - 50) * 0.9, dy = (y + w / 2 - 50) * 0.9, d = (i % 5) * 0.113;
-      cl += '<div class="fl-intro__cloud" style="left:' + (x - 8) + '%;top:' + (y - 8) + '%;width:' + w + '%;aspect-ratio:1.5;--dx:' + dx.toFixed(0) + '%;--dy:' + dy.toFixed(0) + '%;animation-delay:' + (5.17 + d).toFixed(2) + 's"></div>';
-    });
-    const o = document.createElement('div');
-    o.className = 'fl-intro'; o.setAttribute('role', 'presentation');
-    o.innerHTML = '<div class="fl-intro__paper"></div>' + cl + '<div class="fl-intro__in"><p class="fl-intro__h">Чувствуете, как свободно?</p><p class="fl-intro__s">Так ощущается работа с <b>Flow&#160;Lab</b>.</p></div><button class="fl-intro__skip" type="button">Пропустить</button>';
-    document.body.appendChild(o);
-    const html = document.documentElement, prevOv = html.style.overflow;
-    html.style.overflow = 'hidden';
-    let gone = false;
-    const end = () => { if (gone) return; gone = true; o.remove(); html.style.overflow = prevOv; window.removeEventListener('keydown', onKey); window.dispatchEvent(new Event('flowlab-intro-end')); };
-    const skip = () => { if (!gone) o.classList.add('is-skip'); };
-    const onKey = e => { if (e.key === 'Escape') skip(); };
-    window.addEventListener('keydown', onKey);
-    o.querySelector('.fl-intro__skip').addEventListener('click', skip);
-    o.addEventListener('animationend', e => { if (e.target === o && e.animationName === 'flFade') end(); });
-    setTimeout(end, 7800);
-  }
-  componentDidMount() {
-    this.runIntro();
-    // меню на телефоне: класс на <html>, без перерисовки шаблона
-    this.onMenu = e => {
-      const t = e.target.closest && e.target.closest('[data-fl-menu]'); if (!t) return;
-      const open = t.getAttribute('data-fl-menu') === 'open';
-      document.documentElement.classList.toggle('fl-menu-open', open);
-      document.querySelectorAll('[data-fl-menu="open"]').forEach(b => b.setAttribute('aria-expanded', open ? 'true' : 'false'));
-    };
-    this.onMenuKey = e => { if (e.key === 'Escape') document.documentElement.classList.remove('fl-menu-open'); };
-    document.addEventListener('click', this.onMenu); document.addEventListener('keydown', this.onMenuKey);
-    // фон первого экрана: без звука; при «уменьшить движение» только постер; если не стартует, остаётся постер
-    // фон первого экрана: играет один раз и замирает на последнем кадре; перемотки нет, только обновлением страницы.
-    // При «уменьшить движение» и если видео не стартует, вместо него этот же последний кадр картинкой.
-    const hv = document.querySelector('.hero-vid'), hb = document.querySelector('.hero-bg');
-    if (hv && hb) {
-      hv.muted = true; hv.loop = false; hv.controls = false;
-      const still = noVid => { hb.classList.add('is-still'); if (noVid) { hb.classList.add('no-vid'); try { hv.pause(); hv.removeAttribute('src'); } catch (e) {} } };
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hv.removeAttribute('autoplay'); hv.preload = 'none'; still(true); }
-      else {
-        hv.addEventListener('ended', () => still(false));
-        hv.addEventListener('error', () => still(true));
-        const last = hv.querySelector('source:last-of-type'); if (last) last.addEventListener('error', () => still(true));
-        const go = () => { const pr = hv.play(); if (pr && pr.catch) pr.catch(() => still(true)); };
-        // пока идёт заставка, ролик ждёт и стартует сразу после неё
-        if (document.querySelector('.fl-intro')) { hv.removeAttribute('autoplay'); hv.pause(); window.addEventListener('flowlab-intro-end', go, { once: true }); }
-        else go();
-      }
-    }
-    try {
-      const raw = window.localStorage.getItem('flowlab-form-v2');
-      if (raw) {
-        const d = JSON.parse(raw);
-        this.setState({ role: d.role || 'gendir', tasks: d.tasks || [], size: d.size || '', f: Object.assign({}, this.state.f, d.f || {}) });
-      }
-    } catch (e) {}
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    // Яндекс Форма сообщает свою высоту через postMessage: подгоняем iframe без внутренней прокрутки.
-    this.onMsg = e => {
-      if (!/(^|\.)yandex\.(ru|com)$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
-      let d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
-      const h = d && (d.height || (d.data && d.data.height) || d['iframe-height']);
-      if (h > 200 && h < 4000 && Math.ceil(h) !== this.state.frameH) this.setState({ frameH: Math.ceil(h) });
-    };
-    window.addEventListener('message', this.onMsg);
-  }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('message', this.onMsg); }
-  componentDidUpdate() {
-    // открытый список ленты целиком в кадре: прокручиваем ленту вбок, если он ушёл за край
-    if (this.state.rvOpen && this.state.rvOpen !== this._rvShown) {
-      const sc = document.querySelector('.rv-scroll'), mn = sc && sc.querySelector('.rv-menu');
-      if (sc && mn) {
-        const r = mn.getBoundingClientRect(), rs = sc.getBoundingClientRect();
-        if (r.right > rs.right) sc.scrollLeft += r.right - rs.right + 8;
-        else if (r.left < rs.left) sc.scrollLeft -= rs.left - r.left + 8;
-      }
-    }
-    this._rvShown = this.state.rvOpen;
-    try {
-      window.localStorage.setItem('flowlab-form-v2', JSON.stringify({ role: this.state.role, tasks: this.state.tasks, size: this.state.size, f: this.state.f }));
-    } catch (e) {}
-  }
-  fmt(min) {
-    if (min < 60) return min + ' мин';
-    const h = Math.floor(min / 60), m = min % 60;
-    return m ? h + ' ч ' + m + ' мин' : h + ' ч';
-  }
-  num(x) {
-    const r = Math.round(x * 10) / 10;
-    return String(r).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  }
-  // Строка для таблицы «Flow Lab — заявки» и текст для Telegram. Отправку подключим на домене.
-  buildLead(roleLabel) {
-    const s = this.state, f = s.f, via = VIAS.find(v => v.id === f.via);
-    return {
-      'Дата и время': new Date().toLocaleString('ru-RU'), 'Имя': f.name.trim(), 'Роль': roleLabel || '',
-      'Телефон': f.phone.trim(), 'Где связаться': via ? via.label : '', 'Email': f.email.trim(),
-      'Запрос': f.req.trim(), 'Источник': 'сайт flow-lab.pro', 'Статус': 'новая'
-    };
-  }
-  setF(key, v) { this.setState({ f: Object.assign({}, this.state.f, { [key]: v }), err: '' }); }
-
-  renderVals() {
-    const accent = this.props.accent ?? '#B5401F';
-    const showPrices = this.props.showPrices ?? false;
-    const caseMode = this.props.caseMode ?? 'demo';
-    const sticky = this.props.stickyButton ?? true;
-    const st = this.state;
-    const self = this;
-
-    const OPS = [
-      { id: 'room', label: 'Отделка помещения', short: 'Отделка помещения', name: 'Отделка помещения: стены, пол, потолок, плинтус, параметры, марки', calcName: 'Отделка помещения', manual: 30, btn: 1,
-        icon: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6M4 20h16',
-        desc: 'Расписывает отделку по помещению целиком: стены, пол, потолок, плинтус, заполняет параметры и ставит марки по правилам вашего EIR.' },
-      { id: 'unfold', label: 'Развёртки', short: 'Развёртки помещения', name: 'Развёртки одного помещения', calcName: 'Развёртки одного помещения', manual: 120, btn: 5,
-        icon: 'M3 6h18v12H3zM9 6v12M15 6v12',
-        desc: 'Собирает развёртки стен помещения и оформляет их, чтобы не строить каждый вид вручную.' },
-      { id: 'furn', label: 'План мебели', short: 'План мебели с ведомостью', name: 'План мебели с марками и ведомостью', calcName: 'План мебели с марками и ведомостью', manual: 135, btn: 5,
-        icon: 'M4 6h16M4 12h16M4 18h10M18 16l2 2-2 2',
-        desc: 'Расставляет марки мебели и собирает ведомость к плану в нужном оформлении.' },
-      { id: 'eir', label: 'Проверка по EIR', short: 'Проверка модели по EIR', name: 'Проверка модели по EIR', calcName: 'Проверка модели по EIR', manual: 165, btn: 5,
-        icon: 'M9 12l2 2 4-4M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z',
-        desc: 'Показывает готовность модели в процентах и исправляет типовые ошибки сама, до того как модель уйдёт заказчику.' },
-      { id: 'floor', label: 'Тиражировать этаж', short: 'Тиражирование этажа', name: 'Тиражирование оформленного этажа', calcName: 'Тиражирование оформленного этажа', manual: 240, btn: 5,
-        icon: 'M4 16l8 4 8-4M4 12l8 4 8-4M12 4l8 4-8 4-8-4z',
-        desc: 'Копирует этаж со всем оформлением на другие этажи. Эталонный этаж оформляете один раз.' }
-    ];
-
-    const ROLES = [
-      { id: 'gendir', label: 'Гендир / развитие', line: 'Сроки РД не двигаются, а часы уходят на рутину. Кнопки возвращают их в проект.' },
-      { id: 'gap', label: 'ГАП', line: 'Эталонный этаж оформляете один раз, дальше его повторяет кнопка.' },
-      { id: 'bim', label: 'BIM-координатор', line: 'Самопроверка показывает готовность модели по EIR до отправки заказчику.' }
-    ];
-    const roles = ROLES.map(r => {
-      const on = st.role === r.id;
-      return {
-        label: r.label, pressed: on ? 'true' : 'false',
-        heroBg: on ? '#E8A06A' : 'rgba(244,244,240,0.06)', heroFg: on ? '#1B1613' : '#F4F4F0', heroBorder: on ? '#E8A06A' : 'rgba(244,244,240,0.32)',
-        formBg: on ? '#1B1613' : 'transparent', formFg: on ? '#F4F4F0' : '#1B1613', formBorder: on ? '#1B1613' : 'rgba(27,22,19,0.24)',
-        pick: () => self.setState({ role: r.id, err: '' })
-      };
-    });
-    const roleObj = ROLES.find(r => r.id === st.role) || ROLES[0];
-
-    const opById = {};
-    OPS.forEach(o => { opById[o.id] = o; });
-    const heroOps = ['room', 'eir', 'floor'].map(id => ({ short: opById[id].short, manualTxt: this.fmt(opById[id].manual), btnTxt: this.fmt(opById[id].btn) }));
-
-    const ribbon = OPS.map(o => {
-      const on = st.op === o.id;
-      return {
-        label: o.label, icon: o.icon, pressed: on ? 'true' : 'false',
-        bg: on ? '#FFFFFF' : 'transparent', border: on ? accent : 'transparent',
-        iconBg: on ? accent : '#E4DDD5', iconFg: on ? '#FFFFFF' : '#1B1613',
-        pick: () => self.setState({ op: o.id })
-      };
-    });
-    const RV_DATA = [{"title": "Проект", "cols": [{"big": {"id": "Проект - Обновить проект", "label": "Обновить проект", "img": "img/rv/b36.png", "phrase": "Новая версия стандарта приходит в модель одним нажатием, у всей команды одинаково.", "panel": "Проект"}}, {"big": {"drop": "std", "label": "Стандарты проекта", "img": "img/rv/b40.png", "items": [{"id": "Проект - Типы стен отделки", "label": "Типы стен отделки", "img": "img/rv/b40.png", "phrase": "Типы отделки по стандарту бюро, а не каждый раз заново.", "panel": "Проект"}, {"id": "Проект - Типы полов", "label": "Типы полов", "img": "img/rv/b38.png", "phrase": "Пол сразу с реальной толщиной и маркой.", "panel": "Проект"}, {"id": "Проект - Типы потолков", "label": "Типы потолков", "img": "img/rv/b39.png", "phrase": "Потолки по стандарту бюро в одно нажатие.", "panel": "Проект"}, {"id": "Проект - Типы плинтусов", "label": "Типы плинтусов", "img": "img/rv/b37.png", "phrase": "Плинтусы, которые не надо заводить вручную.", "panel": "Проект"}, {"id": "Проект - Типы профилей", "label": "Типы профилей", "img": "img/rv/b24.png", "phrase": "Декоративные профили по стандарту бюро: марка, цвет, размер.", "panel": "Проект"}, {"id": "Проект - Цвета отделки", "label": "Цвета отделки", "img": "img/rv/b41.png", "phrase": "Каждая марка своим цветом на плане и в ведомости, без ручных фильтров.", "panel": "Проект"}, {"id": "Проект - Цвета полов", "label": "Цвета полов", "img": "img/rv/b43.png", "phrase": "Каждая марка своим цветом на плане и в ведомости, без ручных фильтров.", "panel": "Проект"}, {"id": "Проект - Цвета потолков", "label": "Цвета потолков", "img": "img/rv/b44.png", "phrase": "Каждая марка своим цветом на плане и в ведомости, без ручных фильтров.", "panel": "Проект"}, {"id": "Проект - Цвета плинтусов", "label": "Цвета плинтусов", "img": "img/rv/b42.png", "phrase": "Каждая марка своим цветом на плане и в ведомости, без ручных фильтров.", "panel": "Проект"}]}}]}, {"title": "Отделка этажа", "cols": [{"big": {"id": "Отделка этажа - Проёмы по АР", "label": "Проёмы по АР", "img": "img/rv/b25.png", "phrase": "Отделка не перекрывает двери архитекторов.", "panel": "Отделка этажа"}}, {"stack": [{"id": "Отделка этажа - Полы по помещениям", "label": "Полы по помещениям", "img": "img/rv/b22.png", "phrase": "Вписали марку в помещение, и пол на месте.", "panel": "Отделка этажа"}, {"id": "Отделка этажа - Плинтусы по помещениям", "label": "Плинтусы по помещениям", "img": "img/rv/b21.png", "phrase": "Плинтус обходит помещение и сам прерывается у дверей.", "panel": "Отделка этажа"}, {"id": "Отделка этажа - Высота отделки", "label": "Высота отделки", "img": "img/rv/b20.png", "phrase": "Высоты отделки подтягиваются сами.", "panel": "Отделка этажа"}]}]}, {"title": "Свет", "cols": [{"big": {"id": "Свет - Светильники", "label": "Светильники", "img": "img/rv/b47.png", "phrase": "Светильники проекта появляются в модели по таблице.", "panel": "Свет"}}, {"stack": [{"id": "Свет - Светильники по линии", "label": "Расставить по линии", "img": "img/rv/b46.png", "phrase": "Линия светильников с ровным шагом.", "panel": "Свет"}, {"id": "Свет - Марки светильников", "label": "Марки светильников", "img": "img/rv/b45.png", "phrase": "Все светильники на плане замаркированы.", "panel": "Свет"}]}]}, {"title": "Электрика", "cols": [{"big": {"id": "Электрика - Оконечка", "label": "Оконечка", "img": "img/rv/b51.png", "phrase": "Слаботочное оборудование в модели одним нажатием, со знаками как у смежников.", "panel": "Электрика"}}, {"stack": [{"id": "Электрика - Розетки и выключатели", "label": "Розетки и выключатели", "img": "img/rv/b52.png", "phrase": "Электроустановочные изделия по таблице бюро.", "panel": "Электрика"}, {"id": "Электрика - Марки оконечки", "label": "Марки оконечки", "img": "img/rv/b50.png", "phrase": "Марка прибора сама показывает высоту от чистого пола.", "panel": "Электрика"}]}]}, {"title": "Ведомости", "cols": [{"big": {"drop": "ved", "label": "Ведомости", "img": "img/rv/b04.png", "items": [{"id": "Ведомости - Ведомость отделки", "label": "Ведомость отделки", "img": "img/rv/b04.png", "phrase": "Ведомость в оформлении бюро, условные совпадают с планом.", "panel": "Ведомости"}, {"id": "Ведомости - Ведомость полов", "label": "Ведомость полов", "img": "img/rv/b07.png", "phrase": "Ведомость в оформлении бюро, условные совпадают с планом.", "panel": "Ведомости"}, {"id": "Ведомости - Ведомость потолков", "label": "Ведомость потолков", "img": "img/rv/b08.png", "phrase": "Ведомость в оформлении бюро, условные совпадают с планом.", "panel": "Ведомости"}, {"id": "Ведомости - Ведомость плинтусов", "label": "Ведомость плинтусов", "img": "img/rv/b06.png", "phrase": "Ведомость в оформлении бюро, условные совпадают с планом.", "panel": "Ведомости"}, {"id": "Ведомости - Ведомость лобиков", "label": "Ведомость лобиков", "img": "img/rv/b03.png", "phrase": "Ведомость в оформлении бюро, условные совпадают с планом.", "panel": "Ведомости"}]}}, {"big": {"drop": "spec", "label": "Спецификации", "img": "img/rv/b15.png", "items": [{"id": "Ведомости - Экспликация помещений", "label": "Экспликация помещений", "img": "img/rv/b17.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация дверей", "label": "Спецификация дверей", "img": "img/rv/b25.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация мебели", "label": "Спецификация мебели", "img": "img/rv/b17.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация светильников", "label": "Спецификация светильников", "img": "img/rv/b15.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация светодиодной ленты", "label": "Спецификация светодиодной ленты", "img": "img/rv/b16.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация розеток и выключателей", "label": "Спецификация розеток и выключателей", "img": "img/rv/b14.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация слаботочного оборудования", "label": "Спецификация слаботочного оборудования", "img": "img/rv/b13.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация лифтового оборудования", "label": "Спецификация лифтового оборудования", "img": "img/rv/b11.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация люков", "label": "Спецификация люков", "img": "img/rv/b12.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация плинтусов-профилей", "label": "Спецификация плинтусов-профилей", "img": "img/rv/b05.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация декоративного профиля", "label": "Спецификация декоративного профиля", "img": "img/rv/b01.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация потолочных профилей", "label": "Спецификация потолочных профилей", "img": "img/rv/b09.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация профилей стен", "label": "Спецификация профилей стен", "img": "img/rv/b10.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}, {"id": "Ведомости - Спецификация колесоотбойников", "label": "Спецификация колесоотбойников", "img": "img/rv/b02.png", "phrase": "Любая спецификация наполнения модели собирается из модели, с картинками условных.", "panel": "Ведомости"}]}}]}, {"title": "Оформление", "cols": [{"big": {"id": "Оформление - Марки АИ", "label": "Марки", "img": "img/rv/b29.png", "phrase": "Все марки бюро в проекте.", "panel": "Оформление"}}, {"stack": [{"drop": "par", "label": "Параметры", "img": "img/rv/b31.png", "items": [{"id": "Оформление - Параметры отделки", "label": "Параметры отделки", "img": "img/rv/b31.png", "phrase": "Параметры заказчика заполняются у всех элементов наполнения: этаж, корпус, секция, комплект.", "panel": "Оформление"}, {"id": "Оформление - Параметры полов", "label": "Параметры полов", "img": "img/rv/b32.png", "phrase": "Параметры заказчика заполняются у всех элементов наполнения: этаж, корпус, секция, комплект.", "panel": "Оформление"}, {"id": "Оформление - Параметры потолков", "label": "Параметры потолков", "img": "img/rv/b33.png", "phrase": "Параметры заказчика заполняются у всех элементов наполнения: этаж, корпус, секция, комплект.", "panel": "Оформление"}, {"id": "Оформление - Параметры дверей", "label": "Параметры дверей", "img": "img/rv/b31.png", "phrase": "Параметры заказчика заполняются у всех элементов наполнения: этаж, корпус, секция, комплект.", "panel": "Оформление"}, {"id": "Оформление - Параметры мебели", "label": "Параметры мебели", "img": "img/rv/b31.png", "phrase": "Параметры заказчика заполняются у всех элементов наполнения: этаж, корпус, секция, комплект.", "panel": "Оформление"}, {"id": "Оформление - Параметры светильников", "label": "Параметры светильников", "img": "img/rv/b31.png", "phrase": "Параметры заказчика заполняются у всех элементов наполнения: этаж, корпус, секция, комплект.", "panel": "Оформление"}, {"id": "Оформление - Параметры оборудования", "label": "Параметры оборудования", "img": "img/rv/b31.png", "phrase": "Параметры заказчика заполняются у всех элементов наполнения: этаж, корпус, секция, комплект.", "panel": "Оформление"}]}, {"id": "Оформление - Выровнять марки", "label": "Выровнять", "img": "img/rv/b28.png", "phrase": "Повернули план, а надписи ровные.", "panel": "Оформление"}, {"id": "Оформление - Примечания к видам", "label": "Примечания к видам", "img": "img/rv/b34.png", "phrase": "Примечания встраиваются на все листы в заданное место. ГАП правит их в одном месте, а стандарт можно задать сразу для всех моделей проекта.", "panel": "Оформление"}]}, {"stack": [{"id": "Оформление - Титул и общие данные", "label": "Титул и общие данные", "img": "img/rv/b30.png", "phrase": "Титульный лист, общие данные и ведомости комплекта одной кнопкой.", "panel": "Оформление"}]}]}, {"title": "Контроль", "cols": [{"big": {"id": "Контроль - Проверка по EIR", "label": "Проверка по EIR", "img": "img/rv/b18.png", "phrase": "Видно, готова ли модель к сдаче, до того как её проверит заказчик.", "panel": "Контроль"}}, {"stack": [{"id": "Контроль - Устранить замечания", "label": "Устранить замечания", "img": "img/rv/b19.png", "phrase": "Часть замечаний закрывается сама, остальные в списке.", "panel": "Контроль"}]}]}, {"title": "Справка", "cols": [{"stack": [{"id": "Справка - Вопрос", "label": "Вопрос", "img": "img/rv/b48.png", "phrase": "Вопрос автору прямо из Revit, ответ приходит туда же в течение двух часов. Всё общение внутри плагина, не выходя из Revit.", "panel": "Справка"}, {"id": "Справка - Справка", "label": "Справка", "img": "img/rv/b49.png", "phrase": "Инструкция всегда под рукой.", "panel": "Справка"}]}]}];
-    const rvTabs = ['Архитектура', 'Конструкция', 'Системы', 'Вставить', 'Аннотации', 'Анализ', 'Формы и генплан', 'Совместная работа', 'Вид', 'Управление', 'Надстройки'];
-    const rvAll = {}; let rvOpenN = 0;
-    const rvItem = b => {
-      if (b.drop) {
-        const open = st.rvOpen === b.drop; if (open) rvOpenN = b.items.length;
-        const items = b.items.map(rvItem);
-        return { label: b.label, img: b.img, isDrop: true, open, expanded: open ? 'true' : 'false', items,
-          pressed: items.some(i => i.pressed === 'true') ? 'true' : 'false',
-          pick: () => self.setState({ rvOpen: open ? '' : b.drop }) };
-      }
-      rvAll[b.id] = b;
-      return { label: b.label, img: b.img, isDrop: false, open: false, expanded: false, items: [],
-        pressed: st.rvSel === b.id ? 'true' : 'false', pick: () => self.setState({ rvSel: b.id, rvOpen: '' }) };
-    };
-    const rvPanels = RV_DATA.map(pn => ({ title: pn.title, cols: pn.cols.map(c => c.big
-      ? { isBig: true, isStack: false, b: rvItem(c.big), items: [] }
-      : { isBig: false, isStack: true, items: c.stack.map(rvItem) }) }));
-    const rvCur = rvAll[st.rvSel] || rvAll['Проект - Обновить проект'];
-    const rvPad = rvOpenN ? (rvOpenN * 26 + 14) + 'px' : '0px';
-    const cur = opById[st.op] || OPS[4];
-    const op = {
-      label: cur.label, name: cur.name, desc: cur.desc,
-      manualTxt: this.fmt(cur.manual), btnTxt: this.fmt(cur.btn),
-      btnPct: Math.max(cur.btn / cur.manual * 100, 2).toFixed(1) + '%',
-      ratio: String(Math.round(cur.manual / cur.btn))
-    };
-
-    const pains = [
-      { pain: 'Каждый из десятков этажей оформляют вручную', fix: '«Тиражировать этаж»', detail: 'Этаж с оформлением копируется на другие.' },
-      { pain: 'Модель возвращают по замечаниям EIR', fix: '«Проверка по EIR» и «Устранить замечания»', detail: 'Готовность в процентах, типовые ошибки исправляются сами.' },
-      { pain: 'Отделку, полы и потолки расписывают по каждому помещению', fix: 'Кнопки по планам', detail: 'Стены, полы, плинтусы, параметры, марки и ведомости по всем помещениям.' },
-      { pain: 'Этажи разных корпусов расходятся между собой', fix: '«Идентичность этажей» и «Обновить проект»', detail: 'Сверка и единый стандарт во всех моделях.' }
-    ];
-
-    const calcOps = OPS.map(o => ({
-      name: o.calcName, manualTxt: this.fmt(o.manual), btnTxt: this.fmt(o.btn), count: st.counts[o.id],
-      inc: () => self.setState({ counts: Object.assign({}, self.state.counts, { [o.id]: Math.min(999, self.state.counts[o.id] + 1) }) }),
-      dec: () => self.setState({ counts: Object.assign({}, self.state.counts, { [o.id]: Math.max(0, self.state.counts[o.id] - 1) }) })
-    }));
-    let mMin = 0, bMin = 0;
-    OPS.forEach(o => { mMin += o.manual * st.counts[o.id]; bMin += o.btn * st.counts[o.id]; });
-    mMin *= st.people; bMin *= st.people;
-    const saved = (mMin - bMin) / 60;
-    const calc = { manualH: this.num(mMin / 60), btnH: this.num(bMin / 60), savedH: this.num(Math.round(saved)), days: this.num(Math.round(saved / 8)) };
-
-    const STEPS = [
-      { title: 'Выявляем запрос на автоматизацию', text: 'Созваниваемся, разбираем EIR, ТЗ и график. Находим операции, которые съедают больше всего часов вашей команды.' },
-      { title: 'Анализируем работу в Revit', text: 'Смотрим, как команда выпускает РД сейчас: какие действия повторяются изо дня в день и где возникают ошибки и возвраты.' },
-      { title: 'Предлагаем автоматизацию', text: 'Описываем, какие кнопки нужны, что делает каждая и какую ручную работу она забирает на себя.' },
-      { title: 'Выпускаем прототип', text: 'Первая версия кнопки на вашей модели: на эталонном этаже или одном корпусе.' },
-      { title: 'Тестируем в полевых условиях', text: 'Команда работает с кнопкой на живом проекте, а мы собираем замечания и замеряем время.' },
-      { title: 'Корректируем кнопку', text: 'Правим логику под ваш EIR, ваши стандарты и привычки команды.' },
-      { title: 'Выпускаем финальную версию', text: 'Стабильная версия с лицензионным ключом на проект и конфигом под EIR.' },
-      { title: 'Обучаем пользоваться', text: 'Показываем команде, как работать с кнопками, и остаёмся на связи до сдачи.' }
-    ];
-    const steps = STEPS.map((s, i) => {
-      const on = st.step === i, past = i < st.step;
-      return {
-        num: String(i + 1).padStart(2, '0'), title: s.title, pressed: on ? 'true' : 'false', arrow: i < STEPS.length - 1 ? '→' : '',
-        bg: on ? '#1B1613' : (past ? '#F4F4F0' : 'transparent'), fg: on ? '#F4F4F0' : '#1B1613',
-        border: on ? '#1B1613' : 'rgba(27,22,19,0.18)', numFg: on ? '#E8A06A' : accent,
-        pick: () => self.setState({ step: i })
-      };
-    });
-    const step = { num: String(st.step + 1).padStart(2, '0'), title: STEPS[st.step].title, text: STEPS[st.step].text };
-    const weeks = [
-      { when: 'неделя 1', title: 'Бриф и EIR', text: 'Разбираем EIR, ТЗ и график, получаем модель АР и образцы.' },
-      { when: 'недели 1–2', title: 'Шаблон и BEP', text: 'Шаблон под EIR, BEP на согласование заказчику.' },
-      { when: 'недели 2–3', title: 'Кнопки и пилот', text: 'Ставим кнопки, обучаем команду, вместе оформляем эталонный этаж.' },
-      { when: 'до сдачи', title: 'Ведение', text: 'Тиражирование этажей, выгрузки, коллизии и замечания заказчика.' }
-    ];
-    const procSteps = st.proc === 'steps';
-
-    const CASES = {
-      demo: { tag: 'Демо-пример · [плейсхолдер]', title: 'РД АИ жилого комплекса: [N] корпуса, [N] этажей',
-        task: 'Интерьеры МОП по EIR девелопера, [N] разрабатываемых этажей, остальные тиражируются.',
-        done: 'Шаблон под EIR, BEP, кнопки на планы отделки, полов и потолков, самопроверка EIR и тиражирование этажей.',
-        before: '[___] ч', after: '[___] ч', note: '[подставим цифры, когда кейс будет согласован]' },
-      real: { tag: 'Опыт основателя', title: 'РД АИ жилого комплекса: 3 корпуса, 112 этажей',
-        task: 'Интерьеры МОП по EIR крупного московского девелопера, корпус до 59 этажей, 36 разрабатываемых этажей, остальные тиражируются.',
-        done: 'Шаблон под EIR с нуля, BEP, 24 кнопки на планы отделки, полов и потолков, самопроверка EIR и тиражирование этажей.',
-        before: '[___] ч', after: '[___] ч', note: '[цифры только после реального замера]' }
-    };
-    const caseData = CASES[caseMode] || CASES.demo;
-
-    const ask = '';
-    const priceRows = [
-      { name: 'Шаблон под EIR заказчика', price: showPrices ? '60 000 ₽' : ask },
-      { name: 'BEP до утверждения', price: showPrices ? '40 000 ₽' : ask },
-      { name: 'Кнопки на все планы АИ', price: showPrices ? '[___] ₽' : ask },
-      { name: 'Ведение до сдачи', price: showPrices ? '[___] ₽ в месяц' : ask },
-      { name: 'Пилот: корпус или эталонный этаж', price: showPrices ? '[100–150] тыс. ₽' : ask }
-    ].map(r => Object.assign(r, { color: r.price === ask ? '#5E544D' : accent, hasPrice: !!r.price }));
-
-    const FAQ = [
-      { q: 'Что такое «кнопка»?', a: 'Команда на вкладке Flow в Revit. Нажали, и ручная операция выполняется по правилам вашего проекта.' },
-      { q: 'У нас свой EIR и свои стандарты. Подойдёт?', a: 'Да. Кнопки настраиваются под EIR проекта, поэтому начинаем с разбора вашего EIR.' },
-      { q: 'Что если по кнопке появится вопрос?', a: 'Спросите прямо из Revit: кнопка «Вопрос» отправляет его автору, ответ приходит туда же в течение двух часов. Всё общение внутри плагина, не выходя из Revit.' }
-    ];
-    const faq = FAQ.map((x, i) => ({ q: x.q, a: x.a, open: st.faqOpen === i, sign: st.faqOpen === i ? '−' : '+',
-      toggle: () => self.setState({ faqOpen: self.state.faqOpen === i ? -1 : i }) }));
-
-    const TASKS = ['Отделка и ведомости', 'Развёртки', 'Проверка по EIR', 'Тиражирование этажей', 'Шаблон и BEP', 'Пока не знаю, нужен разбор'];
-    const tasks = TASKS.map(t => {
-      const on = st.tasks.indexOf(t) >= 0;
-      return { label: t, pressed: on ? 'true' : 'false', bg: on ? '#1B1613' : 'transparent', fg: on ? '#F4F4F0' : '#1B1613', border: on ? '#1B1613' : 'rgba(27,22,19,0.24)',
-        pick: () => { const cur = self.state.tasks; self.setState({ err: '', tasks: on ? cur.filter(x => x !== t) : cur.concat([t]) }); } };
-    });
-    const SIZES = ['до 10', '10–30', '30–100', 'больше 100'];
-    const sizes = SIZES.map(z => {
-      const on = st.size === z;
-      return { label: z, pressed: on ? 'true' : 'false', bg: on ? '#1B1613' : 'transparent', fg: on ? '#F4F4F0' : '#1B1613', border: on ? '#1B1613' : 'rgba(27,22,19,0.24)',
-        pick: () => self.setState({ size: z, err: '' }) };
-    });
-
-    const formSubmit = e => {
-      if (e && e.preventDefault) e.preventDefault();
-      const f = self.state.f;
-      if (!f.name.trim()) return self.setState({ err: 'Напишите, как к вам обращаться.' });
-      if (f.phone.replace(/\D/g, '').length < 10) return self.setState({ err: 'Проверьте телефон: нужно не меньше 10 цифр.' });
-      if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return self.setState({ err: 'Проверьте email или оставьте поле пустым.' });
-      if (!f.consent) return self.setState({ err: 'Нужно согласие на обработку персональных данных.' });
-      self.lead = self.buildLead(roleObj.label);
-      return self.setState({ done: true, err: '' });
-    };
-    const vias = VIAS.map(v => {
-      const on = st.f.via === v.id;
-      return { label: v.label, pressed: on ? 'true' : 'false', border: on ? '#1B1613' : 'rgba(27,22,19,0.24)', bg: on ? '#1B1613' : 'transparent', fg: on ? '#F4F4F0' : '#1B1613',
-        pick: () => self.setF('via', v.id) };
-    });
-
-    const f = st.f;
-    const viaObj = VIAS.find(v => v.id === f.via);
-    const summary = {
-      contact: [f.phone, viaObj ? 'связь: ' + viaObj.label : '', f.email].filter(Boolean).join(' · '),
-      req: f.req.trim() || 'запрос обсудим на созвоне'
-    };
-
-    return {
-      accent,
-      roles, roleLine: roleObj.line, heroOps, pains, ribbon, op, rvTabs, rvPanels, rvCur, rvPad,
-      calcOps, people: st.people, calc,
-      incPeople: () => self.setState({ people: Math.min(200, self.state.people + 1) }),
-      decPeople: () => self.setState({ people: Math.max(1, self.state.people - 1) }),
-      procSteps, procWeeks: !procSteps,
-      procStepsBg: procSteps ? '#1B1613' : 'transparent', procStepsFg: procSteps ? '#F4F4F0' : '#1B1613',
-      procWeeksBg: !procSteps ? '#1B1613' : 'transparent', procWeeksFg: !procSteps ? '#F4F4F0' : '#1B1613',
-      showSteps: () => self.setState({ proc: 'steps' }), showWeeks: () => self.setState({ proc: 'weeks' }),
-      steps, step, weeks,
-      prevStep: () => self.setState({ step: (self.state.step + 7) % 8 }),
-      nextStep: () => self.setState({ step: (self.state.step + 1) % 8 }),
-      caseOn: caseMode !== 'hidden', caseData,
-      priceRows, pilotPrice: showPrices ? ' за [100–150] тыс. ₽' : '',
-      faq,
-      formOpen: !LEAD_FORM_URL && !st.done, formDone: !LEAD_FORM_URL && st.done,
-      formIframe: !!LEAD_FORM_URL, leadUrl: LEAD_FORM_URL, frameStyle: st.frameH ? 'height: ' + st.frameH + 'px' : '',
-      fs0: st.fstep === 0, fs1: st.fstep === 1, fs2: st.fstep === 2, fs3: st.fstep === 3,
-      stepNum: st.fstep + 1, canBack: st.fstep > 0, isFirst: st.fstep === 0,
-      nextLabel: st.fstep === 3 ? 'Записаться →' : 'Дальше →',
-      formDots: [0, 1, 2, 3].map(i => ({ bg: i <= st.fstep ? '#B5401F' : 'rgba(27,22,19,0.14)' })),
-      tasks, sizes, f, summary,
-      formError: !!st.err, formErrorText: st.err,
-      formSubmit, vias,
-      formEdit: () => self.setState({ done: false }),
-      on_name: e => self.setF('name', e.target.value),
-      on_phone: e => self.setF('phone', e.target.value),
-      on_email: e => self.setF('email', e.target.value),
-      on_req: e => self.setF('req', e.target.value),
-      onConsent: e => self.setF('consent', e.target.checked),
-      stickyOn: sticky && st.scrolled && !st.done
-    };
-  }
-}
-DCLite.mount(Component, document.getElementById('app'), document.getElementById('tpl'), {"accent": "#B5401F", "showPrices": false, "caseMode": "hidden", "stickyButton": true, "$preview": null});
-</script>
+<footer><span>Flow Lab, 2026</span><span class="fl"><a href="mailto:fedor@flow-lab.pro">fedor@flow-lab.pro</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал</a><a href="/privacy/">Политика данных</a></span></footer>
+<canvas id="veil"></canvas>
+<div id="star" aria-hidden="true"><i></i><b></b></div>
+<script src="/assets/app.js?v=20261207"></script>
 </body>
 </html>
