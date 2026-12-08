@@ -136,3 +136,8 @@ if(veil){
  });
 }
 }
+
+/* меню: тёмный текст над светлой полосой */
+(function(){var n=document.querySelector('.nav'),h=document.querySelector('.fhero');if(!n||!h)return;
+function f(){var r=h.getBoundingClientRect(),y=45,t=(y-r.top)/r.height;n.classList.toggle('lt',t>.16&&t<.62)}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
