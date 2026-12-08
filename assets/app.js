@@ -110,10 +110,11 @@ const fm=$('#lead');
 if(fm)fm.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id).value.trim(),n=v('f-name'),c=v('f-contact'),m=$('#fmsg'),bt=fm.querySelector('.btn');
  if(!n){m.textContent='Напишите, как к вам обращаться.';$('#f-name').focus();return}
- if(!c){m.textContent='Оставьте телефон или почту.';$('#f-contact').focus();return}
+ if(c.replace(/\D/g,'').length<10){m.textContent='Укажите телефон, чтобы мы могли связаться.';$('#f-contact').classList.add('bad');$('#f-contact').focus();return}
+ $('#f-contact').classList.remove('bad');
  if(!$('#f-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
  m.textContent='';
- const body=`Имя: ${n}\nБюро: ${v('f-firm')||'—'}\nКонтакт: ${c}\nПроект: ${v('f-msg')||'—'}`;
+ const body=`Имя: ${n}\nБюро: ${v('f-firm')||'—'}\nТелефон: ${c}\nПроект: ${v('f-msg')||'—'}`;
  $('#mailGo').href='mailto:fedor@flow-lab.pro?subject='+encodeURIComponent('Заявка на внедрение Flow Lab')+'&body='+encodeURIComponent(body);
  const manual=()=>{fm.style.display='none';$('#done').classList.add('on')};
  const fail=()=>{$('#done h3').textContent='Заявка не ушла';$('#done p').textContent='Похоже, сбой связи. Напишите нам напрямую, это быстрее:';$('#mailGo').style.display='';manual()};
