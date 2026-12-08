@@ -104,18 +104,23 @@ $$('.rv,.bgx').forEach(el=>io.observe(el));
 const tocA=$$('#toc a');
 if(tocA.length){const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tocA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});$$('.ch').forEach(s=>tio.observe(s))}
 
-/* form: the visitor sends the request by e-mail or Telegram */
+/* form: sends the request to the Flow Lab script (sheet + Telegram); without it, e-mail/Telegram by hand */
+const LEAD_URL='https://crmotfedi.ru/api/lead';
 const fm=$('#lead');
 if(fm)fm.addEventListener('submit',e=>{e.preventDefault();
- const v=id=>$('#'+id).value.trim(),n=v('f-name'),c=v('f-contact'),m=$('#fmsg');
+ const v=id=>$('#'+id).value.trim(),n=v('f-name'),c=v('f-contact'),m=$('#fmsg'),bt=fm.querySelector('.btn');
  if(!n){m.textContent='Напишите, как к вам обращаться.';$('#f-name').focus();return}
  if(!c){m.textContent='Оставьте телефон или почту.';$('#f-contact').focus();return}
  if(!$('#f-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
  m.textContent='';
  const body=`Имя: ${n}\nБюро: ${v('f-firm')||'—'}\nКонтакт: ${c}\nПроект: ${v('f-msg')||'—'}`;
  $('#mailGo').href='mailto:fedor@flow-lab.pro?subject='+encodeURIComponent('Заявка на внедрение Flow Lab')+'&body='+encodeURIComponent(body);
- $('#copyGo').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(body).then(()=>{$('#copyGo').textContent='Скопировано'})};
- fm.style.display='none';$('#done').classList.add('on');
+ const manual=()=>{fm.style.display='none';$('#done').classList.add('on')};
+ const fail=()=>{$('#done h3').textContent='Заявка не ушла';$('#done p').textContent='Похоже, сбой связи. Напишите нам напрямую, это быстрее:';$('#mailGo').style.display='';manual()};
+ if(!LEAD_URL)return fail();
+ const d=new URLSearchParams({name:n,firm:v('f-firm'),contact:c,msg:v('f-msg'),page:location.pathname,website:v('f-web')});
+ bt.disabled=true;bt.textContent='Отправляем…';
+ fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;manual()}).catch(fail);
 });
 
 /* page transition: smooth fade */
