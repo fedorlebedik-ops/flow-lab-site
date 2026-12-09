@@ -255,3 +255,9 @@ h1,h2,h3,summary,.pains b,.princ b,.fname{text-wrap:balance}
 p,li,.lead,.princ span{text-wrap:pretty}
 
 #cards img,.shot img,.rimg img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.kb{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.kb li{padding:20px 0 22px;border-top:1px solid var(--line)}
+.kb b{display:block;color:var(--ink);font-weight:500;font-size:18px}
+.kb span{display:block;color:var(--ink);opacity:.86;margin-top:6px}
+.kb em{display:block;font-style:normal;color:var(--mute);margin-top:6px;font-size:15px}
+@media(max-width:900px){.kb{grid-template-columns:1fr}}
