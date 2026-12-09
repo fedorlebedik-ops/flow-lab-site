@@ -146,3 +146,10 @@ if(veil){
 (function(){var n=document.querySelector('.nav'),h=document.querySelector('.fhero');if(!n||!h)return;
 function f(){var r=h.getBoundingClientRect(),y=45,t=(y-r.top)/r.height;n.classList.toggle('lt',t>.16&&t<.62)}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+
+/* экраны системы: клик — открыть в полном размере */
+(function(){var imgs=document.querySelectorAll('#cards img,.shot img,.rimg img');if(!imgs.length)return;
+var bx=document.createElement('div');bx.className='lbx';bx.setAttribute('role','dialog');bx.setAttribute('aria-label','Экран в полном размере');bx.innerHTML='<img alt=""><button type="button" aria-label="Закрыть">✕</button>';document.body.appendChild(bx);
+var im=bx.querySelector('img');function close(){bx.classList.remove('on');document.documentElement.style.overflow=''}
+bx.addEventListener('click',close);addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+imgs.forEach(function(el){el.addEventListener('click',function(){im.src=el.getAttribute('src');im.alt=el.alt;bx.classList.add('on');document.documentElement.style.overflow='hidden'})})})();
