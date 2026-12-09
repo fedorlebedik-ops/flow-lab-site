@@ -245,3 +245,6 @@ footer .fl{display:flex;gap:22px;flex-wrap:wrap}
 
 /* touch: no sticky hover */
 @media(hover:none){.nav .in:hover{opacity:1}}
+/* typography: balanced headings, no lone last word */
+h1,h2,h3,summary,.pains b,.princ b,.fname{text-wrap:balance}
+p,li,.lead,.princ span{text-wrap:pretty}
