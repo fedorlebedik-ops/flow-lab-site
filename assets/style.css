@@ -4,6 +4,9 @@
    COLOUR pure black #000, white #f2f2f0, greys; colour only inside the system screenshots
    TYPE   Inter Tight 500 + Inter Tight 400
    LAYOUT laptop: hand full-bleed right, title lower-left; phone: hand, then title */
+/* Шрифт со своего домена (без Google Fonts): быстрее первый экран и доступно в РФ */
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/inter-tight-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/inter-tight-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:#000;--ink:#f2f2f0;--mute:#8d8d89;--dim:#2a2a28;--line:#1f1f1e;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{overflow-x:clip}
@@ -24,6 +27,8 @@ a,button,summary,label{touch-action:manipulation}
 .nav .in:hover{color:#000;opacity:.88}
 .ld{opacity:0;transform:translateY(14px);animation:ld .8s var(--ease) forwards}
 @keyframes ld{to{opacity:1;transform:none}}
+.hero h1.ld{opacity:.01}
+.shot img{height:auto}
 .nav.ld{transform:translate(-50%,-10px);animation-name:ldn}
 @keyframes ldn{to{opacity:1;transform:translate(-50%,0)}}
 h1{font-weight:500;font-size:clamp(40px,5.4vw,80px);line-height:1.02;letter-spacing:-.035em}
@@ -145,7 +150,7 @@ details p{color:var(--mute);margin-top:12px;max-width:40em}
 .ints div+div,.flow li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}
 .ph{padding-top:110px}
 }
-@media(prefers-reduced-motion:reduce){.ld{animation:none;opacity:1;transform:none}.nav.ld{transform:translateX(-50%)}.cube,.caps p,.rv{transition:none}.rv{opacity:1;transform:none}.pic img{opacity:1}.shot img{transform:none;transition:none}.rimg img{transition:none}#star i{animation:none}.caps p{filter:none}}
+@media(prefers-reduced-motion:reduce){.ld{animation:none;opacity:1;transform:none}.hero h1.ld{opacity:1}.nav.ld{transform:translateX(-50%)}.cube,.caps p,.rv{transition:none}.rv{opacity:1;transform:none}.pic img{opacity:1}.shot img{transform:none;transition:none}.rimg img{transition:none}#star i{animation:none}.caps p{filter:none}}
 
 /* roles */
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px}

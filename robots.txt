@@ -1,4 +1,8 @@
+# Flow Lab. Поисковики и ИИ-ассистенты (GPTBot, ClaudeBot, PerplexityBot, YandexBot и др.) допущены ко всему, кроме демо.
 User-agent: *
+Disallow: /demo/
+Disallow: /kontakty/
 Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&ysclid&from /
 
 Sitemap: https://flow-lab.pro/sitemap.xml
