@@ -8,12 +8,12 @@
 <link rel="canonical" href="https://flow-lab.pro/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Flow Lab — стандарты, модели и проверка проекта в Revit"><meta property="og:description" content="Система Flow Lab для архитектурных бюро: база стандартов проекта на сайте, правки расходятся по всем моделям Revit, замечания из Pilot-BIM, проверка модели перед выдачей.">
-<meta property="og:url" content="https://flow-lab.pro/"><meta property="og:image" content="https://flow-lab.pro/og.jpg?v=202612081631">
+<meta property="og:url" content="https://flow-lab.pro/"><meta property="og:image" content="https://flow-lab.pro/og.jpg?v=202612091033">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.svg?v=202612081631" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612081631" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612081631">
+<link rel="icon" href="/favicon.svg?v=202612091033" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612091033" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612091033">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=202612081631">
+<link rel="stylesheet" href="/assets/style.css?v=202612091033">
 </head>
 <body>
 <nav class="nav ld" id="nav"><a class="logo" href="/">Flow Lab</a><a class="hide" href="/kak-rabotaem/">Как <i>это </i>работает</a><a class="hide" href="/pro-proekt/">О проекте</a><a class="in" href="/demo/">Войти</a></nav>
@@ -22,11 +22,11 @@
  <header class="hero" id="hero">
   <div class="pic"><img id="hand" src="/assets/img/hand.jpg" alt="Рука, к которой стекаются курсоры"><canvas id="swarm"></canvas></div>
   <div class="t">
-   <h1 class="ld" style="animation-delay:.5s">Стандарты, модели и проверка проекта в одной системе</h1>
-   <p class="lead ld" style="animation-delay:.8s">Для бюро, которые проектируют в Revit.</p>
-   <div class="ld" style="animation-delay:1s"><a class="btn" href="#contact">Обсудить внедрение</a></div>
+   <h1 class="ld" style="animation-delay:.15s">Стандарты, модели и проверка проекта в одной системе</h1>
+   <p class="lead ld" style="animation-delay:.23s">Для бюро, которые проектируют в Revit.</p>
+   <div class="ld" style="animation-delay:.3s"><a class="btn" href="#contact">Обсудить внедрение</a></div>
   </div>
-  <div class="corner ld" style="animation-delay:2.6s">Revit 2021–2026<br>Интеграция с Pilot-BIM</div>
+  <div class="corner ld" style="animation-delay:.9s">Revit 2021–2026<br>Интеграция с Pilot-BIM</div>
  </header>
 </section>
 
@@ -97,11 +97,11 @@
  <div>
   <form id="lead" novalidate>
    <div class="f2">
-    <label for="f-name"><span>Имя <em class="req">*</em></span><input id="f-name" name="name" autocomplete="name" required></label>
-    <label for="f-firm">Бюро<input id="f-firm" name="firm" autocomplete="organization"></label>
+    <label for="f-name"><span>Имя <em class="req">*</em></span><input id="f-name" name="name" autocomplete="name" maxlength="120" required></label>
+    <label for="f-firm">Бюро<input id="f-firm" name="firm" autocomplete="organization" maxlength="160"></label>
    </div>
-   <label for="f-contact"><span>Телефон <em class="req">*</em></span><input id="f-contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
-   <label for="f-msg">Проект<textarea id="f-msg" name="msg" placeholder="Раздел, стадия, есть ли требования заказчика"></textarea></label>
+   <label for="f-contact"><span>Телефон <em class="req">*</em></span><input id="f-contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" maxlength="40" required></label>
+   <label for="f-msg">Проект<textarea id="f-msg" name="msg" maxlength="2000" placeholder="Раздел, стадия, есть ли требования заказчика"></textarea></label>
    <label class="cons" for="f-ok"><input type="checkbox" id="f-ok"> <span>Согласен на обработку персональных данных по <a href="/privacy/">политике</a></span></label>
    <input id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
    <button class="btn" type="submit">Отправить заявку</button>
@@ -117,6 +117,6 @@
 <footer><span>Flow Lab, 2026</span><span class="fl"><a href="mailto:fedor@flow-lab.pro">fedor@flow-lab.pro</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал</a><a href="/privacy/">Политика данных</a></span></footer>
 <canvas id="veil"></canvas>
 <div id="star" aria-hidden="true"><i></i><b></b></div>
-<script src="/assets/app.js?v=202612081631"></script>
+<script src="/assets/app.js?v=202612091033"></script>
 </body>
 </html>
