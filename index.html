@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flow Lab — стандарты, модели и проверка проекта в Revit</title>
-<meta name="description" content="Система Flow Lab для архитектурных бюро: база стандартов проекта на сайте, правки расходятся по всем моделям Revit, замечания из Pilot-BIM, проверка модели перед выдачей.">
+<title>Flow Lab: автоматизация BIM-стандартов и проверки моделей Revit</title>
+<meta name="description" content="Flow Lab внедряет в проектные бюро систему для Revit: база стандартов проекта на сайте, правки расходятся по всем моделям, проверка перед выдачей, замечания из Pilot-BIM.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://flow-lab.pro/">
-<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Flow Lab — стандарты, модели и проверка проекта в Revit"><meta property="og:description" content="Система Flow Lab для архитектурных бюро: база стандартов проекта на сайте, правки расходятся по всем моделям Revit, замечания из Pilot-BIM, проверка модели перед выдачей.">
-<meta property="og:url" content="https://flow-lab.pro/"><meta property="og:image" content="https://flow-lab.pro/og.jpg?v=202612081631">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Flow Lab">
+<meta property="og:title" content="Flow Lab: автоматизация BIM-стандартов и проверки моделей Revit"><meta property="og:description" content="Flow Lab внедряет в проектные бюро систему для Revit: база стандартов проекта на сайте, правки расходятся по всем моделям, проверка перед выдачей, замечания из Pilot-BIM.">
+<meta property="og:url" content="https://flow-lab.pro/"><meta property="og:image" content="https://flow-lab.pro/og.jpg?v=202612091107"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Flow Lab: стандарты, модели и проверка проекта в одной системе">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Flow Lab: автоматизация BIM-стандартов и проверки моделей Revit"><meta name="twitter:description" content="Flow Lab внедряет в проектные бюро систему для Revit: база стандартов проекта на сайте, правки расходятся по всем моделям, проверка перед выдачей, замечания из Pilot-BIM."><meta name="twitter:image" content="https://flow-lab.pro/og.jpg?v=202612091107">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.svg?v=202612081631" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612081631" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612081631">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=202612081631">
+<link rel="icon" href="/favicon.svg?v=202612091107" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612091107" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612091107">
+<link rel="preload" href="/assets/fonts/inter-tight-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/hand.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/assets/style.css?v=202612091107">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://flow-lab.pro/#org","name":"Flow Lab","alternateName":["FlowLab","Флоу Лаб"],"url":"https://flow-lab.pro/","logo":"https://flow-lab.pro/icon-512.png","image":"https://flow-lab.pro/og.jpg","description":"Flow Lab внедряет в проектные бюро систему для Revit: база стандартов проекта, правки расходятся по всем моделям, проверка модели по требованиям заказчика перед выдачей, замечания из Pilot-BIM.","email":"fedor@flow-lab.pro","telephone":"+7 950 033-70-66","areaServed":"RU","founder":{"@id":"https://flow-lab.pro/pro-proekt/#fedor"},"sameAs":["https://t.me/Flow_lab_pro"],"knowsAbout":["Revit","BIM","автоматизация Revit","автоматизация BIM","BIM-стандарт","EIR","Pilot-BIM","проверка информационной модели"]},{"@type":"WebSite","@id":"https://flow-lab.pro/#website","name":"Flow Lab","url":"https://flow-lab.pro/","inLanguage":"ru","publisher":{"@id":"https://flow-lab.pro/#org"}},{"@type":"Person","@id":"https://flow-lab.pro/pro-proekt/#fedor","name":"Фёдор Лебедик","alternateName":["Федор Лебедик","Fedor Lebedik"],"jobTitle":"Основатель Flow Lab, архитектор и BIM-менеджер","worksFor":{"@id":"https://flow-lab.pro/#org"},"url":"https://flow-lab.pro/pro-proekt/","image":"https://flow-lab.pro/assets/img/fedor_cut.webp","sameAs":["https://t.me/F_Lebedik"],"knowsAbout":["Revit","BIM","автоматизация Revit","архитектурное проектирование"]}]}</script>
 </head>
 <body>
-<nav class="nav ld" id="nav"><a class="logo" href="/">Flow Lab</a><a class="hide" href="/kak-rabotaem/">Как <i>это </i>работает</a><a class="hide" href="/pro-proekt/">О проекте</a><a class="in" href="/demo/">Войти</a></nav>
+<nav class="nav ld" id="nav"><a class="logo" href="/">Flow Lab</a><a class="hide" href="/kak-rabotaem/">Как <i>это </i>работает</a><a class="hide" href="/pro-proekt/">О проекте</a><a class="in" href="/demo/">Войти</a></nav>
 
 <section class="hwrap" id="hwrap">
  <header class="hero" id="hero">
-  <div class="pic"><img id="hand" src="/assets/img/hand.jpg" alt="Рука, к которой стекаются курсоры"><canvas id="swarm"></canvas></div>
+  <div class="pic"><img id="hand" src="/assets/img/hand.jpg" alt="Рука, к которой стекаются курсоры" width="2000" height="1131" fetchpriority="high"><canvas id="swarm"></canvas></div>
   <div class="t">
-   <h1 class="ld" style="animation-delay:.5s">Стандарты, модели и проверка проекта в одной системе</h1>
-   <p class="lead ld" style="animation-delay:.8s">Для бюро, которые проектируют в Revit.</p>
-   <div class="ld" style="animation-delay:1s"><a class="btn" href="#contact">Обсудить внедрение</a></div>
+   <h1 class="ld" style="animation-delay:.15s">Стандарты, модели и проверка проекта в одной системе</h1>
+   <p class="lead ld" style="animation-delay:.23s">Автоматизация BIM-стандарта для бюро, которые проектируют в Revit.</p>
+   <div class="ld" style="animation-delay:.3s"><a class="btn" href="#contact">Обсудить внедрение</a></div>
   </div>
-  <div class="corner ld" style="animation-delay:2.6s">Revit 2021–2026<br>Интеграция с Pilot-BIM</div>
+  <div class="corner ld" style="animation-delay:.9s">Revit 2021–2026<br>Интеграция с Pilot-BIM</div>
  </header>
 </section>
 
 <section class="words" id="words">
  <div class="stick">
   <ul class="wl">
-   <li><span class="cube"><b>Стандарты</b><i>Стандарты</i></span><span class="d">Типы, цвета и марки раздела на сайте. У каждого свой вход.</span></li>
+   <li><span class="cube"><b>Стандарты</b><i>Стандарты</i></span><span class="d">Типы, цвета и марки раздела на сайте. У каждого свой вход.</span></li>
    <li><span class="cube"><b>Модели</b><i>Модели</i></span><span class="d">ГАП меняет тип стены. Получают все модели.</span></li>
-   <li><span class="cube"><b>Замечания</b><i>Замечания</i></span><span class="d">Приходят из Pilot-BIM сразу к исполнителю.</span></li>
-   <li><span class="cube"><b>Проверка</b><i>Проверка</i></span><span class="d">Модель проверена по правилам заказчика до выдачи.</span></li>
-   <li><span class="cube"><b>Плагины</b><i>Плагины</i></span><span class="d">Авторские кнопки под ваш раздел. По желанию.</span></li>
+   <li><span class="cube"><b>Замечания</b><i>Замечания</i></span><span class="d">Приходят из Pilot-BIM сразу к исполнителю.</span></li>
+   <li><span class="cube"><b>Проверка</b><i>Проверка</i></span><span class="d">Модель проверена по правилам заказчика до выдачи.</span></li>
+   <li><span class="cube"><b>Плагины</b><i>Плагины</i></span><span class="d">Авторские кнопки под ваш раздел. По желанию.</span></li>
   </ul>
   <div class="deck">
    <div class="cards" id="cards">
-    <img src="/assets/img/s_std.jpg" alt="Карточка типа стены в базе">
-    <img src="/assets/img/s_models.jpg" alt="Список моделей проекта с версией базы">
-    <img src="/assets/img/s_pilot.jpg" alt="Замечания из Pilot-BIM с исполнителями">
-    <img src="/assets/img/s_check.jpg" alt="Проверка модели перед выдачей">
-    <img src="/assets/img/s_plug.jpg" alt="Вкладка Flow Lab в Revit">
+    <img src="/assets/img/s_std.jpg" alt="Карточка типа стены в базе" width="1600" height="906" decoding="async">
+    <img src="/assets/img/s_models.jpg" alt="Список моделей проекта с версией базы" width="1600" height="906" decoding="async">
+    <img src="/assets/img/s_pilot.jpg" alt="Замечания из Pilot-BIM с исполнителями" width="1600" height="906" decoding="async">
+    <img src="/assets/img/s_check.jpg" alt="Проверка модели перед выдачей" width="1600" height="906" decoding="async">
+    <img src="/assets/img/s_plug.jpg" alt="Вкладка Flow Lab в Revit" width="1600" height="906" decoding="async">
    </div>
    <div class="caps" id="caps">
-    <p class="on">ГАП открыл стены, поменял цвет и описание. Правка подписана.</p>
-    <p>Правка разошлась по проекту: пять моделей из пяти.</p>
-    <p>Замечания с автором и разделом, сразу у исполнителя.</p>
+    <p class="on">ГАП открыл стены, поменял цвет и описание. Правка подписана.</p>
+    <p>Правка разошлась по проекту: пять моделей из пяти.</p>
+    <p>Замечания с автором и разделом, сразу у исполнителя.</p>
     <p>Что можно исправить без человека, система исправляет сама.</p>
-    <p>Отделка, развёртки, ведомости. До четырёх кнопок на раздел, по желанию.</p>
+    <p>Отделка, развёртки, ведомости. До четырёх кнопок на раздел, по желанию.</p>
    </div>
    <div class="prog" id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   </div>
@@ -61,62 +64,62 @@
 
 <section class="band" id="team">
  <p class="kick">Команда</p>
- <h2>Что получает каждый в команде</h2>
+ <h2>Что получает каждый в команде</h2>
  <div class="rgrid">
-  <article class="role rv"><div class="rimg"><img src="/assets/img/r_gap.jpg" alt="" loading="lazy"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#f2f2f0" stroke="#000" stroke-width="1.4"/></svg><em style="background:#f2f2f0">ГАП</em></div></div><h3>ГАП</h3><p>Меняет стандарт сам, в браузере. Без BIM-отдела и без Revit.</p></article>
-  <article class="role rv"><div class="rimg"><img src="/assets/img/r_arch.jpg" alt="" loading="lazy"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#c9c3b5" stroke="#000" stroke-width="1.4"/></svg><em style="background:#c9c3b5">Архитектор</em></div></div><h3>Архитектор</h3><p>Не ищет актуальные типы. Нажал «Получить из базы», и модель как в стандарте.</p></article>
-  <article class="role rv"><div class="rimg"><img src="/assets/img/r_bim.jpg" alt="" loading="lazy"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#9aa59c" stroke="#000" stroke-width="1.4"/></svg><em style="background:#9aa59c">BIM-менеджер</em></div></div><h3>BIM-менеджер</h3><p>Не правит каждую модель руками. Проверка перед выдачей, исправления кнопкой.</p></article>
+  <article class="role rv"><div class="rimg"><img src="/assets/img/r_gap.jpg" alt="ГАП в команде проекта" width="800" height="600" loading="lazy" decoding="async"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#f2f2f0" stroke="#000" stroke-width="1.4"/></svg><em style="background:#f2f2f0">ГАП</em></div></div><h3>ГАП</h3><p>Меняет стандарт сам, в браузере. Без BIM-отдела и без Revit.</p></article>
+  <article class="role rv"><div class="rimg"><img src="/assets/img/r_arch.jpg" alt="Архитектор в команде проекта" width="800" height="600" loading="lazy" decoding="async"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#c9c3b5" stroke="#000" stroke-width="1.4"/></svg><em style="background:#c9c3b5">Архитектор</em></div></div><h3>Архитектор</h3><p>Не ищет актуальные типы. Нажал «Получить из базы», и модель как в стандарте.</p></article>
+  <article class="role rv"><div class="rimg"><img src="/assets/img/r_bim.jpg" alt="BIM-менеджер в команде проекта" width="800" height="600" loading="lazy" decoding="async"><div class="mc"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#9aa59c" stroke="#000" stroke-width="1.4"/></svg><em style="background:#9aa59c">BIM-менеджер</em></div></div><h3>BIM-менеджер</h3><p>Не правит каждую модель руками. Проверка перед выдачей, исправления кнопкой.</p></article>
  </div>
 </section>
 
 <section class="band" style="padding-top:0">
  <p class="kick">Интеграции</p>
- <h2>Работает там, где вы уже работаете</h2>
+ <h2>Работает там, где вы уже работаете</h2>
  <div class="ints">
-  <div><b>Revit 2021–2026</b><span>Две кнопки во вкладке: получить из базы и внести в базу.</span></div>
-  <div><b>Pilot-BIM</b><span>Замечания заказчика попадают в систему с автором и разделом.</span></div>
-  <div><b>Ваша СОД</b><span>Если у вас другая среда общих данных, подключим её.</span></div>
+  <div><b>Revit 2021–2026</b><span>Две кнопки во вкладке: получить из базы и внести в базу.</span></div>
+  <div><b>Pilot-BIM</b><span>Замечания заказчика попадают в систему с автором и разделом.</span></div>
+  <div><b>Ваша СОД</b><span>Если у вас другая среда общих данных, подключим её.</span></div>
  </div>
 </section>
 
 <section class="band flow bgx bgfull" style="--bgimg:url(/assets/img/bg_full.jpg);--bgop:.6">
  <p class="kick">Как начинаем</p>
- <h2>Месяц на одном проекте</h2>
+ <h2>Месяц на одном проекте</h2>
  <ol>
-  <li><b>Разбор</b><span>Исходные и требования заказчика разбираем за сутки.</span></li>
+  <li><b>Разбор</b><span>Исходные и требования заказчика разбираем за сутки.</span></li>
   <li><b>Внедрение</b><span>Собираем базу, учим команду, ведём проект вместе.</span></li>
-  <li><b>Подписка</b><span>Со второго месяца. Новые проекты подключаем в той же системе.</span></li>
+  <li><b>Подписка</b><span>Со второго месяца. Новые проекты подключаем в той же системе.</span></li>
  </ol>
- <p class="note">Цены в коммерческом предложении. <a href="/kak-rabotaem/">Подробно, как это работает</a></p>
+ <p class="note">Цены в коммерческом предложении. <a href="/kak-rabotaem/">Подробно, как это работает</a></p>
 </section>
 <section class="band end" id="contact">
  <div>
   <h2>Обсудить внедрение</h2>
-  <p class="lead">Расскажите про проект. Ответим в течение рабочего дня.</p>
+  <p class="lead">Расскажите про проект. Ответим в течение рабочего дня.</p>
  </div>
  <div>
   <form id="lead" novalidate>
    <div class="f2">
-    <label for="f-name"><span>Имя <em class="req">*</em></span><input id="f-name" name="name" autocomplete="name" required></label>
-    <label for="f-firm">Бюро<input id="f-firm" name="firm" autocomplete="organization"></label>
+    <label for="f-name"><span>Имя <em class="req">*</em></span><input id="f-name" name="name" autocomplete="name" maxlength="120" required></label>
+    <label for="f-firm">Бюро<input id="f-firm" name="firm" autocomplete="organization" maxlength="160"></label>
    </div>
-   <label for="f-contact"><span>Телефон <em class="req">*</em></span><input id="f-contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
-   <label for="f-msg">Проект<textarea id="f-msg" name="msg" placeholder="Раздел, стадия, есть ли требования заказчика"></textarea></label>
-   <label class="cons" for="f-ok"><input type="checkbox" id="f-ok"> <span>Согласен на обработку персональных данных по <a href="/privacy/">политике</a></span></label>
+   <label for="f-contact"><span>Телефон <em class="req">*</em></span><input id="f-contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" maxlength="40" required></label>
+   <label for="f-msg">Проект<textarea id="f-msg" name="msg" maxlength="2000" placeholder="Раздел, стадия, есть ли требования заказчика"></textarea></label>
+   <label class="cons" for="f-ok"><input type="checkbox" id="f-ok"> <span>Согласен на обработку персональных данных по <a href="/privacy/">политике</a></span></label>
    <input id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
    <button class="btn" type="submit">Отправить заявку</button>
    <p id="fmsg"></p>
   </form>
   <div class="done" id="done">
    <h3>Спасибо, заявка отправлена</h3>
-   <p>Ответим в течение рабочего дня. Если хотите, свяжитесь с нами сами:</p>
+   <p>Ответим в течение рабочего дня. Если хотите, свяжитесь с нами сами:</p>
    <div class="row"><a class="btn" href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a class="btn ghost" href="https://wa.me/79500337066" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+79500337066">Позвонить</a><a class="btn ghost" id="mailGo" href="mailto:fedor@flow-lab.pro" style="display:none">Письмом</a></div>
   </div>
  </div>
 </section>
-<footer><span>Flow Lab, 2026</span><span class="fl"><a href="mailto:fedor@flow-lab.pro">fedor@flow-lab.pro</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал</a><a href="/privacy/">Политика данных</a></span></footer>
+<footer><span>Flow Lab, 2026</span><span class="fl"><a href="mailto:fedor@flow-lab.pro">fedor@flow-lab.pro</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал</a><a href="/avtomatizaciya-revit/">Автоматизация Revit</a><a href="/privacy/">Политика данных</a></span></footer>
 <canvas id="veil"></canvas>
 <div id="star" aria-hidden="true"><i></i><b></b></div>
-<script src="/assets/app.js?v=202612081631"></script>
+<script src="/assets/app.js?v=202612091107"></script>
 </body>
 </html>
