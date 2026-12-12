@@ -268,3 +268,6 @@ p,li,.lead,.princ span{text-wrap:pretty}
 .ck a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .ck button{flex:none;padding:9px 16px;border-radius:999px;border:0;background:var(--ink);color:#000;font:500 14px 'Inter Tight',sans-serif;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.ck{transition:none}}
+.ask{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.ask .btn{margin-top:0}
+.ask span{color:var(--mute);font-size:15px;max-width:22em}
