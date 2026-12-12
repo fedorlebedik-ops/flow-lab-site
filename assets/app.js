@@ -104,23 +104,63 @@ const tocA=$$('#toc a');
 if(tocA.length){const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tocA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});$$('.ch').forEach(s=>tio.observe(s))}
 
 /* form: sends the request to the Flow Lab script (sheet + Telegram); without it, e-mail/Telegram by hand */
+/* Yandex Metrika goals: only when the counter is on the page (window.FL_YM set by build.py) */
+const goal=(n,p)=>{try{if(window.FL_YM&&window.ym)ym(window.FL_YM,'reachGoal',n,p)}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+ if(h.startsWith('tel:'))goal('click_phone');else if(h.includes('wa.me'))goal('click_whatsapp');else if(h.includes('t.me/'))goal('click_telegram');else if(h.startsWith('mailto:'))goal('click_mail');
+ if(/^(tel:|mailto:)|wa\.me|t\.me\//.test(h))goal('contact_click');
+ if(h.includes('#contact'))goal('cta_click')},true);
+const fmView=$('#contact');
+if(fmView){const fo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){goal('form_view');fo.disconnect()}},{threshold:.3});fo.observe(fmView)}
+let fmStarted=false;
+document.addEventListener('focusin',e=>{if(!fmStarted&&e.target.closest&&e.target.closest('#lead')){fmStarted=true;goal('form_start')}});
+const tSpent=setTimeout(()=>goal('time_60s'),60000);
+/* cookie notice: shown once, only with Metrika */
+if(window.FL_YM){let seen=null;try{seen=localStorage.getItem('fl-ck')}catch(e){}
+ if(!seen){const ck=document.createElement('div');ck.className='ck';ck.innerHTML='<span>Сайт использует cookie и Яндекс Метрику, чтобы понимать, какие страницы полезны. <a href="/privacy/">Подробнее</a></span><button type="button">Понятно</button>';
+  document.body.appendChild(ck);requestAnimationFrame(()=>ck.classList.add('on'));
+  ck.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem('fl-ck','1')}catch(e){}ck.classList.remove('on');setTimeout(()=>ck.remove(),400)})}}
+
 const LEAD_URL='https://crmotfedi.ru/api/lead';
 const fm=$('#lead');
 if(fm)fm.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id).value.trim(),n=v('f-name'),c=v('f-contact'),m=$('#fmsg'),bt=fm.querySelector('.btn');
  if(!n){m.textContent='Напишите, как к вам обращаться.';$('#f-name').focus();return}
- if(c.replace(/\D/g,'').length<10){m.textContent='Укажите телефон, чтобы мы могли связаться.';$('#f-contact').classList.add('bad');$('#f-contact').focus();return}
+ const tg=c.replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i,'').replace(/^@/,'');
+ const isTg=/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg),isPh=c.replace(/\D/g,'').length>=10;
+ if(!isTg&&!isPh){m.textContent='Укажите телефон или ник в Telegram, чтобы мы могли связаться.';$('#f-contact').classList.add('bad');$('#f-contact').focus();return}
+ const cc=isPh&&!/[A-Za-z]/.test(c)?c:'Telegram @'+tg;
  $('#f-contact').classList.remove('bad');
  if(!$('#f-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
  m.textContent='';
- const body=`Имя: ${n}\nБюро: ${v('f-firm')||'—'}\nТелефон: ${c}\nПроект: ${v('f-msg')||'—'}`;
+ const body=`Имя: ${n}\nБюро: ${v('f-firm')||'—'}\nКонтакт: ${cc}\nПроект: ${v('f-msg')||'—'}`;
  $('#mailGo').href='mailto:fedor@flow-lab.pro?subject='+encodeURIComponent('Заявка на внедрение Flow Lab')+'&body='+encodeURIComponent(body);
  const manual=()=>{fm.style.display='none';$('#done').classList.add('on')};
  const fail=()=>{$('#done h3').textContent='Заявка не ушла';$('#done p').textContent='Похоже, сбой связи. Напишите нам напрямую, это быстрее:';$('#mailGo').style.display='';manual()};
  if(!LEAD_URL)return fail();
- const d=new URLSearchParams({name:n,firm:v('f-firm'),contact:c,msg:v('f-msg'),page:location.pathname,website:v('f-web')});
+ const d=new URLSearchParams({name:n,firm:v('f-firm'),contact:cc,msg:v('f-msg'),page:location.pathname,website:v('f-web')});
  bt.disabled=true;bt.textContent='Отправляем…';
- fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;manual()}).catch(fail);
+ fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;goal('lead_sent',{page:location.pathname});manual()}).catch(()=>{goal('lead_fail');fail()});
+});
+
+/* PDF-справочник за контакт */
+const pf=$('#pdfget');
+if(pf)pf.addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>$('#'+id).value.trim(),n=v('p-name'),c=v('p-contact'),m=$('#pmsg'),bt=pf.querySelector('.btn');
+ if(!n){m.textContent='Напишите, как к вам обращаться.';$('#p-name').focus();return}
+ const tg=c.replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i,'').replace(/^@/,'');
+ const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c),isPh=!/[A-Za-z@]/.test(c)&&c.replace(/\D/g,'').length>=10,isTg=!isMail&&/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg);
+ if(!isMail&&!isPh&&!isTg){m.textContent='Укажите телефон, ник в Telegram или почту.';$('#p-contact').classList.add('bad');$('#p-contact').focus();return}
+ $('#p-contact').classList.remove('bad');
+ if(!$('#p-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
+ m.textContent='';
+ const cc=isMail?c:isPh?c:'Telegram @'+tg;
+ const show=()=>{pf.style.display='none';$('#pdone').classList.add('on')};
+ const d=new URLSearchParams({name:n,firm:v('p-firm'),contact:cc,msg:'Запросил PDF «40 пунктов проверки модели АР»',page:location.pathname,website:v('p-web')});
+ bt.disabled=true;bt.textContent='Готовим…';
+ const ok=()=>{goal('pdf_lead',{page:location.pathname});show()};
+ if(!LEAD_URL)return ok();
+ fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;ok()}).catch(()=>{goal('lead_fail');show()});
 });
 
 /* page transition: smooth fade */

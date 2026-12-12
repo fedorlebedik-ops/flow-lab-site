@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Требования к информационной модели: что проверяют в модели АР, 40 пунктов | Flow Lab</title>
+<meta name="description" content="Что проверяют заказчик и экспертиза в модели Revit раздела АР: файлы и координаты, уровни, параметры и классификатор, помещения, выгрузка IFC. 40 пунктов и экспресс-тест, PDF-справочник.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://flow-lab.pro/trebovaniya-k-modeli/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Flow Lab">
+<meta property="og:title" content="Требования к информационной модели: что проверяют в модели АР, 40 пунктов | Flow Lab"><meta property="og:description" content="Что проверяют заказчик и экспертиза в модели Revit раздела АР: файлы и координаты, уровни, параметры и классификатор, помещения, выгрузка IFC. 40 пунктов и экспресс-тест, PDF-справочник.">
+<meta property="og:url" content="https://flow-lab.pro/trebovaniya-k-modeli/"><meta property="og:image" content="https://flow-lab.pro/og.jpg?v=202612121808"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Flow Lab: стандарты, модели и проверка проекта в одной системе">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Требования к информационной модели: что проверяют в модели АР, 40 пунктов | Flow Lab"><meta name="twitter:description" content="Что проверяют заказчик и экспертиза в модели Revit раздела АР: файлы и координаты, уровни, параметры и классификатор, помещения, выгрузка IFC. 40 пунктов и экспресс-тест, PDF-справочник."><meta name="twitter:image" content="https://flow-lab.pro/og.jpg?v=202612121808">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg?v=202612121808" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612121808" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612121808">
+<link rel="preload" href="/assets/fonts/inter-tight-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=202612121808">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://flow-lab.pro/#org","name":"Flow Lab","alternateName":["FlowLab","Флоу Лаб"],"url":"https://flow-lab.pro/","logo":"https://flow-lab.pro/icon-512.png","image":"https://flow-lab.pro/og.jpg","description":"Flow Lab внедряет в проектные бюро систему для Revit: база стандартов проекта, правки расходятся по всем моделям, проверка модели по требованиям заказчика перед выдачей, замечания из Pilot-BIM.","email":"fedor@flow-lab.pro","telephone":"+7 950 033-70-66","areaServed":"RU","founder":{"@id":"https://flow-lab.pro/pro-proekt/#fedor"},"sameAs":["https://t.me/Flow_lab_pro"],"knowsAbout":["Revit","BIM","автоматизация Revit","автоматизация BIM","BIM-стандарт","EIR","Pilot-BIM","проверка информационной модели"]},{"@type":"WebSite","@id":"https://flow-lab.pro/#website","name":"Flow Lab","url":"https://flow-lab.pro/","inLanguage":"ru","publisher":{"@id":"https://flow-lab.pro/#org"}},{"@type":"Person","@id":"https://flow-lab.pro/pro-proekt/#fedor","name":"Фёдор Лебедик","alternateName":["Федор Лебедик","Fedor Lebedik"],"jobTitle":"Основатель Flow Lab, архитектор и BIM-менеджер","worksFor":{"@id":"https://flow-lab.pro/#org"},"url":"https://flow-lab.pro/pro-proekt/","image":"https://flow-lab.pro/assets/img/fedor_cut.webp","sameAs":["https://t.me/F_Lebedik"],"knowsAbout":["Revit","BIM","автоматизация Revit","архитектурное проектирование"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Flow Lab","item":"https://flow-lab.pro/"},{"@type":"ListItem","position":2,"name":"Требования к модели","item":"https://flow-lab.pro/trebovaniya-k-modeli/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какие требования к информационной модели проверяет заказчик?","acceptedAnswer":{"@type":"Answer","text":"Чаще всего данные, а не геометрию: имена файлов и уровней, сведения о проекте, параметры из файла общих параметров заказчика, коды классификатора, помещения и марки. Полный список из 40 пунктов выше."}},{"@type":"Question","name":"Чем требования экспертизы отличаются от EIR девелопера?","acceptedAnswer":{"@type":"Answer","text":"Экспертиза публикует общие правила для всех: формат IFC, координаты, классификатор, состав модели. EIR девелопера добавляет свои параметры, шаблоны имён и проверку при каждой выдаче. Пункты в основном совпадают."}},{"@type":"Question","name":"Обязательна ли информационная модель?","acceptedAnswer":{"@type":"Answer","text":"С 1 июля 2024 года на стадии проектирования для застройщиков многоквартирных домов, которые привлекают деньги дольщиков, и для госзаказа (ПП № 331 в редакции ПП № 2357)."}},{"@type":"Question","name":"Можно ли проверять модель автоматически?","acceptedAnswer":{"@type":"Answer","text":"Да. Требования заказчика описываются правилами, и модель проверяется перед каждой выдачей. В системе Flow Lab часть ошибок исправляется кнопкой, остальное выводится списком."}}]},{"@type":"Article","headline":"Что проверяют в модели АР перед приёмкой: 40 пунктов","inLanguage":"ru","url":"https://flow-lab.pro/trebovaniya-k-modeli/","image":"https://flow-lab.pro/og.jpg","author":{"@id":"https://flow-lab.pro/pro-proekt/#fedor"},"publisher":{"@id":"https://flow-lab.pro/#org"},"datePublished":"2026-12-12","dateModified":"2026-12-12"}]}</script>
+<script>window.FL_YM=115046826;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(115046826,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/115046826" style="position:absolute;left:-9999px" alt=""></div></noscript>
+</head>
+<body>
+<nav class="nav" id="nav"><a class="logo" href="/">Flow Lab</a><a class="hide" href="/kak-rabotaem/">Как <i>это </i>работает</a><a class="hide" href="/pro-proekt/">О проекте</a><a class="in" href="https://pult.flow-lab.pro/">Войти</a></nav>
+
+<header class="ph bgx" style="--bgimg:url(/assets/img/bg_model.jpg);--bgop:.6">
+ <h1>Требования к информационной модели: что проверяют в модели АР перед приёмкой</h1>
+ <p class="lead">40 пунктов из открытых требований госэкспертиз, правил Минстроя и EIR девелоперов. Экспресс-тест на 10 минут и PDF-справочник, где к каждому пункту есть подсказка, как проверить в Revit.</p>
+ <a class="btn" href="#pdf">Получить PDF</a>
+</header>
+
+<div class="doc">
+ <ul class="toc" id="toc">
+  <li><a href="#why">Зачем это</a></li>
+  <li><a href="#test">Экспресс-тест</a></li>
+  <li><a href="#list">40 пунктов</a></li>
+  <li><a href="#pdf">PDF-справочник</a></li>
+  <li><a href="#faq">Вопросы</a></li>
+ </ul>
+ <main>
+  <section class="ch" id="why">
+   <h2 class="rv">Модель не прошла проверку, акт не подписан</h2>
+   <p class="lead rv">Заказчик проверяет модель при каждой выдаче. В EIR девелоперов обычно прямо написано: без прохождения проверки акт по комплекту не подписывается.</p>
+   <ul class="facts rv">
+    <li><b>С 1 июля 2024</b><br>модель обязательна для застройщиков МКД с деньгами дольщиков (ПП № 331, ред. ПП № 2357)</li>
+    <li><b>44 % строящегося жилья</b><br>у застройщиков, которые уже применяют или пилотируют ТИМ (ДОМ.РФ, 01.07.2024)</li>
+    <li><b>Чаще всего замечания по данным</b><br>параметры, коды, помещения и имена; на чертеже их не видно</li>
+   </ul>
+  </section>
+
+  <section class="ch" id="test">
+   <h2 class="rv">Экспресс-тест: 10 вопросов перед выдачей</h2>
+   <p class="lead rv">Откройте модель и ответьте на каждый вопрос «да» или «нет». Если «нет» больше четырёх, модель, скорее всего, вернут с замечаниями.</p>
+   <ol class="tl qk rv">
+     <li>Сведения о проекте заполнены полностью?</li>
+     <li>Параметры в модели из ФОП заказчика, а не свои с теми же именами?</li>
+     <li>В спецификации помещений нет «не размещено» и повторов номеров?</li>
+     <li>Имена помещений только из списка заказчика?</li>
+     <li>У элементов заполнены марка, этаж и секция?</li>
+     <li>Коды классификатора проставлены и актуальны?</li>
+     <li>Марки дверей и окон в модели совпадают с ведомостями на листах?</li>
+     <li>Нет дублей элементов и сотен предупреждений?</li>
+     <li>Нет частей, вариантов и моделей в контексте?</li>
+     <li>Модель и PDF этой выдачи не противоречат друг другу?</li>
+   </ol>
+  </section>
+
+  <section class="ch" id="list">
+   <h2 class="rv">40 пунктов проверки модели АР</h2>
+   <p class="lead rv">Сгруппированы по тому, где ошибка живёт в модели. Конкретные коды, шаблоны имён и допуски берите из требований своего заказчика.</p>
+   <h3 class="sg rv"><span>01</span>Файлы и координаты</h3>
+   <ol class="sl rv">
+     <li><span class="sn">01</span><div><b>Имя файла по шаблону заказчика</b> <em class="hot">часто в замечаниях</em><p>Поля через нижнее подчёркивание: шифр, корпус, раздел, иногда стадия и версия. Без пробелов и лишних символов.</p></div></li>
+     <li><span class="sn">02</span><div><b>Один корпус в одном файле</b><p>Несколько корпусов в одной модели не принимают. Крупный корпус делят по секциям или уровням так, как задано в ТЗ.</p></div></li>
+     <li><span class="sn">03</span><div><b>Базовая точка на пересечении осей 1 и А</b> <em class="hot">часто в замечаниях</em><p>Точка проекта стоит на первых осях на отметке 0,000, обычно по чистому полу первого этажа.</p></div></li>
+     <li><span class="sn">04</span><div><b>Привязка к местности</b><p>Координаты X, Y, Z, угол истинного севера и абсолютная отметка нуля в системе, которую задал заказчик. Совпадают с ПЗУ.</p></div></li>
+     <li><span class="sn">05</span><div><b>Общий координационный файл</b><p>Все разделы собраны в одних общих координатах, модели встают друг на друга без сдвига.</p></div></li>
+     <li><span class="sn">06</span><div><b>Единицы и округление</b><p>Длины в миллиметрах, отметки в метрах до тысячных, площади до сотых, объёмы до тысячных.</p></div></li>
+   </ol>
+   <h3 class="sg rv"><span>02</span>Уровни</h3>
+   <ol class="sl rv">
+     <li><span class="sn">07</span><div><b>Имена уровней по шаблону</b> <em class="hot">часто в замечаниях</em><p>Код типа уровня и отметка, например этаж, техэтаж, кровля. Одинаково во всех разделах.</p></div></li>
+     <li><span class="sn">08</span><div><b>Отметки по чистому полу</b><p>Уровень этажа стоит по чистому полу, а не по плите. При сложном рельефе ноль по самому низкому полу.</p></div></li>
+     <li><span class="sn">09</span><div><b>Нумерация этажей</b><p>Первый надземный = 1, подземные отрицательные или по правилу заказчика. Промежуточные уровни помечены отдельно.</p></div></li>
+     <li><span class="sn">10</span><div><b>Каждый элемент на своём уровне</b> <em class="hot">часто в замечаниях</em><p>Стены, двери и помещения привязаны к уровню своего этажа, а не к соседнему со смещением.</p></div></li>
+   </ol>
+   <h3 class="sg rv"><span>03</span>Сведения о проекте</h3>
+   <ol class="sl rv">
+     <li><span class="sn">11</span><div><b>Сведения о проекте заполнены</b> <em class="hot">часто в замечаниях</em><p>Шифр, название, адрес или кадастровый номер, отметка нуля, заказчик, проектировщик.</p></div></li>
+     <li><span class="sn">12</span><div><b>Корпус и секция у элементов</b> <em class="hot">часто в замечаниях</em><p>У элементов и помещений заполнены корпус и секция, если модель делится на секции.</p></div></li>
+     <li><span class="sn">13</span><div><b>Код классификатора объекта</b><p>Назначение объекта по классификатору, который указан в требованиях. Для жилья иногда ещё класс комфорта.</p></div></li>
+   </ol>
+   <h3 class="sg rv"><span>04</span>Параметры и классификатор</h3>
+   <ol class="sl rv">
+     <li><span class="sn">14</span><div><b>Параметры заказчика, а не свои</b> <em class="hot">часто в замечаниях</em><p>Нужны именно параметры из файла общих параметров заказчика. Свой параметр с тем же именем проверку не проходит.</p></div></li>
+     <li><span class="sn">15</span><div><b>Обязательные поля не пустые</b> <em class="hot">часто в замечаниях</em><p>Марка, наименование, этаж, секция и другие поля из таблицы атрибутов заказчика.</p></div></li>
+     <li><span class="sn">16</span><div><b>Код классификатора у каждого элемента</b> <em class="hot">часто в замечаниях</em><p>Код по классификатору из требований (КСИ, КЭЦИМ). Устаревшие коды и «не определено» не принимают. Указана редакция классификатора.</p></div></li>
+     <li><span class="sn">17</span><div><b>Материалы называются как в ведомостях</b><p>Имя материала однозначно находится в чертежах и спецификациях.</p></div></li>
+     <li><span class="sn">18</span><div><b>Марки как на чертежах</b> <em class="hot">часто в замечаниях</em><p>Марки стен, дверей, окон в модели совпадают с ведомостями и спецификациями на листах.</p></div></li>
+     <li><span class="sn">19</span><div><b>ГОСТ или ТУ у изделий</b><p>Для дверей, окон, люков, изоляции указан документ, по которому изделие выпускается.</p></div></li>
+     <li><span class="sn">20</span><div><b>Статус при реконструкции</b><p>Существующие и проектируемые элементы различаются атрибутом. Демонтаж вынесен в отдельную модель.</p></div></li>
+   </ol>
+   <h3 class="sg rv"><span>05</span>Помещения</h3>
+   <ol class="sl rv">
+     <li><span class="sn">21</span><div><b>Все помещения размещены</b> <em class="hot">часто в замечаниях</em><p>Нет помещений «не размещено» и «не окружено», нет лишних в спецификации.</p></div></li>
+     <li><span class="sn">22</span><div><b>Номер помещения уникален</b> <em class="hot">часто в замечаниях</em><p>В пределах этажа или корпуса номер не повторяется и совпадает с экспликацией.</p></div></li>
+     <li><span class="sn">23</span><div><b>Имя из списка заказчика</b> <em class="hot">часто в замечаниях</em><p>Наименования только из перечня заказчика или экспликации, без вариантов написания.</p></div></li>
+     <li><span class="sn">24</span><div><b>Помещение объёмное, от пола до потолка</b><p>Верхняя граница по потолку, а не по умолчанию. Объём и высота считаются правильно.</p></div></li>
+     <li><span class="sn">25</span><div><b>Площадь с нужной точностью</b><p>Площади до сотых, коэффициенты для балконов и лоджий там, где их требует заказчик.</p></div></li>
+     <li><span class="sn">26</span><div><b>Отделка знает своё помещение</b> <em class="hot">часто в замечаниях</em><p>У элементов отделки заполнен номер помещения и тип по ведомости отделки.</p></div></li>
+   </ol>
+   <h3 class="sg rv"><span>06</span>Состав и геометрия</h3>
+   <ol class="sl rv">
+     <li><span class="sn">27</span><div><b>Модель полная</b><p>Есть всё из перечня: стены, перекрытия, проёмы, двери, окна, витражи, лестницы, пандусы, ограждения, шахты, вентблоки, отделка, кровля, помещения.</p></div></li>
+     <li><span class="sn">28</span><div><b>Отверстия от 200×200 мм</b><p>Отверстия под сети 200×200 и больше смоделированы. Мелкие в лёгких перегородках можно не делать.</p></div></li>
+     <li><span class="sn">29</span><div><b>Стены всеми слоями</b><p>Стены и отделка со слоями и толщинами, с правильными примыканиями и проёмами.</p></div></li>
+     <li><span class="sn">30</span><div><b>Нет дублей и наложений</b> <em class="hot">часто в замечаниях</em><p>Два одинаковых элемента в одном месте искажают объёмы и ведомости.</p></div></li>
+     <li><span class="sn">31</span><div><b>Ничего не висит в воздухе</b><p>Элементы опираются на свою конструкцию, нет оторванных объектов на случайных отметках.</p></div></li>
+     <li><span class="sn">32</span><div><b>Обобщённые модели с наименованием</b><p>Если для элемента нет своей категории, он идёт как прокси, но с заполненным наименованием.</p></div></li>
+   </ol>
+   <h3 class="sg rv"><span>07</span>Чистота и выгрузка</h3>
+   <ol class="sl rv">
+     <li><span class="sn">33</span><div><b>Нет запрещённых приёмов</b> <em class="hot">часто в замечаниях</em><p>Части, варианты конструкции, модели в контексте, группы с вложениями часто запрещены EIR.</p></div></li>
+     <li><span class="sn">34</span><div><b>Нет скрытого и лишнего</b><p>Скрытые объекты, временные виды, неиспользуемые семейства и лишние связи удалены.</p></div></li>
+     <li><span class="sn">35</span><div><b>Предупреждения разобраны</b> <em class="hot">часто в замечаниях</em><p>Сотни предупреждений Revit для проверяющего означают невнимательную модель.</p></div></li>
+     <li><span class="sn">36</span><div><b>Вид и настройки выгрузки IFC</b><p>IFC4, схема Reference View, размер обычно до 500 МБ, вид выгрузки назван по правилам.</p></div></li>
+     <li><span class="sn">37</span><div><b>Модель совпадает с чертежами</b> <em class="hot">часто в замечаниях</em><p>Модель и PDF-комплект одной выдачи не противоречат друг другу. Замечания внесены в модель, а не только в листы.</p></div></li>
+     <li><span class="sn">38</span><div><b>Коллизии в допуске и отчёт</b><p>Пересечения сверх допуска заказчика устранены: обычно 20–50 мм, у Мосгосэкспертизы порог 80 мм. Отчёт приложен.</p></div></li>
+     <li><span class="sn">39</span><div><b>Журнал изменений</b><p>По каждой правке видно дату, автора и что изменилось. Это есть в правилах ведения ИМ.</p></div></li>
+     <li><span class="sn">40</span><div><b>Подпись и ведомость моделей</b><p>Файлы подписываются УКЭП, к ним прикладывается ведомость моделей в XLSX и пояснительная записка.</p></div></li>
+   </ol>
+  </section>
+
+  <section class="ch" id="pdf">
+   <h2 class="rv">PDF-справочник: 40 пунктов с подсказками для Revit</h2>
+   <p class="lead rv">В PDF к каждому пункту есть строка «где посмотреть в Revit» и источники требования, таблица совпадений между заказчиками и тест для печати. 11 страниц.</p>
+   <form id="pdfget" class="pdfget rv" novalidate>
+    <div class="f2">
+     <label for="p-name"><span>Имя <em class="req">*</em></span><input id="p-name" name="name" autocomplete="name" maxlength="120" required></label>
+     <label for="p-contact"><span>Телефон, Telegram или почта <em class="req">*</em></span><input id="p-contact" name="contact" type="text" autocapitalize="off" spellcheck="false" placeholder="+7, @ник или почта" maxlength="80" required></label>
+    </div>
+    <label for="p-firm">Бюро<input id="p-firm" name="firm" autocomplete="organization" maxlength="160"></label>
+    <label class="cons" for="p-ok"><input type="checkbox" id="p-ok"> <span>Согласен на обработку персональных данных по <a href="/privacy/">политике</a></span></label>
+    <input id="p-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="btn" type="submit">Получить PDF</button>
+    <p id="pmsg"></p>
+   </form>
+   <div class="done" id="pdone">
+    <h3>Справочник готов</h3>
+    <p>Скачайте PDF. Если захотите разобрать требования вашего заказчика, напишите нам.</p>
+    <div class="row"><a class="btn" id="pdl" href="/assets/flowlab-40-punktov-proverki-modeli.pdf" download>Скачать PDF</a><a class="btn ghost" href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Спросить в Telegram</a></div>
+   </div>
+  </section>
+
+  <section class="ch" id="faq">
+   <h2 class="rv">Вопросы о требованиях к модели</h2>
+   <div style="margin-top:36px">
+    <details><summary>Какие требования к информационной модели проверяет заказчик?</summary><p>Чаще всего данные, а не геометрию: имена файлов и уровней, сведения о проекте, параметры из файла общих параметров заказчика, коды классификатора, помещения и марки. Полный список из 40 пунктов выше.</p></details>
+    <details><summary>Чем требования экспертизы отличаются от EIR девелопера?</summary><p>Экспертиза публикует общие правила для всех: формат IFC, координаты, классификатор, состав модели. EIR девелопера добавляет свои параметры, шаблоны имён и проверку при каждой выдаче. Пункты в основном совпадают.</p></details>
+    <details><summary>Обязательна ли информационная модель?</summary><p>С 1 июля 2024 года на стадии проектирования для застройщиков многоквартирных домов, которые привлекают деньги дольщиков, и для госзаказа (ПП № 331 в редакции ПП № 2357).</p></details>
+    <details><summary>Можно ли проверять модель автоматически?</summary><p>Да. Требования заказчика описываются правилами, и модель проверяется перед каждой выдачей. В системе Flow Lab часть ошибок исправляется кнопкой, остальное выводится списком.</p></details>
+   </div>
+  </section>
+ </main>
+</div>
+<section class="band end" id="contact">
+ <div>
+  <h2>Обсудить внедрение</h2>
+  <p class="lead">Расскажите про проект. Ответим в течение рабочего дня.</p>
+  <div class="ask"><a class="btn ghost" href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Спросить в Telegram</a><span>Можно коротко, без формы. Отвечает Фёдор, основатель.</span></div>
+ </div>
+ <div>
+  <form id="lead" novalidate>
+   <div class="f2">
+    <label for="f-name"><span>Имя <em class="req">*</em></span><input id="f-name" name="name" autocomplete="name" maxlength="120" required></label>
+    <label for="f-firm">Бюро<input id="f-firm" name="firm" autocomplete="organization" maxlength="160"></label>
+   </div>
+   <label for="f-contact"><span>Телефон или Telegram <em class="req">*</em></span><input id="f-contact" name="contact" type="text" autocomplete="tel" autocapitalize="off" spellcheck="false" placeholder="+7 или @ник" maxlength="60" required></label>
+   <label for="f-msg">Проект<textarea id="f-msg" name="msg" maxlength="2000" placeholder="Раздел, стадия, есть ли требования заказчика"></textarea></label>
+   <label class="cons" for="f-ok"><input type="checkbox" id="f-ok"> <span>Согласен на обработку персональных данных по <a href="/privacy/">политике</a></span></label>
+   <input id="f-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+   <button class="btn" type="submit">Отправить заявку</button>
+   <p id="fmsg"></p>
+  </form>
+  <div class="done" id="done">
+   <h3>Спасибо, заявка отправлена</h3>
+   <p>Ответим в течение рабочего дня. Если хотите, свяжитесь с нами сами:</p>
+   <div class="row"><a class="btn" href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a class="btn ghost" href="https://wa.me/79500337066" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+79500337066">Позвонить</a><a class="btn ghost" id="mailGo" href="mailto:fedor@flow-lab.pro" style="display:none">Письмом</a></div>
+  </div>
+ </div>
+</section>
+<footer><span>Flow Lab, 2026</span><span class="fl"><a href="mailto:fedor@flow-lab.pro">fedor@flow-lab.pro</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал</a><a href="/avtomatizaciya-revit/">Автоматизация Revit</a><a href="/trebovaniya-k-modeli/">Требования к модели</a><a href="/privacy/">Политика данных</a></span></footer>
+<canvas id="veil"></canvas>
+<script src="/assets/app.js?v=202612121808"></script>
+</body>
+</html>
