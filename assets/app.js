@@ -163,6 +163,27 @@ if(pf)pf.addEventListener('submit',e=>{e.preventDefault();
  fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;ok()}).catch(()=>{goal('lead_fail');show()});
 });
 
+/* Регистрация на эфир */
+const ef=$('#efirreg');
+if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>$('#'+id).value.trim(),n=v('e-name'),c=v('e-contact'),m=$('#emsg'),bt=ef.querySelector('.btn');
+ if(!n){m.textContent='Напишите, как к вам обращаться.';$('#e-name').focus();return}
+ const tg=c.replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i,'').replace(/^@/,'');
+ const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c),isPh=!/[A-Za-z@]/.test(c)&&c.replace(/\D/g,'').length>=10,isTg=!isMail&&/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg);
+ if(!isMail&&!isPh&&!isTg){m.textContent='Укажите Telegram, почту или телефон, чтобы прислать ссылку.';$('#e-contact').classList.add('bad');$('#e-contact').focus();return}
+ $('#e-contact').classList.remove('bad');
+ if(!$('#e-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
+ m.textContent='';
+ const cc=isMail?c:isPh?c:'Telegram @'+tg;
+ const msg='ЭФИР 22.12: регистрация'+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q'):'');
+ const show=()=>{ef.style.display='none';$('#edone').classList.add('on')};
+ const d=new URLSearchParams({name:n,firm:v('e-firm'),contact:cc,msg:msg,page:location.pathname,website:v('e-web')});
+ bt.disabled=true;bt.textContent='Записываем…';
+ const ok=()=>{goal('efir_reg',{page:location.pathname});show()};
+ if(!LEAD_URL)return ok();
+ fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;ok()}).catch(()=>{goal('lead_fail');m.textContent='Не получилось отправить. Напишите в Telegram @F_Lebedik, запишем вручную.';bt.disabled=false;bt.textContent='Записаться на эфир'});
+});
+
 /* page transition: smooth fade */
 const veil=$('#veil');
 const sget=k=>{try{const v=sessionStorage.getItem(k);sessionStorage.removeItem(k);return v}catch(e){return null}},sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
