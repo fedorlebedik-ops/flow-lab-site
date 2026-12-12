@@ -181,7 +181,9 @@ if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
  bt.disabled=true;bt.textContent='Записываем…';
  const ok=()=>{goal('efir_reg',{page:location.pathname});show()};
  if(!LEAD_URL)return ok();
- fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;ok()}).catch(()=>{goal('lead_fail');m.textContent='Не получилось отправить. Напишите в Telegram @F_Lebedik, запишем вручную.';bt.disabled=false;bt.textContent='Записаться на эфир'});
+ const fail=()=>{goal('lead_fail');m.innerHTML='Не получилось отправить. Напишите в <a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a>, запишем вручную.';bt.disabled=false;bt.textContent='Записаться на эфир'};
+ const again=()=>fetch(LEAD_URL,{method:'POST',mode:'no-cors',body:d}).then(ok).catch(fail);
+ fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;ok()}).catch(again);
 });
 
 /* page transition: smooth fade */
