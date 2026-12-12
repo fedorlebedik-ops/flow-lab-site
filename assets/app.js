@@ -143,6 +143,26 @@ if(fm)fm.addEventListener('submit',e=>{e.preventDefault();
  fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;goal('lead_sent',{page:location.pathname});manual()}).catch(()=>{goal('lead_fail');fail()});
 });
 
+/* PDF-справочник за контакт */
+const pf=$('#pdfget');
+if(pf)pf.addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>$('#'+id).value.trim(),n=v('p-name'),c=v('p-contact'),m=$('#pmsg'),bt=pf.querySelector('.btn');
+ if(!n){m.textContent='Напишите, как к вам обращаться.';$('#p-name').focus();return}
+ const tg=c.replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i,'').replace(/^@/,'');
+ const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c),isPh=!/[A-Za-z@]/.test(c)&&c.replace(/\D/g,'').length>=10,isTg=!isMail&&/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg);
+ if(!isMail&&!isPh&&!isTg){m.textContent='Укажите телефон, ник в Telegram или почту.';$('#p-contact').classList.add('bad');$('#p-contact').focus();return}
+ $('#p-contact').classList.remove('bad');
+ if(!$('#p-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
+ m.textContent='';
+ const cc=isMail?c:isPh?c:'Telegram @'+tg;
+ const show=()=>{pf.style.display='none';$('#pdone').classList.add('on')};
+ const d=new URLSearchParams({name:n,firm:v('p-firm'),contact:cc,msg:'Запросил PDF «40 пунктов проверки модели АР»',page:location.pathname,website:v('p-web')});
+ bt.disabled=true;bt.textContent='Готовим…';
+ const ok=()=>{goal('pdf_lead',{page:location.pathname});show()};
+ if(!LEAD_URL)return ok();
+ fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;ok()}).catch(()=>{goal('lead_fail');show()});
+});
+
 /* page transition: smooth fade */
 const veil=$('#veil');
 const sget=k=>{try{const v=sessionStorage.getItem(k);sessionStorage.removeItem(k);return v}catch(e){return null}},sset=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
