@@ -287,3 +287,11 @@ p,li,.lead,.princ span{text-wrap:pretty}
 #pdone{max-width:720px;margin-top:36px}
 @media(max-width:900px){.sl li{grid-template-columns:34px minmax(0,1fr)}.sg{font-size:20px}.hot{margin-left:0;margin-top:6px;display:table}}
 .ph>.btn{justify-self:start;align-self:start;width:auto}
+
+.fn{margin-top:20px;color:var(--mute);font-size:14px;max-width:46em}
+.ints sup{font-size:.7em;margin-left:2px}
+.quote{margin:64px 0 0;padding-top:40px;border-top:1px solid var(--line);max-width:46em}
+.quote blockquote{margin:0;font-size:clamp(20px,2vw,26px);line-height:1.45;letter-spacing:-.015em}
+.quote figcaption{margin-top:18px;color:var(--mute);font-size:15px}
+.quote figcaption a{color:var(--ink);border-bottom:1px solid rgba(255,255,255,.3)}
+.trend{margin-top:40px;font-size:19px;line-height:1.5;max-width:40em}
