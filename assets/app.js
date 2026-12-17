@@ -121,6 +121,22 @@ if(window.FL_YM){let seen=null;try{seen=localStorage.getItem('fl-ck')}catch(e){}
   document.body.appendChild(ck);requestAnimationFrame(()=>ck.classList.add('on'));
   ck.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem('fl-ck','1')}catch(e){}ck.classList.remove('on');setTimeout(()=>ck.remove(),400)})}}
 
+/* Источник визита: уходит только в заявку, на сайте не показывается */
+const SRC=(()=>{try{
+ const K='fl-src',q=new URLSearchParams(location.search),u=q.get('utm_source')||'',y=q.get('yclid'),m=q.get('utm_medium')||'',ct=q.get('utm_content')||'',t=q.get('utm_term')||'',st=q.get('src')||'';
+ const ADS={'1929798186996868298':'Похожие сайты','1929797788638758445':'Проектировщики','1929797504096577041':'Экспертиза (поиск)','1929621484525776976':'Внедрение BIM','1929621250451530058':'Автоматизация'};
+ let s='';
+ if(u||y){
+  if(y||(/yandex/i.test(u)&&/cpc/i.test(m)))s='Реклама Яндекса'+(ADS[ct]?', группа «'+ADS[ct]+'»':ct?', объявл. '+ct:'')+(st?', '+(st==='search'?'поиск':st==='context'?'сеть':st):'')+(t&&t.indexOf('{')<0?', фраза «'+t+'»':'');
+  else if(/pismo|mail|email/i.test(u+m))s='Письмо'+(q.get('utm_campaign')?' ('+q.get('utm_campaign')+')':'');
+  else s='Метка '+u+(m?' / '+m:'');
+ }else{let h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+  if(h&&!/(^|\.)flow-lab\.pro$/.test(h))s=(/yandex\.|(^|\.)ya\.ru$/.test(h)?'Яндекс':/google\./.test(h)?'Google':/t\.me$|telegram/.test(h)?'Telegram':/mail/.test(h)?'Почта':/vk\.com/.test(h)?'VK':'Сайт')+' ('+h+')';}
+ if(s){s+=', '+new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});localStorage.setItem(K,s)}
+ return localStorage.getItem(K)||(document.referrer?'Внутренний переход':'Прямой заход');
+}catch(e){return ''}})();
+const withSrc=x=>(x||'—')+(SRC?'\nИсточник: '+SRC:'');
+
 const LEAD_URL='https://crmotfedi.ru/api/lead';
 const fm=$('#lead');
 if(fm)fm.addEventListener('submit',e=>{e.preventDefault();
@@ -138,7 +154,7 @@ if(fm)fm.addEventListener('submit',e=>{e.preventDefault();
  const manual=()=>{fm.style.display='none';$('#done').classList.add('on')};
  const fail=()=>{$('#done h3').textContent='Заявка не ушла';$('#done p').textContent='Похоже, сбой связи. Напишите нам напрямую, это быстрее:';$('#mailGo').style.display='';manual()};
  if(!LEAD_URL)return fail();
- const d=new URLSearchParams({name:n,firm:v('f-firm'),contact:cc,msg:v('f-msg'),page:location.pathname,website:v('f-web')});
+ const d=new URLSearchParams({name:n,firm:v('f-firm'),contact:cc,msg:withSrc(v('f-msg')),page:location.pathname,website:v('f-web')});
  bt.disabled=true;bt.textContent='Отправляем…';
  fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;goal('lead_sent',{page:location.pathname});manual()}).catch(()=>{goal('lead_fail');fail()});
 });
@@ -156,7 +172,7 @@ if(pf)pf.addEventListener('submit',e=>{e.preventDefault();
  m.textContent='';
  const cc=isMail?c:isPh?c:'Telegram @'+tg;
  const show=()=>{pf.style.display='none';$('#pdone').classList.add('on')};
- const d=new URLSearchParams({name:n,firm:v('p-firm'),contact:cc,msg:'Запросил PDF «40 пунктов проверки модели АР»',page:location.pathname,website:v('p-web')});
+ const d=new URLSearchParams({name:n,firm:v('p-firm'),contact:cc,msg:withSrc('Запросил PDF «40 пунктов проверки модели АР»'),page:location.pathname,website:v('p-web')});
  bt.disabled=true;bt.textContent='Готовим…';
  const ok=()=>{goal('pdf_lead',{page:location.pathname});show()};
  if(!LEAD_URL)return ok();
@@ -177,7 +193,7 @@ if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
  const cc=isMail?c:isPh?c:'Telegram @'+tg;
  const msg='ЭФИР 22.12: регистрация'+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q'):'');
  const show=()=>{ef.style.display='none';$('#edone').classList.add('on')};
- const d=new URLSearchParams({name:n,firm:v('e-firm'),contact:cc,msg:msg,page:location.pathname,website:v('e-web')});
+ const d=new URLSearchParams({name:n,firm:v('e-firm'),contact:cc,msg:withSrc(msg),page:location.pathname,website:v('e-web')});
  bt.disabled=true;bt.textContent='Записываем…';
  const ok=()=>{goal('efir_reg',{page:location.pathname});show()};
  if(!LEAD_URL)return ok();
