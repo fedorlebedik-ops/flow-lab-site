@@ -254,8 +254,8 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
  const big=img=>{const ss=(img.getAttribute('srcset')||'').split(',').map(x=>x.trim().split(' ')[0]).filter(Boolean);return ss[ss.length-1]||img.currentSrc||img.src};
  /* облачко: тыкают в картинку, а она не кнопка */
  let tip=null,tipY=0;const hideTip=()=>{if(!tip)return;const t=tip;tip=null;t.classList.remove('on');setTimeout(()=>t.remove(),250)};
- const showTip=(e,zoom)=>{hideTip();const t=document.createElement('div');t.className='tip';t.setAttribute('role','status');
-  t.innerHTML='<b>Сюда пока тыкать нельзя :)</b><span>Это просто описание. А вот на показе можно потыкать всё по-настоящему, записаться </span><a href="/#contact" data-show data-place="tip">тут</a>'+(zoom?'<button type="button" class="tz">или посмотреть на скрине</button>':'');
+ const showTip=(e,zoom,img)=>{hideTip();const t=document.createElement('div');t.className='tip';t.setAttribute('role','status');
+  t.innerHTML='<b>Сюда пока тыкать нельзя :)</b><span>'+(img?'Это скриншот.':'Это просто описание.')+' А вот на показе можно потыкать всё по-настоящему, записаться </span><a href="/#contact" data-show data-place="tip">тут</a>'+(zoom?'<button type="button" class="tz">или посмотреть на скрине</button>':'');
   document.body.appendChild(t);const W=t.offsetWidth,H=t.offsetHeight,vw=document.documentElement.clientWidth;
   let x=e.clientX-W/2;x=Math.max(10,Math.min(vw-W-10,x));let y=e.clientY-H-16;const below=y<10;if(below)y=e.clientY+18;
   t.style.left=x+'px';t.style.top=(y+scrollY)+'px';t.style.setProperty('--ax',(e.clientX-x)+'px');if(below)t.classList.add('bl');
@@ -263,9 +263,19 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
   t.addEventListener('click',ev=>ev.stopPropagation());t.querySelector('a').addEventListener('click',()=>setTimeout(hideTip,100));
   const z=t.querySelector('.tz');if(z)z.addEventListener('click',()=>{hideTip();zoom()})};
  addEventListener('scroll',()=>{if(tip&&Math.abs(scrollY-tipY)>120)hideTip()},{passive:true});
- document.addEventListener('click',e=>{if(tip&&!e.target.closest('.tip,#base .facts li'))hideTip()});
+ document.addEventListener('click',e=>{if(tip&&!e.target.closest('.tip,#base .facts li,.shot,#cards'))hideTip()});
  addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
- document.querySelectorAll('.shot img').forEach(img=>img.addEventListener('click',()=>lb(big(img),img.alt)));
+ /* зоны на скринах, куда тыкают (по карте кликов и обводкам Феди), в % от картинки: [x0,y0,x1,y1] */
+ const NAV=[0,0,60,8.5],HOT={s_std:[NAV,[2,31,98,91]],s_models:[NAV],s_check:[NAV,[1,12,40,21.5],[2,68,17,77]],ui:[NAV,[0,9,14,70]],
+  s_revit:[[2,15,23,92],[74,92,99.5,99.5]],s_revit2:[[2,14,23,91],[74,92,99.5,99.5],[23,19,32,26],[23,55,31,62],[23,73,32,80]]};
+ const inHot=(img,e)=>{const k=(img.currentSrc||img.src||'').split('/').pop().replace(/(_\d+)?\.(jpe?g|webp|png)$/,'');const z=HOT[k];if(!z)return false;
+  const r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;return z.some(a=>x>=a[0]&&x<=a[2]&&y>=a[1]&&y<=a[3])};
+ const topCard=e=>{const im=[...document.querySelectorAll('#cards img')].reverse().find(i=>{const r=i.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&getComputedStyle(i).opacity>.5});return im};
+ document.querySelectorAll('.shot').forEach(sh=>{const img=sh.querySelector('img');if(!img)return;
+  sh.addEventListener('click',e=>{if(inHot(img,e)){e.stopPropagation();showTip(e,()=>lb(big(img),img.alt),1)}else lb(big(img),img.alt)});
+  sh.addEventListener('mousemove',e=>{sh.style.cursor=inHot(img,e)?'pointer':'zoom-in'})});
+ const cb=document.getElementById('cards');if(cb){cb.addEventListener('click',e=>{const img=topCard(e);if(img&&inHot(img,e)){e.stopPropagation();showTip(e,()=>lb(big(img),img.alt),1)}});
+  cb.addEventListener('mousemove',e=>{const img=topCard(e);cb.style.cursor=img&&inHot(img,e)?'pointer':''})}
  document.querySelectorAll('.facts').forEach(ul=>{const sec=ul.closest('section');const img=sec&&sec.querySelector('.shot img');if(!img)return;
   ul.querySelectorAll('li').forEach(li=>{li.classList.add('zoom');li.setAttribute('tabindex','0');
    const go=()=>{const b=li.querySelector('b');lb(big(img),(b?'<b>'+b.textContent+'</b><br><span>':'<span>')+li.innerHTML.replace(/^.*?<br>/,'')+'</span>')};
