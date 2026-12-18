@@ -311,3 +311,31 @@ p,li,.lead,.princ span{text-wrap:pretty}
 .fx .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;line-height:1}
 @media (prefers-reduced-motion:reduce){.fx,.lb{transition:none}}
 .ck.on~.fx{bottom:110px}
+/* 18.12: ползунок было → стало */
+.ba{position:relative;margin-top:48px;border:1px solid var(--dim);border-radius:18px;overflow:hidden;background:#0b0b0a;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ba-l{padding:22px 24px 26px}
+.ba-l.before{position:absolute;inset:0;background:#0b0b0a;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ba-h b{display:block;font-weight:500}.ba-h span{color:var(--mute);font-size:14px}
+.ba-p{text-align:right}.ba-p b{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.03em;line-height:1}
+.after .ba-p b{color:#9be3a7}.before .ba-p b{color:#ff8a7a}
+.ba table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14.5px}
+.ba th{text-align:left;font-weight:400;color:var(--mute);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:12px 10px 8px 0}
+.ba td{padding:11px 10px 11px 0;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.ba td.m{font-weight:500}
+.ba .st i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.ba .st.ok{color:#9be3a7}.ba .st.ok i{background:#9be3a7}.ba .st.bad{color:#ff8a7a}.ba .st.bad i{background:#ff8a7a}
+.before td:not(.m):not(.st){color:#bdb8ae}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.ba-line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--ink);color:#000;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.ba-t{position:absolute;bottom:12px;font-style:normal;font-size:13px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:var(--ink);pointer-events:none}
+.ba-tl{left:14px}.ba-tr{right:14px}
+.ba-r{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;-webkit-appearance:none;appearance:none}
+.ba.hint .ba-line{transition:left .9s var(--ease)}.ba.hint .ba-l.before{transition:clip-path .9s var(--ease)}
+@media(max-width:760px){.ba .k,.ba .g,.ba .n{display:none}.ba-l{padding:16px 14px 40px}.ba td{max-width:150px;font-size:13.5px}.ba th{font-size:11px}}
+.ba table{table-layout:fixed}
+.ba th:nth-child(1){width:8%}.ba th:nth-child(2){width:34%}.ba th:nth-child(3){width:9%}.ba th:nth-child(4){width:16%}.ba th:nth-child(5){width:11%}.ba th:nth-child(6){width:22%}
+.ba td{max-width:none}
+@media(max-width:760px){.ba th:nth-child(1){width:17%}.ba th:nth-child(2){width:46%}.ba th:nth-child(6){width:37%}.ba-p span{display:block;max-width:90px;margin-left:auto}}
+@media(max-width:760px){.ba-h>div:first-child span{display:none}.ba-h b{font-size:14px}.ba-p b{font-size:28px}.ba-p span{max-width:none;font-size:12px;white-space:nowrap}}
+.ba-l{padding-bottom:56px}

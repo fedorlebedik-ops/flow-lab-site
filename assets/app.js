@@ -258,3 +258,13 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
    const go=()=>{const b=li.querySelector('b');lb(big(img),(b?'<b>'+b.textContent+'</b><br><span>':'<span>')+li.innerHTML.replace(/^.*?<br>/,'')+'</span>')};
    li.addEventListener('click',go);li.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})});
 }catch(e){}})();
+
+/* 18.12: ползунок было → стало */
+(()=>{try{const w=document.getElementById('baw');if(!w)return;const r=w.querySelector('.ba-r');
+ const G=(n,p)=>{try{if(window.FL_YM&&window.ym)ym(window.FL_YM,'reachGoal',n,p)}catch(e){}};
+ const set=v=>{w.style.setProperty('--x',v+'%');r.value=v};let used=false;
+ r.addEventListener('input',()=>{w.classList.remove('hint');set(r.value);if(!used){used=true;G('ba_slide')}});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();if(used)return;
+  w.classList.add('hint');const seq=[78,22,50];seq.forEach((v,i)=>setTimeout(()=>{if(!used)set(v)},400+i*1000));setTimeout(()=>w.classList.remove('hint'),3600)},{threshold:.6});
+ io.observe(w)}catch(e){}})();
