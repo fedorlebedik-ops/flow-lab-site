@@ -252,11 +252,25 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
   const close=()=>{w.classList.remove('on');setTimeout(()=>w.remove(),250);removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};
   w.addEventListener('click',close);addEventListener('keydown',esc);G('shot_zoom')};
  const big=img=>{const ss=(img.getAttribute('srcset')||'').split(',').map(x=>x.trim().split(' ')[0]).filter(Boolean);return ss[ss.length-1]||img.currentSrc||img.src};
+ /* облачко: тыкают в картинку, а она не кнопка */
+ let tip=null,tipY=0;const hideTip=()=>{if(!tip)return;const t=tip;tip=null;t.classList.remove('on');setTimeout(()=>t.remove(),250)};
+ const showTip=(e,zoom)=>{hideTip();const t=document.createElement('div');t.className='tip';t.setAttribute('role','status');
+  t.innerHTML='<b>Сюда пока тыкать нельзя :)</b><span>Это просто описание. А вот на показе можно потыкать всё по-настоящему, записаться </span><a href="/#contact" data-show data-place="tip">тут</a>'+(zoom?'<button type="button" class="tz">или посмотреть на скрине</button>':'');
+  document.body.appendChild(t);const W=t.offsetWidth,H=t.offsetHeight,vw=document.documentElement.clientWidth;
+  let x=e.clientX-W/2;x=Math.max(10,Math.min(vw-W-10,x));let y=e.clientY-H-16;const below=y<10;if(below)y=e.clientY+18;
+  t.style.left=x+'px';t.style.top=(y+scrollY)+'px';t.style.setProperty('--ax',(e.clientX-x)+'px');if(below)t.classList.add('bl');
+  requestAnimationFrame(()=>t.classList.add('on'));tip=t;tipY=scrollY;G('tip_show');
+  t.addEventListener('click',ev=>ev.stopPropagation());t.querySelector('a').addEventListener('click',()=>setTimeout(hideTip,100));
+  const z=t.querySelector('.tz');if(z)z.addEventListener('click',()=>{hideTip();zoom()})};
+ addEventListener('scroll',()=>{if(tip&&Math.abs(scrollY-tipY)>120)hideTip()},{passive:true});
+ document.addEventListener('click',e=>{if(tip&&!e.target.closest('.tip,#base .facts li'))hideTip()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
  document.querySelectorAll('.shot img').forEach(img=>img.addEventListener('click',()=>lb(big(img),img.alt)));
  document.querySelectorAll('.facts').forEach(ul=>{const sec=ul.closest('section');const img=sec&&sec.querySelector('.shot img');if(!img)return;
   ul.querySelectorAll('li').forEach(li=>{li.classList.add('zoom');li.setAttribute('tabindex','0');
    const go=()=>{const b=li.querySelector('b');lb(big(img),(b?'<b>'+b.textContent+'</b><br><span>':'<span>')+li.innerHTML.replace(/^.*?<br>/,'')+'</span>')};
-   li.addEventListener('click',go);li.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})});
+   /* облачко только там, куда реально тыкают по карте кликов: пункты «Базы стандартов» */
+   li.addEventListener('click',e=>{if(sec.id==='base'){e.stopPropagation();showTip(e,go)}else go()});li.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})});
 }catch(e){}})();
 
 /* 18.12: ползунок было → стало */
