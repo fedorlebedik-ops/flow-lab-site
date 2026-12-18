@@ -225,3 +225,36 @@ if(veil){
 (function(){var n=document.querySelector('.nav'),h=document.querySelector('.fhero');if(!n||!h)return;
 function f(){var r=h.getBoundingClientRect(),y=45,t=(y-r.top)/r.height;n.classList.toggle('lt',t>.16&&t<.62)}
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+
+/* 18.12: «Записаться на показ» с подстановкой, карточка Фёдора после вопросов, просмотр скринов */
+(()=>{try{
+ const G=(n,p)=>{try{if(window.FL_YM&&window.ym)ym(window.FL_YM,'reachGoal',n,p)}catch(e){}};
+ const PF='fl-prefill',SEEN='fl-fx';
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-show]');if(a){try{sessionStorage.setItem(PF,'Хочу показ системы на нашем проекте')}catch(x){}G('cta_click',{place:a.dataset.place||'faq'})}
+  if(e.target.closest('[data-tg]'))G('contact_click',{place:'faq'})});
+ const fmsg=document.getElementById('f-msg');
+ const fill=()=>{try{const v=sessionStorage.getItem(PF);if(v&&fmsg&&!fmsg.value){fmsg.value=v;sessionStorage.removeItem(PF)}}catch(x){}};
+ fill();addEventListener('hashchange',fill);
+ document.addEventListener('click',e=>{if(e.target.closest('a[href="#contact"],a[href="/#contact"]'))setTimeout(fill,50)});
+ /* карточка */
+ let shown=false;try{shown=!!sessionStorage.getItem(SEEN)}catch(x){}
+ const card=()=>{if(shown)return;shown=true;try{sessionStorage.setItem(SEEN,'1')}catch(x){}
+  const d=document.createElement('div');d.className='fx';d.setAttribute('role','dialog');d.setAttribute('aria-label','Фёдор Лебедик, Flow Lab');
+  d.innerHTML='<button class="x" type="button" aria-label="Закрыть">×</button><div class="who"><img src="/assets/img/fedor_cut.webp" alt=""><div><b>Фёдор Лебедик</b><span>руководитель Flow Lab</span></div></div><p>Вижу, вы дошли до вопросов. Проще всего показать вживую: 20 минут, сразу в Revit и на вашем проекте.</p><div class="row"><a class="btn" href="/#contact" data-show data-place="card">Записаться на показ</a><a class="btn ghost" href="https://t.me/F_Lebedik" target="_blank" rel="noopener" data-tg>Telegram</a></div>';
+  document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));G('fx_show');
+  const close=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)};
+  d.querySelector('.x').addEventListener('click',close);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setTimeout(close,100)))};
+ let opened=0;document.querySelectorAll('details').forEach(dt=>dt.addEventListener('toggle',()=>{if(dt.open){opened++;G('faq_open',{q:dt.querySelector('summary').textContent});
+  const q=dt.querySelector('summary').textContent;if(opened>=2||/стоит|до договора/.test(q))setTimeout(card,1200)}}));
+ /* просмотр скринов */
+ const lb=(src,cap)=>{const w=document.createElement('div');w.className='lb';w.innerHTML='<img alt=""><p></p>';w.querySelector('img').src=src;w.querySelector('p').innerHTML=cap||'';
+  document.body.appendChild(w);requestAnimationFrame(()=>w.classList.add('on'));
+  const close=()=>{w.classList.remove('on');setTimeout(()=>w.remove(),250);removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};
+  w.addEventListener('click',close);addEventListener('keydown',esc);G('shot_zoom')};
+ const big=img=>{const ss=(img.getAttribute('srcset')||'').split(',').map(x=>x.trim().split(' ')[0]).filter(Boolean);return ss[ss.length-1]||img.currentSrc||img.src};
+ document.querySelectorAll('.shot img').forEach(img=>img.addEventListener('click',()=>lb(big(img),img.alt)));
+ document.querySelectorAll('.facts').forEach(ul=>{const sec=ul.closest('section');const img=sec&&sec.querySelector('.shot img');if(!img)return;
+  ul.querySelectorAll('li').forEach(li=>{li.classList.add('zoom');li.setAttribute('tabindex','0');
+   const go=()=>{const b=li.querySelector('b');lb(big(img),(b?'<b>'+b.textContent+'</b><br><span>':'<span>')+li.innerHTML.replace(/^.*?<br>/,'')+'</span>')};
+   li.addEventListener('click',go);li.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})});
+}catch(e){}})();
