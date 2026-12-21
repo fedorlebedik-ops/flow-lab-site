@@ -349,3 +349,13 @@ p,li,.lead,.princ span{text-wrap:pretty}
 .tip .tz{display:block;margin-top:8px;background:none;border:0;padding:0;color:#555;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #base .facts li.zoom{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.tip{transition:none}}
+.efb{position:fixed;top:78px;left:50%;transform:translate(-50%,-8px);z-index:19;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 24px);padding:4px 4px 4px 4px;border-radius:999px;background:#f2f2ef;color:#000;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.efb.on{opacity:1;transform:translate(-50%,0)}
+.efb a{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;color:#000;text-decoration:none;font-size:14px;white-space:nowrap;min-width:0}
+.efb b{font-weight:600}.efb .t{color:#555;overflow:hidden;text-overflow:ellipsis}.efb .go{font-weight:600;padding:5px 12px;border-radius:999px;background:#000;color:#fff}
+.efb .dot{width:8px;height:8px;border-radius:50%;background:#e0453a;flex:none;animation:efbp 1.6s ease-in-out infinite}
+@keyframes efbp{50%{opacity:.35}}
+.efb button{background:none;border:0;color:#777;font-size:20px;line-height:1;padding:4px 10px 6px;cursor:pointer}
+@media(max-width:760px){.efb{top:64px}.efb .t{display:none}.efb a{font-size:13px;gap:8px;padding:6px 6px 6px 12px}.efb .go{padding:5px 10px}}
+@media (prefers-reduced-motion:reduce){.efb{transition:none}.efb .dot{animation:none}}
+@media(max-width:760px){.efb .dt{display:none}}
