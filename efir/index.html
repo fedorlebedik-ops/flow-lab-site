@@ -71,11 +71,15 @@
    <form id="efirreg" class="pdfget rv" novalidate>
     <div class="f2">
      <label for="e-name"><span>Имя <em class="req">*</em></span><input id="e-name" name="name" autocomplete="name" maxlength="120" required></label>
-     <label for="e-contact"><span>Telegram, почта или телефон <em class="req">*</em></span><input id="e-contact" name="contact" type="text" autocapitalize="off" spellcheck="false" placeholder="@ник, почта или +7" maxlength="80" required></label>
+     <label for="e-contact"><span>Телефон или Telegram <em class="req">*</em></span><input id="e-contact" name="contact" type="text" autocomplete="tel" autocapitalize="off" spellcheck="false" placeholder="+7 или @ник" maxlength="80" required></label>
     </div>
     <div class="f2">
+     <label for="e-mail"><span>Почта <em class="req">*</em></span><input id="e-mail" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="для ссылки и записи эфира" maxlength="120" required></label>
      <label for="e-firm">Бюро<input id="e-firm" name="firm" autocomplete="organization" maxlength="160"></label>
+    </div>
+    <div class="f2">
      <label for="e-role">Роль<input id="e-role" name="role" maxlength="120" placeholder="ГАП, BIM-менеджер, руководитель"></label>
+     <span></span>
     </div>
     <label for="e-q">Вопрос к эфиру<textarea id="e-q" name="q" maxlength="1000" placeholder="Что хотите увидеть или спросить"></textarea></label>
     <label class="cons" for="e-ok"><input type="checkbox" id="e-ok"> <span>Согласен на обработку персональных данных по <a href="/privacy/">политике</a></span></label>
@@ -93,6 +97,6 @@
 </div>
 <footer><span>Flow Lab, 2026</span><span class="fl"><a href="mailto:fedor@flow-lab.pro">fedor@flow-lab.pro</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал</a><a href="/avtomatizaciya-revit/">Автоматизация Revit</a><a href="/trebovaniya-k-modeli/">Требования к модели</a><a href="/privacy/">Политика данных</a></span></footer>
 <canvas id="veil"></canvas>
-<script src="/assets/app.js?v=202612211138"></script>
+<script src="/assets/app.js?v=202612211730"></script>
 </body>
 </html>

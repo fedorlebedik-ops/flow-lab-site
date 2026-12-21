@@ -182,16 +182,18 @@ if(pf)pf.addEventListener('submit',e=>{e.preventDefault();
 /* Регистрация на эфир */
 const ef=$('#efirreg');
 if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
- const v=id=>$('#'+id).value.trim(),n=v('e-name'),c=v('e-contact'),m=$('#emsg'),bt=ef.querySelector('.btn');
+ const v=id=>$('#'+id).value.trim(),n=v('e-name'),c=v('e-contact'),em=v('e-mail'),m=$('#emsg'),bt=ef.querySelector('.btn');
  if(!n){m.textContent='Напишите, как к вам обращаться.';$('#e-name').focus();return}
  const tg=c.replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i,'').replace(/^@/,'');
  const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c),isPh=!/[A-Za-z@]/.test(c)&&c.replace(/\D/g,'').length>=10,isTg=!isMail&&/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg);
- if(!isMail&&!isPh&&!isTg){m.textContent='Укажите Telegram, почту или телефон, чтобы прислать ссылку.';$('#e-contact').classList.add('bad');$('#e-contact').focus();return}
+ if(!isMail&&!isPh&&!isTg){m.textContent='Укажите телефон или Telegram, чтобы прислать ссылку.';$('#e-contact').classList.add('bad');$('#e-contact').focus();return}
  $('#e-contact').classList.remove('bad');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Укажите почту: пришлём ссылку и запись эфира.';$('#e-mail').classList.add('bad');$('#e-mail').focus();return}
+ $('#e-mail').classList.remove('bad');
  if(!$('#e-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
  m.textContent='';
  const cc=isMail?c:isPh?c:'Telegram @'+tg;
- const msg='ЭФИР 22.12: регистрация'+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q'):'');
+ const msg='ЭФИР 22.12: регистрация\nПочта: '+em+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q'):'');
  const show=()=>{ef.style.display='none';$('#edone').classList.add('on')};
  const d=new URLSearchParams({name:n,firm:v('e-firm'),contact:cc,msg:withSrc(msg),page:location.pathname,website:v('e-web')});
  bt.disabled=true;bt.textContent='Записываем…';
