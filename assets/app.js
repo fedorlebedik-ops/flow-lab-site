@@ -292,3 +292,17 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();if(used)return;
   w.classList.add('hint');const seq=[78,22,50];seq.forEach((v,i)=>setTimeout(()=>{if(!used)set(v)},400+i*1000));setTimeout(()=>w.classList.remove('hint'),3600)},{threshold:.6});
  io.observe(w)}catch(e){}})();
+
+/* 21.12: плашка про эфир 22.12 11:00 МСК, сама исчезает после 12:00 МСК 22.12 */
+(()=>{try{if(location.pathname.indexOf('/efir')===0)return;
+ const start=Date.UTC(2026,11,22,8,0),end=Date.UTC(2026,11,22,9,0),now=Date.now();if(now>end)return;
+ try{if(sessionStorage.getItem('fl-efb'))return}catch(x){}
+ const G=(n,p)=>{try{if(window.FL_YM&&window.ym)ym(window.FL_YM,'reachGoal',n,p)}catch(e){}};
+ const msk=new Date(now+3*3600e3),day=msk.getUTCDate();
+ const M='<span class="dt"> МСК</span>',when=now>=start?'Эфир идёт сейчас':day===22?'Эфир сегодня в 11:00'+M:'Эфир завтра<span class="dt">, 22.12</span> в 11:00'+M;
+ const b=document.createElement('div');b.className='efb';
+ b.innerHTML='<a href="/efir/" data-efb><span class="dot"></span><b>'+when+'</b><span class="t">Своя автоматизация под ваш проект, вживую в Revit</span><span class="go">'+(now>=start?'Подключиться':'Записаться')+' →</span></a><button type="button" aria-label="Скрыть">×</button>';
+ document.body.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('on')));
+ b.querySelector('a').addEventListener('click',()=>G('efir_banner'));
+ b.querySelector('button').addEventListener('click',()=>{b.classList.remove('on');try{sessionStorage.setItem('fl-efb','1')}catch(x){}setTimeout(()=>b.remove(),300)});
+}catch(e){}})();
