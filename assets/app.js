@@ -312,7 +312,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
  const wd=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'][new Date(start+3*3600e3).getUTCDay()];
  const M='<span class="dt"> МСК</span>',D='<span class="dt">, '+EFIR_DM+'</span>',when=now>=start?'Эфир идёт сейчас':left===0?'Эфир сегодня в '+hm+M:left===1?'Эфир завтра'+D+' в '+hm+M:left<7?'Эфир '+wd+D+' в '+hm+M:'Эфир '+EFIR_DM+' в '+hm+M;
  const b=document.createElement('div');b.className='efb';
- b.innerHTML='<a href="/efir/" data-efb><span class="dot"></span><b>'+when+'</b><span class="t">Как управлять проектом в Revit, не открывая Revit</span><span class="go">'+(now>=start?'Подключиться':'Записаться')+' →</span></a><button type="button" aria-label="Скрыть">×</button>';
+ b.innerHTML='<a href="/efir/" data-efb><span class="dot"></span><span class="tx"><b>'+when+'</b><span class="t"><i>ГАП, ГИП, руководитель.</i> Как управлять проектом в\u00a0Revit, не\u00a0открывая\u00a0Revit</span></span><span class="go">'+(now>=start?'Подключиться':'Записаться')+' →</span></a><button type="button" aria-label="Скрыть">×</button>';
  document.body.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('on')));
  b.querySelector('a').addEventListener('click',()=>G('efir_banner'));
  b.querySelector('button').addEventListener('click',()=>{b.classList.remove('on');try{sessionStorage.setItem('fl-efb'+EFIR_DM,'1')}catch(x){}setTimeout(()=>b.remove(),300)});
