@@ -1,3 +1,5 @@
+/* Эфир: единственное место с датой, build.py берёт её отсюда */
+const EFIR_AT='2026-12-25T11:00:00+03:00',EFIR_S=Date.parse(EFIR_AT),EFIR_E=EFIR_S+3600e3,EFIR_DM=EFIR_AT.slice(8,10)+'.'+EFIR_AT.slice(5,7);
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cl=v=>Math.max(0,Math.min(1,v)),ease=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,sine=t=>-(Math.cos(Math.PI*t)-1)/2;
@@ -181,6 +183,12 @@ if(pf)pf.addEventListener('submit',e=>{e.preventDefault();
 
 /* Регистрация на эфир */
 const ef=$('#efirreg');
+if(ef&&Date.now()>EFIR_E){ /* после эфира не обещаем прошедшую дату */
+ const t=(id,x)=>{const n=$(id);if(n)n.textContent=x};
+ t('#efday','Этот эфир уже прошёл');t('#efsub','Оставьте контакт, и мы позовём на следующий');
+ t('#efreg','Оставьте контакты: сообщим дату следующего эфира и ответим на ваш вопрос.');
+ t('#efdone','Сообщим вам дату следующего эфира. Анонсы будут в канале Flow Lab.');
+}
 if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id).value.trim(),n=v('e-name'),c=v('e-contact'),em=v('e-mail'),m=$('#emsg'),bt=ef.querySelector('.btn');
  if(!n){m.textContent='Напишите, как к вам обращаться.';$('#e-name').focus();return}
@@ -193,7 +201,7 @@ if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
  if(!$('#e-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
  m.textContent='';
  const cc=isMail?c:isPh?c:'Telegram @'+tg;
- const msg='ЭФИР 22.12: регистрация\nПочта: '+em+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q'):'');
+ const msg='ЭФИР '+EFIR_DM+(Date.now()>EFIR_E?' прошёл, ждёт следующий':': регистрация')+'\nПочта: '+em+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q'):'');
  const show=()=>{ef.style.display='none';$('#edone').classList.add('on')};
  const d=new URLSearchParams({name:n,firm:v('e-firm'),contact:cc,msg:withSrc(msg),page:location.pathname,website:v('e-web')});
  bt.disabled=true;bt.textContent='Записываем…';
@@ -295,16 +303,17 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
   w.classList.add('hint');const seq=[78,22,50];seq.forEach((v,i)=>setTimeout(()=>{if(!used)set(v)},400+i*1000));setTimeout(()=>w.classList.remove('hint'),3600)},{threshold:.6});
  io.observe(w)}catch(e){}})();
 
-/* 21.12: плашка про эфир 22.12 11:00 МСК, сама исчезает после 12:00 МСК 22.12 */
+/* Плашка про эфир: дата из EFIR_AT, сама исчезает через час после начала */
 (()=>{try{if(location.pathname.indexOf('/efir')===0)return;
- const start=Date.UTC(2026,11,22,8,0),end=Date.UTC(2026,11,22,9,0),now=Date.now();if(now>end)return;
- try{if(sessionStorage.getItem('fl-efb'))return}catch(x){}
+ const start=EFIR_S,end=EFIR_E,now=Date.now();if(now>end)return;
+ try{if(sessionStorage.getItem('fl-efb'+EFIR_DM))return}catch(x){}
  const G=(n,p)=>{try{if(window.FL_YM&&window.ym)ym(window.FL_YM,'reachGoal',n,p)}catch(e){}};
- const msk=new Date(now+3*3600e3),day=msk.getUTCDate();
- const M='<span class="dt"> МСК</span>',when=now>=start?'Эфир идёт сейчас':day===22?'Эфир сегодня в 11:00'+M:'Эфир завтра<span class="dt">, 22.12</span> в 11:00'+M;
+ const dn=x=>Math.floor((x+3*3600e3)/864e5),left=dn(start)-dn(now),hm=EFIR_AT.slice(11,16);
+ const wd=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'][new Date(start+3*3600e3).getUTCDay()];
+ const M='<span class="dt"> МСК</span>',D='<span class="dt">, '+EFIR_DM+'</span>',when=now>=start?'Эфир идёт сейчас':left===0?'Эфир сегодня в '+hm+M:left===1?'Эфир завтра'+D+' в '+hm+M:left<7?'Эфир '+wd+D+' в '+hm+M:'Эфир '+EFIR_DM+' в '+hm+M;
  const b=document.createElement('div');b.className='efb';
- b.innerHTML='<a href="/efir/" data-efb><span class="dot"></span><b>'+when+'</b><span class="t">Своя автоматизация под ваш проект, вживую в Revit</span><span class="go">'+(now>=start?'Подключиться':'Записаться')+' →</span></a><button type="button" aria-label="Скрыть">×</button>';
+ b.innerHTML='<a href="/efir/" data-efb><span class="dot"></span><b>'+when+'</b><span class="t">Как управлять проектом в Revit, не открывая Revit</span><span class="go">'+(now>=start?'Подключиться':'Записаться')+' →</span></a><button type="button" aria-label="Скрыть">×</button>';
  document.body.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('on')));
  b.querySelector('a').addEventListener('click',()=>G('efir_banner'));
- b.querySelector('button').addEventListener('click',()=>{b.classList.remove('on');try{sessionStorage.setItem('fl-efb','1')}catch(x){}setTimeout(()=>b.remove(),300)});
+ b.querySelector('button').addEventListener('click',()=>{b.classList.remove('on');try{sessionStorage.setItem('fl-efb'+EFIR_DM,'1')}catch(x){}setTimeout(()=>b.remove(),300)});
 }catch(e){}})();
