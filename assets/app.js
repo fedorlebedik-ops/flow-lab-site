@@ -126,10 +126,12 @@ if(window.FL_YM){let seen=null;try{seen=localStorage.getItem('fl-ck')}catch(e){}
 /* Источник визита: уходит только в заявку, на сайте не показывается */
 const SRC=(()=>{try{
  const K='fl-src',q=new URLSearchParams(location.search),u=q.get('utm_source')||'',y=q.get('yclid'),m=q.get('utm_medium')||'',ct=q.get('utm_content')||'',t=q.get('utm_term')||'',st=q.get('src')||'';
- const ADS={'1929798186996868298':'Похожие сайты','1929797788638758445':'Проектировщики','1929797504096577041':'Экспертиза (поиск)','1929621484525776976':'Внедрение BIM','1929621250451530058':'Автоматизация'};
+ const ADS={'1929798186996868298':'Похожие сайты','1929797788638758445':'Проектировщики','1929797504096577041':'Экспертиза (поиск)','1929621484525776976':'Внедрение BIM','1929621250451530058':'Автоматизация'},
+  AD2={'1930536509053857853':'Как управлять проектом','1930536626092252292':'Сдать проект вовремя','1930536787154169635':'Управляйте проектами'}, /* объявления на /efir/ с 22.12 */
+  pl=(q.get('site')||'').replace(/[^\w.-]/g,'').slice(0,80); /* площадка показа: &site={source} */
  let s='';
  if(u||y){
-  if(y||(/yandex/i.test(u)&&/cpc/i.test(m)))s='Реклама Яндекса'+(ADS[ct]?', группа «'+ADS[ct]+'»':ct?', объявл. '+ct:'')+(st?', '+(st==='search'?'поиск':st==='context'?'сеть':st):'')+(t&&t.indexOf('{')<0?', фраза «'+t+'»':'');
+  if(y||(/yandex/i.test(u)&&/cpc/i.test(m)))s='Реклама Яндекса'+(AD2[ct]?', объявление «'+AD2[ct]+'»':ADS[ct]?', группа «'+ADS[ct]+'»':ct?', объявл. '+ct:'')+(st?', '+(st==='search'?'поиск':st==='context'?'сеть':st):'')+(pl&&pl!=='none'&&pl!=='source'?', площадка '+pl:'')+(t&&t.indexOf('{')<0?', фраза «'+t+'»':'');
   else if(/pismo|mail|email/i.test(u+m))s='Письмо'+(q.get('utm_campaign')?' ('+q.get('utm_campaign')+')':'');
   else s='Метка '+u+(m?' / '+m:'');
  }else{let h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
@@ -213,6 +215,7 @@ if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
   $('#eftg').href='https://t.me/F_Lebedik?text='+encodeURIComponent(tx);
   $('#efml').href='mailto:fedor@flow-lab.pro?subject='+encodeURIComponent('Запись на эфир '+EFIR_DM)+'&body='+encodeURIComponent(tx.replace(/\n/g,'\r\n'));
   if(past){$('#efcard').style.display='none';$('#efget').textContent='Гайд доступен уже сейчас.'}
+  ['#eftg','#efml'].forEach(i=>$(i).addEventListener('click',()=>goal('efir_manual',{page:location.pathname})));
   m.textContent='';ef.style.display='none';$('#efail').classList.add('on');$('#efail').scrollIntoView({block:'center'})};
  const slow=setTimeout(()=>{m.textContent='Сервер отвечает медленно, подождите ещё несколько секунд.'},4000);
  /* связь с сервером бывает рваной (22.12: 2 соединения из 3 не проходили), поэтому до 3 попыток внахлёст, всего до 22 с; отказ сервера (429, 400) за успех не выдаём */
