@@ -9,8 +9,8 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Flow Lab">
 <meta property="og:title" content="Спасибо, что записались на эфир Flow Lab">
 <meta property="og:description" content="25 декабря, 12:00 по Москве. Ссылка на эфир и форма для вашего вопроса внутри.">
-<meta property="og:url" content="https://flow-lab.pro/efir/25/"><meta property="og:image" content="https://flow-lab.pro/og_efir.jpg?v=202612222007"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://flow-lab.pro/og_efir.jpg?v=202612222007">
+<meta property="og:url" content="https://flow-lab.pro/efir/25/"><meta property="og:image" content="https://flow-lab.pro/og_efir.jpg?v=202612222016"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://flow-lab.pro/og_efir.jpg?v=202612222016">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg?v=202612211138" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612211138" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612211138">
 <link rel="preload" href="/assets/fonts/inter-tight-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -236,9 +236,20 @@ f.addEventListener('submit',function(e){e.preventDefault();
  bt.disabled=true;bt.textContent='Отправляем…';
  var ok=function(){goal('efir_question');f.style.display='none';$('#done').classList.add('on')};
  var fail=function(){msg.innerHTML='Не получилось отправить. Напишите вопрос в <a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a>, отвечу там же.';bt.disabled=false;bt.textContent='Отправить вопрос'};
- var again=function(){return fetch(LEAD_URL,{method:'POST',mode:'no-cors',body:d}).then(ok).catch(fail)};
- fetch(LEAD_URL,{method:'POST',body:d}).then(function(r){if(!r.ok)throw 0;ok()}).catch(again);
+ sendLead(d,msg).then(function(x){x?ok():fail()});
 });
+/* запасной приём: та же функция, что в assets/app.js */
+const LEAD_URL2='https://script.google.com/macros/s/AKfycbwmYWsav5yPu3EJd98hsAgd5kasC8EH_W8_aizCs3t78KtaJimI3KifpacFXD3fMXXw/exec';
+const sendLead=(d,m)=>new Promise(res=>{
+ let end=0,left=3;
+ const say=x=>{m.textContent=x},fin=x=>{if(end)return;end=1;clearTimeout(slow);clearTimeout(cap);x?(say(''),res(true)):spare()};
+ const spare=()=>{say('Отправляем через запасной сервер…');const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);
+  d.set('id',Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+  fetch(LEAD_URL2,{method:'POST',body:d,signal:a.signal}).then(r=>r.ok?r.text():'').then(x=>x.trim()==='ok').catch(()=>false).then(x=>{clearTimeout(t);say('');res(x)})};
+ const slow=setTimeout(()=>say('Сервер отвечает медленно, подождите ещё несколько секунд.'),4000),cap=setTimeout(()=>fin(0),12000);
+ const send=k=>{if(end)return;let next=0;const go=()=>{if(!next){next=1;if(k<2)send(k+1)}},t=setTimeout(go,6000);
+  fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{clearTimeout(t);fin(r.ok)}).catch(()=>{clearTimeout(t);if(!--left)return fin(0);setTimeout(go,700)})};
+ send(0)});
 $('#more').addEventListener('click',function(){$('#done').classList.remove('on');f.style.display='';$('#q-text').value='';var b=f.querySelector('.btn');b.disabled=false;b.textContent='Отправить вопрос';$('#q-text').focus()});
 })();
 </script>
