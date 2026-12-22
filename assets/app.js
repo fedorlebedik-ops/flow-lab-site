@@ -208,18 +208,19 @@ if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
  const ok=()=>{goal('efir_reg',{page:location.pathname});show()};
  if(!LEAD_URL)return ok();
  /* сервер не ответил: готовый текст в Telegram или письмо, ссылка на эфир и гайд сразу */
- const fail=()=>{clearTimeout(slow);goal('lead_fail',{page:location.pathname});
+ const fail=()=>{goal('lead_fail',{page:location.pathname});
   const past=Date.now()>EFIR_E,tx='Запись на эфир Flow Lab '+EFIR_DM+(past?' (жду следующий)':'')+'\nИмя: '+n+'\nКонтакт: '+cc+'\nПочта: '+em+(v('e-firm')?'\nБюро: '+v('e-firm'):'')+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q').slice(0,600):'');
   $('#eftg').href='https://t.me/F_Lebedik?text='+encodeURIComponent(tx);
   $('#efml').href='mailto:fedor@flow-lab.pro?subject='+encodeURIComponent('Запись на эфир '+EFIR_DM)+'&body='+encodeURIComponent(tx.replace(/\n/g,'\r\n'));
   if(past){$('#efcard').style.display='none';$('#efget').textContent='Гайд доступен уже сейчас.'}
   m.textContent='';ef.style.display='none';$('#efail').classList.add('on');$('#efail').scrollIntoView({block:'center'})};
  const slow=setTimeout(()=>{m.textContent='Сервер отвечает медленно, подождите ещё несколько секунд.'},4000);
- const send=(o,ms)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);return fetch(LEAD_URL,{method:'POST',body:d,signal:a.signal,...o}).finally(()=>clearTimeout(t))};
- const done=()=>{clearTimeout(slow);m.textContent='';ok()},t0=Date.now();
- /* сервер сначала пишет заявку в базу, потом до 10 с ждёт Telegram, поэтому 18 с; повтор только если сбой был быстрым */
- let no=0; /* отказ сервера (429, 400) не выдаём за успех */
- send({},18000).then(r=>{if(!r.ok){no=1;throw 0}done()}).catch(()=>{if(no||Date.now()-t0>6000)return fail();send({mode:'no-cors'},10000).then(done).catch(fail)});
+ /* связь с сервером бывает рваной (22.12: 2 соединения из 3 не проходили), поэтому до 3 попыток внахлёст, всего до 22 с; отказ сервера (429, 400) за успех не выдаём */
+ let end=0,left=3;const fin=f=>{if(end)return;end=1;clearTimeout(slow);clearTimeout(cap);m.textContent='';f()};
+ const cap=setTimeout(()=>fin(fail),22000);
+ const send=k=>{if(end)return;let next=0;const go=()=>{if(!next){next=1;if(k<2)send(k+1)}},t=setTimeout(go,6000);
+  fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{clearTimeout(t);left--;fin(r.ok?ok:fail)}).catch(()=>{clearTimeout(t);if(!--left)return fin(fail);setTimeout(go,700)})};
+ send(0);
 });
 
 /* page transition: smooth fade */
