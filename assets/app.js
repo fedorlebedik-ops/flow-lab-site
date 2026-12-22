@@ -1,5 +1,5 @@
 /* Эфир: единственное место с датой, build.py берёт её отсюда */
-const EFIR_AT='2026-12-25T11:00:00+03:00',EFIR_S=Date.parse(EFIR_AT),EFIR_E=EFIR_S+3600e3,EFIR_DM=EFIR_AT.slice(8,10)+'.'+EFIR_AT.slice(5,7);
+const EFIR_AT='2026-12-25T12:00:00+03:00',EFIR_S=Date.parse(EFIR_AT),EFIR_E=EFIR_S+3600e3,EFIR_DM=EFIR_AT.slice(8,10)+'.'+EFIR_AT.slice(5,7);
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cl=v=>Math.max(0,Math.min(1,v)),ease=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,sine=t=>-(Math.cos(Math.PI*t)-1)/2;
