@@ -142,8 +142,19 @@ const SRC=(()=>{try{
 const withSrc=x=>(x||'—')+(SRC?'\nИсточник: '+SRC:'');
 
 const LEAD_URL='https://crmotfedi.ru/api/lead';
-/* запасной приём (Google Apps Script, заявки/заявки_запас.gs): только запись на эфир и только если LEAD_URL не ответил */
+/* запасной приём (Google Apps Script, заявки/заявки_запас.gs), если LEAD_URL не ответил. Та же функция есть в efir_card.html */
 const LEAD_URL2='https://script.google.com/macros/s/AKfycbwmYWsav5yPu3EJd98hsAgd5kasC8EH_W8_aizCs3t78KtaJimI3KifpacFXD3fMXXw/exec';
+/* связь с reg.ru бывает рваной: до 3 попыток внахлёст за 12 с, потом Google; отказ (429, 400) за успех не выдаём */
+const sendLead=(d,m)=>new Promise(res=>{
+ let end=0,left=3;
+ const say=x=>{m.textContent=x},fin=x=>{if(end)return;end=1;clearTimeout(slow);clearTimeout(cap);x?(say(''),res(true)):spare()};
+ const spare=()=>{say('Отправляем через запасной сервер…');const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);
+  d.set('id',Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+  fetch(LEAD_URL2,{method:'POST',body:d,signal:a.signal}).then(r=>r.ok?r.text():'').then(x=>x.trim()==='ok').catch(()=>false).then(x=>{clearTimeout(t);say('');res(x)})};
+ const slow=setTimeout(()=>say('Сервер отвечает медленно, подождите ещё несколько секунд.'),4000),cap=setTimeout(()=>fin(0),12000);
+ const send=k=>{if(end)return;let next=0;const go=()=>{if(!next){next=1;if(k<2)send(k+1)}},t=setTimeout(go,6000);
+  fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{clearTimeout(t);fin(r.ok)}).catch(()=>{clearTimeout(t);if(!--left)return fin(0);setTimeout(go,700)})};
+ send(0)});
 const fm=$('#lead');
 if(fm)fm.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id).value.trim(),n=v('f-name'),c=v('f-contact'),m=$('#fmsg'),bt=fm.querySelector('.btn');
@@ -162,7 +173,7 @@ if(fm)fm.addEventListener('submit',e=>{e.preventDefault();
  if(!LEAD_URL)return fail();
  const d=new URLSearchParams({name:n,firm:v('f-firm'),contact:cc,msg:withSrc(v('f-msg')),page:location.pathname,website:v('f-web')});
  bt.disabled=true;bt.textContent='Отправляем…';
- fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;goal('lead_sent',{page:location.pathname});manual()}).catch(()=>{goal('lead_fail');fail()});
+ sendLead(d,m).then(x=>{if(x){goal('lead_sent',{page:location.pathname});manual()}else{goal('lead_fail',{page:location.pathname});fail()}});
 });
 
 /* PDF-справочник за контакт */
@@ -182,7 +193,7 @@ if(pf)pf.addEventListener('submit',e=>{e.preventDefault();
  bt.disabled=true;bt.textContent='Готовим…';
  const ok=()=>{goal('pdf_lead',{page:location.pathname});show()};
  if(!LEAD_URL)return ok();
- fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;ok()}).catch(()=>{goal('lead_fail');show()});
+ sendLead(d,m).then(x=>{if(x)ok();else{goal('lead_fail',{page:location.pathname});show()}});
 });
 
 /* Регистрация на эфир */
@@ -219,16 +230,7 @@ if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
   if(past){$('#efcard').style.display='none';$('#efget').textContent='Гайд доступен уже сейчас.'}
   ['#eftg','#efml'].forEach(i=>$(i).addEventListener('click',()=>goal('efir_manual',{page:location.pathname})));
   m.textContent='';ef.style.display='none';$('#efail').classList.add('on');$('#efail').scrollIntoView({block:'center'})};
- const slow=setTimeout(()=>{m.textContent='Сервер отвечает медленно, подождите ещё несколько секунд.'},4000);
- /* связь с сервером бывает рваной (22.12: 2 соединения из 3 не проходили), поэтому до 3 попыток внахлёст, всего до 22 с; отказ сервера (429, 400) за успех не выдаём */
- const spare=()=>{if(!LEAD_URL2)return fail();m.textContent='Записываем через запасной сервер…';const a=new AbortController(),t=setTimeout(()=>a.abort(),20000);
-  d.set('id',Date.now().toString(36)+Math.random().toString(36).slice(2,8));
-  fetch(LEAD_URL2,{method:'POST',body:d,signal:a.signal}).then(r=>r.ok?r.text():'').then(x=>{if(x.trim()!=='ok')throw 0;clearTimeout(t);m.textContent='';ok()}).catch(()=>{clearTimeout(t);fail()})};
- let end=0,left=3;const fin=f=>{if(end)return;end=1;clearTimeout(slow);clearTimeout(cap);m.textContent='';f()};
- const cap=setTimeout(()=>fin(spare),LEAD_URL2?12000:22000);
- const send=k=>{if(end)return;let next=0;const go=()=>{if(!next){next=1;if(k<2)send(k+1)}},t=setTimeout(go,6000);
-  fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{clearTimeout(t);left--;fin(r.ok?ok:spare)}).catch(()=>{clearTimeout(t);if(!--left)return fin(spare);setTimeout(go,700)})};
- send(0);
+ sendLead(d,m).then(x=>x?ok():fail());
 });
 
 /* page transition: smooth fade */
