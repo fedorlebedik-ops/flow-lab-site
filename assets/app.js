@@ -207,9 +207,19 @@ if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
  bt.disabled=true;bt.textContent='Записываем…';
  const ok=()=>{goal('efir_reg',{page:location.pathname});show()};
  if(!LEAD_URL)return ok();
- const fail=()=>{goal('lead_fail');m.innerHTML='Не получилось отправить. Напишите в <a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a>, запишем вручную.';bt.disabled=false;bt.textContent='Записаться на эфир'};
- const again=()=>fetch(LEAD_URL,{method:'POST',mode:'no-cors',body:d}).then(ok).catch(fail);
- fetch(LEAD_URL,{method:'POST',body:d}).then(r=>{if(!r.ok)throw 0;ok()}).catch(again);
+ /* сервер не ответил: готовый текст в Telegram или письмо, ссылка на эфир и гайд сразу */
+ const fail=()=>{clearTimeout(slow);goal('lead_fail',{page:location.pathname});
+  const past=Date.now()>EFIR_E,tx='Запись на эфир Flow Lab '+EFIR_DM+(past?' (жду следующий)':'')+'\nИмя: '+n+'\nКонтакт: '+cc+'\nПочта: '+em+(v('e-firm')?'\nБюро: '+v('e-firm'):'')+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q').slice(0,600):'');
+  $('#eftg').href='https://t.me/F_Lebedik?text='+encodeURIComponent(tx);
+  $('#efml').href='mailto:fedor@flow-lab.pro?subject='+encodeURIComponent('Запись на эфир '+EFIR_DM)+'&body='+encodeURIComponent(tx.replace(/\n/g,'\r\n'));
+  if(past){$('#efcard').style.display='none';$('#efget').textContent='Гайд доступен уже сейчас.'}
+  m.textContent='';ef.style.display='none';$('#efail').classList.add('on');$('#efail').scrollIntoView({block:'center'})};
+ const slow=setTimeout(()=>{m.textContent='Сервер отвечает медленно, подождите ещё несколько секунд.'},4000);
+ const send=(o,ms)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);return fetch(LEAD_URL,{method:'POST',body:d,signal:a.signal,...o}).finally(()=>clearTimeout(t))};
+ const done=()=>{clearTimeout(slow);m.textContent='';ok()},t0=Date.now();
+ /* сервер сначала пишет заявку в базу, потом до 10 с ждёт Telegram, поэтому 18 с; повтор только если сбой был быстрым */
+ let no=0; /* отказ сервера (429, 400) не выдаём за успех */
+ send({},18000).then(r=>{if(!r.ok){no=1;throw 0}done()}).catch(()=>{if(no||Date.now()-t0>6000)return fail();send({mode:'no-cors'},10000).then(done).catch(fail)});
 });
 
 /* page transition: smooth fade */
