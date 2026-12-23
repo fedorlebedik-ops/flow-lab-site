@@ -222,7 +222,7 @@ if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
  bt.disabled=true;bt.textContent='Записываем…';
  const ok=()=>{goal('efir_reg',{page:location.pathname});show()};
  if(!LEAD_URL)return ok();
- /* сервер не ответил: готовый текст в Telegram или письмо, ссылка на эфир и гайд сразу */
+ /* сервер не ответил: готовый текст в Telegram или письмо, ссылка на эфир сразу */
  const fail=()=>{goal('lead_fail',{page:location.pathname});
   const past=Date.now()>EFIR_E,tx='Запись на эфир Flow Lab '+EFIR_DM+(past?' (жду следующий)':'')+'\nИмя: '+n+'\nКонтакт: '+cc+'\nПочта: '+em+(v('e-firm')?'\nБюро: '+v('e-firm'):'')+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q').slice(0,600):'');
   $('#eftg').href='https://t.me/F_Lebedik?text='+encodeURIComponent(tx);
