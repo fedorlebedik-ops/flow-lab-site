@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Спасибо, что записались | Эфир Flow Lab 25 декабря</title>
-<meta name="description" content="Эфир Flow Lab 25 декабря, 12:00 по Москве: ссылка на подключение и форма для вашего вопроса.">
+<meta name="description" content="Эфир Flow Lab 25 декабря, 11:00 по Москве: ссылка на подключение и форма для вашего вопроса.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Flow Lab">
 <meta property="og:title" content="Спасибо, что записались на эфир Flow Lab">
-<meta property="og:description" content="25 декабря, 12:00 по Москве. Ссылка на эфир и форма для вашего вопроса внутри.">
-<meta property="og:url" content="https://flow-lab.pro/efir/25/"><meta property="og:image" content="https://flow-lab.pro/og_efir.jpg?v=202612240915"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://flow-lab.pro/og_efir.jpg?v=202612240915">
+<meta property="og:description" content="25 декабря, 11:00 по Москве. Ссылка на эфир и форма для вашего вопроса внутри.">
+<meta property="og:url" content="https://flow-lab.pro/efir/25/"><meta property="og:image" content="https://flow-lab.pro/og_efir.jpg?v=202612241724"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://flow-lab.pro/og_efir.jpg?v=202612241724">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg?v=202612211138" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612211138" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612211138">
 <link rel="preload" href="/assets/fonts/inter-tight-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -119,7 +119,7 @@ footer a:hover{color:var(--ink)}
   <div class="cut" aria-hidden="true"></div>
   <div class="when">
    <div><small>Дата</small><strong>25 декабря, пятница</strong></div>
-   <div><small>Начало</small><strong>12:00 МСК</strong></div>
+   <div><small>Начало</small><strong>11:00 МСК</strong></div>
    <div><small>Длительность</small><strong>20 мин + вопросы</strong></div>
   </div>
   <div class="go">
@@ -166,7 +166,7 @@ footer a:hover{color:var(--ink)}
    </form>
    <div class="done" id="done">
     <h3>Вопрос у меня</h3>
-    <p>Спасибо. Отвечу в эфире 25 декабря в 12:00. Если появится ещё вопрос, можно отправить снова.</p>
+    <p>Спасибо. Отвечу в эфире 25 декабря в 11:00. Если появится ещё вопрос, можно отправить снова.</p>
     <div class="row" style="margin-top:18px"><button class="btn ghost" id="more" type="button">Задать ещё вопрос</button></div>
    </div>
   </div>
@@ -174,7 +174,7 @@ footer a:hover{color:var(--ink)}
 
  <div class="sign">
   <img src="/assets/img/fedor_cut.webp" alt="" width="64" height="64" loading="lazy">
-  <div><b>Фёдор Лебедик</b>архитектор и BIM-менеджер, основатель Flow Lab<br><span id="bye">До встречи 25 декабря в 12:00.</span></div>
+  <div><b>Фёдор Лебедик</b>архитектор и BIM-менеджер, основатель Flow Lab<br><span id="bye">До встречи 25 декабря в 11:00.</span></div>
  </div>
 </div>
 <footer><a href="/efir/">Об эфире</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал Flow Lab</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Написать в Telegram</a><a href="/privacy/">Политика данных</a></footer>
@@ -183,14 +183,14 @@ footer a:hover{color:var(--ink)}
 (function(){
 var $=function(s){return document.querySelector(s)};
 var goal=function(g){try{ym(115046826,'reachGoal',g)}catch(e){}};
-var START=Date.parse('2026-12-25T12:00:00+03:00'),END=START+60*60*1000,URL_T='https://telemost.yandex.ru/j/02833854918572';
+var START=Date.parse('2026-12-25T11:00:00+03:00'),END=START+60*60*1000,URL_T='https://telemost.yandex.ru/j/02833854918572';
 
 /* имя из ссылки: /efir/25/?n=Ольга */
 var nm='';try{nm=(new URLSearchParams(location.search).get('n')||'').replace(/[<>]/g,'').trim().slice(0,40)}catch(e){}
 if(nm){var el=$('#nm');el.textContent=nm+',';el.hidden=false;$('#q-name').value=nm;$('#ty').textContent='спасибо'}
 /* завтра/сегодня по Москве */
-var msk=new Date(Date.now()+3*36e5).toISOString().slice(0,10);if(msk>='2026-12-25'){$('#day').textContent='Сегодня';$('#bye').textContent='До встречи в 12:00.'}
-else if(new Date(Date.now()+27*36e5).toISOString().slice(0,10)==='2026-12-25'){$('#day').textContent='Завтра';$('#bye').textContent='До встречи завтра в 12:00.'}
+var msk=new Date(Date.now()+3*36e5).toISOString().slice(0,10);if(msk>='2026-12-25'){$('#day').textContent='Сегодня';$('#bye').textContent='До встречи в 11:00.'}
+else if(new Date(Date.now()+27*36e5).toISOString().slice(0,10)==='2026-12-25'){$('#day').textContent='Завтра';$('#bye').textContent='До встречи завтра в 11:00.'}
 
 /* обратный отсчёт */
 var cd=$('#cd');
@@ -206,7 +206,7 @@ tick();setInterval(tick,30000);
 /* календарь: .ics */
 $('#cal').addEventListener('click',function(){
  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Flow Lab//efir//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
-  'UID:efir-2026-12-25@flow-lab.pro','DTSTAMP:20261221T120000Z','DTSTART:20261225T090000Z','DTEND:20261225T100000Z',
+  'UID:efir-2026-12-25@flow-lab.pro','DTSTAMP:20261221T120000Z','DTSTART:20261225T080000Z','DTEND:20261225T090000Z',
   'SUMMARY:Эфир Flow Lab: управлять проектом\\, не открывая Revit',
   'DESCRIPTION:Подключиться: '+URL_T+'\\nВопрос заранее: https://flow-lab.pro/efir/25/#ask',
   'LOCATION:'+URL_T,'URL:'+URL_T,
