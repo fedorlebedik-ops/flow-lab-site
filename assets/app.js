@@ -206,25 +206,24 @@ if(ef&&Date.now()>EFIR_E){ /* после эфира не обещаем прош
 }
 if(ef)ef.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>$('#'+id).value.trim(),n=v('e-name'),c=v('e-contact'),em=v('e-mail'),m=$('#emsg'),bt=ef.querySelector('.btn');
- if(!n){m.textContent='Напишите, как к вам обращаться.';$('#e-name').focus();return}
  const tg=c.replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i,'').replace(/^@/,'');
  const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c),isPh=!/[A-Za-z@]/.test(c)&&c.replace(/\D/g,'').length>=10,isTg=!isMail&&/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg);
  if(!isMail&&!isPh&&!isTg){m.textContent='Укажите телефон или Telegram, чтобы прислать ссылку.';$('#e-contact').classList.add('bad');$('#e-contact').focus();return}
  $('#e-contact').classList.remove('bad');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Укажите почту: пришлём ссылку и запись эфира.';$('#e-mail').classList.add('bad');$('#e-mail').focus();return}
+ if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Проверьте почту или оставьте поле пустым.';$('#efirreg .opt').open=true;$('#e-mail').classList.add('bad');$('#e-mail').focus();return}
  $('#e-mail').classList.remove('bad');
  if(!$('#e-ok').checked){m.textContent='Нужно согласие на обработку персональных данных.';return}
  m.textContent='';
  const cc=isMail?c:isPh?c:'Telegram @'+tg;
- const msg='ЭФИР '+EFIR_DM+(Date.now()>EFIR_E?' прошёл, ждёт следующий':': регистрация')+'\nПочта: '+em+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q'):'');
+ const msg='ЭФИР '+EFIR_DM+(Date.now()>EFIR_E?' прошёл, ждёт следующий':': регистрация')+(em?'\nПочта: '+em:'')+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q'):'');
  const show=()=>{ef.style.display='none';$('#edone').classList.add('on')};
- const d=new URLSearchParams({name:n,firm:v('e-firm'),contact:cc,msg:withSrc(msg),page:location.pathname,website:v('e-web')});
+ const d=new URLSearchParams({name:n||'Без имени',firm:v('e-firm'),contact:cc,msg:withSrc(msg),page:location.pathname,website:v('e-web')});
  bt.disabled=true;bt.textContent='Записываем…';
  const ok=()=>{goal('efir_reg',{page:location.pathname});show()};
  if(!LEAD_URL)return ok();
  /* сервер не ответил: готовый текст в Telegram или письмо, ссылка на эфир сразу */
  const fail=()=>{goal('lead_fail',{page:location.pathname});
-  const past=Date.now()>EFIR_E,tx='Запись на эфир Flow Lab '+EFIR_DM+(past?' (жду следующий)':'')+'\nИмя: '+n+'\nКонтакт: '+cc+'\nПочта: '+em+(v('e-firm')?'\nБюро: '+v('e-firm'):'')+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q').slice(0,600):'');
+  const past=Date.now()>EFIR_E,tx='Запись на эфир Flow Lab '+EFIR_DM+(past?' (жду следующий)':'')+(n?'\nИмя: '+n:'')+'\nКонтакт: '+cc+(em?'\nПочта: '+em:'')+(v('e-firm')?'\nБюро: '+v('e-firm'):'')+(v('e-role')?'\nРоль: '+v('e-role'):'')+(v('e-q')?'\nВопрос: '+v('e-q').slice(0,600):'');
   $('#eftg').href='https://t.me/F_Lebedik?text='+encodeURIComponent(tx);
   $('#efml').href='mailto:fedor@flow-lab.pro?subject='+encodeURIComponent('Запись на эфир '+EFIR_DM)+'&body='+encodeURIComponent(tx.replace(/\n/g,'\r\n'));
   if(past){$('#efcard').style.display='none';$('#efget').textContent='Гайд доступен уже сейчас.'}
@@ -275,7 +274,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})()
   document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));G('fx_show');
   const close=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),400)};
   d.querySelector('.x').addEventListener('click',close);d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setTimeout(close,100)))};
- let opened=0;document.querySelectorAll('details').forEach(dt=>dt.addEventListener('toggle',()=>{if(dt.open){opened++;G('faq_open',{q:dt.querySelector('summary').textContent});
+ let opened=0;document.querySelectorAll('details:not(.opt)').forEach(dt=>dt.addEventListener('toggle',()=>{if(dt.open){opened++;G('faq_open',{q:dt.querySelector('summary').textContent});
   const q=dt.querySelector('summary').textContent;if(opened>=2||/стоит|до договора/.test(q))setTimeout(card,1200)}}));
  /* просмотр скринов */
  const lb=(src,cap)=>{const w=document.createElement('div');w.className='lb';w.innerHTML='<img alt=""><p></p>';w.querySelector('img').src=src;w.querySelector('p').innerHTML=cap||'';
