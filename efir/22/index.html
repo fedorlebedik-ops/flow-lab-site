@@ -2,238 +2,31 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Спасибо, что записались | Эфир Flow Lab 22 декабря</title>
-<meta name="description" content="Эфир Flow Lab 22 декабря, 11:00 по Москве: ссылка на подключение и форма для вашего вопроса.">
-<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Эфир прошёл | Flow Lab</title>
+<meta name="description" content="Открытый эфир Flow Lab уже прошёл. Анонсы следующих эфиров выходят в Telegram-канале Flow Lab.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://flow-lab.pro/efir/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Flow Lab">
-<meta property="og:title" content="Спасибо, что записались на эфир Flow Lab">
-<meta property="og:description" content="22 декабря, 11:00 по Москве. Ссылка на эфир и форма для вашего вопроса внутри.">
-<meta property="og:url" content="https://flow-lab.pro/efir/22/"><meta property="og:image" content="https://flow-lab.pro/og_efir.jpg?v=202612211700"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://flow-lab.pro/og_efir.jpg?v=202612211700">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.svg?v=202612211138" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612211138" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612211138">
+<meta property="og:title" content="Эфир прошёл | Flow Lab"><meta property="og:description" content="Открытый эфир Flow Lab уже прошёл. Анонсы следующих эфиров выходят в Telegram-канале Flow Lab.">
+<meta property="og:url" content="https://flow-lab.pro/efir/"><meta property="og:image" content="https://flow-lab.pro/og.jpg?v=202612251059"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Flow Lab: стандарты, модели и проверка проекта в одной системе">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Эфир прошёл | Flow Lab"><meta name="twitter:description" content="Открытый эфир Flow Lab уже прошёл. Анонсы следующих эфиров выходят в Telegram-канале Flow Lab."><meta name="twitter:image" content="https://flow-lab.pro/og.jpg?v=202612251059">
+<meta name="theme-color" content="#000000"><meta name="google-site-verification" content="eM8rYRNhhMu1fTv7cyxk38v5O9ctf6pJuZKGes_9Ee4">
+<link rel="icon" href="/favicon.svg?v=202612251059" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=202612251059" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=202612251059">
 <link rel="preload" href="/assets/fonts/inter-tight-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/inter-tight-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/inter-tight-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:dark;--ink:#f2f2f0;--mute:#8d8d89;--line:rgba(255,255,255,.11);--ease:cubic-bezier(.23,1,.32,1)}
-*{box-sizing:border-box;margin:0;min-width:0}
-html{-webkit-tap-highlight-color:transparent;overflow-x:clip}
-body{background:#000;color:var(--ink);font:400 17px/1.55 'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.bg{position:fixed;inset:0;z-index:-1;background:#000}
-.bg:before{content:"";position:absolute;inset:0;background:url(/assets/img/bg_efir.jpg) 72% 50%/cover no-repeat;opacity:.55;filter:grayscale(1)}
-.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,rgba(0,0,0,.35) 0%,rgba(0,0,0,.82) 60%,#000 100%)}
-.wrap{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,72px) 20px 56px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-size:15px;color:var(--mute)}
-.top b{color:var(--ink);font-weight:500;letter-spacing:-.01em;font-size:17px}
-
-/* открытка-билет */
-.card{position:relative;border-radius:28px;background:rgba(14,14,14,.62);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 120px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);overflow:hidden}
-.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at 85% -10%,rgba(255,255,255,.10),transparent 60%)}
-.hero{padding:clamp(30px,6vw,56px) clamp(24px,6vw,56px) clamp(26px,5vw,44px)}
-.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-h1{margin-top:18px;font-weight:500;font-size:clamp(38px,7.4vw,68px);line-height:1.02;letter-spacing:-.035em}
-h1 .nm{display:block;color:var(--mute)}
-.hero p{margin-top:20px;max-width:520px;color:#c9c9c5;font-size:18px}
-.cut{position:relative;height:0;border-top:1px dashed rgba(255,255,255,.18);margin:0 26px}
-.cut:before,.cut:after{content:"";position:absolute;top:-17px;width:34px;height:34px;border-radius:50%;background:#000;border:1px solid var(--line)}
-.cut:before{left:-44px}.cut:after{right:-44px}
-.when{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
-.when div{background:rgba(10,10,10,.55);padding:22px clamp(18px,4vw,32px)}
-.when small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.when strong{display:block;margin-top:6px;font-weight:500;font-size:clamp(20px,3.4vw,26px);letter-spacing:-.02em;line-height:1.15}
-.go{padding:clamp(24px,5vw,40px) clamp(24px,6vw,56px) clamp(28px,5vw,44px)}
-.cd{font-size:15px;color:var(--mute);margin-bottom:18px;font-variant-numeric:tabular-nums}
-.cd b{color:var(--ink);font-weight:500}
-.cd .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f2f2f0;margin-right:8px;vertical-align:1px;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:var(--ink);color:#000;font:500 16px 'Inter Tight',sans-serif;border:0;cursor:pointer;transition:opacity .2s,transform .16s var(--ease);-webkit-user-select:none;user-select:none;touch-action:manipulation}
-.btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.22)}
-@media(hover:hover){.btn:hover{opacity:.86}}
-.btn svg{width:18px;height:18px;flex:none}
-.link{margin-top:14px;font-size:14px;color:var(--mute);word-break:break-all}
-.link a{border-bottom:1px solid rgba(255,255,255,.25)}
-@media(max-width:620px){.link .u{display:none}}
-
-/* программа */
-.sec{margin-top:clamp(44px,8vw,72px)}
-h2{font-weight:500;font-size:clamp(26px,4.4vw,36px);letter-spacing:-.025em;line-height:1.1}
-.plan{list-style:none;padding:0;margin-top:22px;border-top:1px solid var(--line)}
-.plan li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);color:#d6d6d2}
-.plan li span{color:var(--mute);font-variant-numeric:tabular-nums}
-
-/* вопрос */
-.ask{margin-top:22px}
-.ask p.sub{color:#c9c9c5;max-width:600px}
-form{margin-top:26px;display:grid;gap:16px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:grid;gap:8px;font-size:14px;color:var(--mute)}
-input[type=text],textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;color:var(--ink);font:400 17px/1.45 'Inter Tight',sans-serif;transition:border-color .2s}
-input[type=text]:focus,textarea:focus{border-color:rgba(255,255,255,.45);outline:0}
-textarea{min-height:150px;resize:vertical}
-.bad{border-color:#d9d9d4!important}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#c9c9c5;line-height:1.45;cursor:pointer}
-.chk input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#f2f2f0}
-.chk.sm{font-size:14px;color:var(--mute)}
-.chk a{color:var(--ink);border-bottom:1px solid rgba(255,255,255,.3)}
-#msg{min-height:1em;font-size:15px;color:#e8e8e4}
-#msg a{border-bottom:1px solid rgba(255,255,255,.4)}
-.done{display:none;margin-top:26px;padding:28px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.done.on{display:block;animation:in .5s var(--ease)}
-.done h3{font-weight:500;font-size:24px;letter-spacing:-.02em}
-.done p{margin-top:8px;color:#c9c9c5}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
-.sign{margin-top:clamp(44px,8vw,72px);display:flex;gap:16px;align-items:center;color:#c9c9c5}
-.sign img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#222;filter:grayscale(1)}
-.sign b{display:block;color:var(--ink);font-weight:500}
-footer{max-width:760px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
-footer a:hover{color:var(--ink)}
-.rv{animation:in .7s var(--ease) both}
-.rv2{animation-delay:.08s}.rv3{animation-delay:.16s}
-@media(max-width:620px){
- .when{grid-template-columns:1fr 1fr}.when div:first-child{grid-column:1/-1}
- .f2{grid-template-columns:1fr}
- .row .btn{width:100%;justify-content:center}
- .cut{margin:0 18px}.cut:before{left:-36px}.cut:after{right:-36px}
-}
-@media(prefers-reduced-motion:reduce){.rv,.done.on,.cd .live{animation:none}}
-</style>
-<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(115046826,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<link rel="stylesheet" href="/assets/style.css?v=202612251059">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://flow-lab.pro/#org","name":"Flow Lab","alternateName":["FlowLab","Флоу Лаб"],"url":"https://flow-lab.pro/","logo":"https://flow-lab.pro/icon-512.png","image":"https://flow-lab.pro/og.jpg","description":"Flow Lab внедряет в проектные бюро систему для Revit: база стандартов проекта, правки расходятся по всем моделям, проверка модели по требованиям заказчика перед выдачей, замечания из Pilot-BIM.","email":"fedor@flow-lab.pro","telephone":"+7 950 033-70-66","areaServed":"RU","founder":{"@id":"https://flow-lab.pro/pro-proekt/#fedor"},"sameAs":["https://t.me/Flow_lab_pro"],"knowsAbout":["Revit","BIM","автоматизация Revit","автоматизация BIM","BIM-стандарт","EIR","Pilot-BIM","проверка информационной модели"]},{"@type":"WebSite","@id":"https://flow-lab.pro/#website","name":"Flow Lab","url":"https://flow-lab.pro/","inLanguage":"ru","publisher":{"@id":"https://flow-lab.pro/#org"}},{"@type":"Person","@id":"https://flow-lab.pro/pro-proekt/#fedor","name":"Фёдор Лебедик","alternateName":["Федор Лебедик","Fedor Lebedik"],"jobTitle":"Основатель Flow Lab, архитектор и BIM-менеджер","worksFor":{"@id":"https://flow-lab.pro/#org"},"url":"https://flow-lab.pro/pro-proekt/","image":"https://flow-lab.pro/assets/img/fedor_cut.webp","sameAs":["https://t.me/F_Lebedik"],"knowsAbout":["Revit","BIM","автоматизация Revit","архитектурное проектирование"]}]}</script>
+<script>window.FL_YM=115046826;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(115046826,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/115046826" style="position:absolute;left:-9999px" alt=""></div></noscript>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<div class="wrap">
- <div class="top rv"><a href="/"><b>Flow Lab</b></a><span>открытый эфир</span></div>
-
- <article class="card rv rv2">
-  <div class="hero">
-   <div class="kick">Приглашение</div>
-   <h1><span class="nm" id="nm" hidden></span><span id="ty">Спасибо</span>, что записались</h1>
-   <p><span id="day">Завтра</span> в прямом эфире покажу, как выстроить систему автоматизации под ваш проект. Вживую в Revit, на рабочей модели, без слайдов про светлое будущее.</p>
-  </div>
-  <div class="cut" aria-hidden="true"></div>
-  <div class="when">
-   <div><small>Дата</small><strong>22 декабря, вторник</strong></div>
-   <div><small>Начало</small><strong>11:00 МСК</strong></div>
-   <div><small>Длительность</small><strong>30 мин + вопросы</strong></div>
-  </div>
-  <div class="go">
-   <p class="cd" id="cd">&nbsp;</p>
-   <div class="row">
-    <a class="btn" id="join" href="https://telemost.yandex.ru/j/02833854918572" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg>Подключиться к эфиру</a>
-    <button class="btn ghost" id="cal" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Добавить в календарь</button>
-   </div>
-   <p class="link">Яндекс Телемост, браузер или приложение<span class="u">: <a href="https://telemost.yandex.ru/j/02833854918572" target="_blank" rel="noopener">telemost.yandex.ru/j/02833854918572</a></span></p>
-  </div>
- </article>
-
- <section class="sec rv rv3">
-  <h2>О чём поговорим</h2>
-  <ul class="plan">
-   <li><span>01</span>С чего начинается система под конкретный проект</li>
-   <li><span>02</span>Как одна база стандартов ведёт все модели</li>
-   <li><span>03</span>Как модель проверяет себя раньше заказчика</li>
-   <li><span>04</span>Что меняется для бюро в 2027-м</li>
-  </ul>
- </section>
-
- <section class="sec" id="ask">
-  <h2>Задайте вопрос заранее</h2>
-  <div class="ask">
-   <p class="sub">Напишите его здесь, и я подготовлю развёрнутый ответ. Если опишете свою ситуацию, возможно, разберём именно ваш кейс прямо в эфире.</p>
-   <form id="qf" novalidate>
-    <label for="q-text">Ваш вопрос или ситуация в проекте
-     <textarea id="q-text" maxlength="2000" placeholder="Например: у нас 4 корпуса в разных моделях, заказчик каждый раз возвращает замечания по параметрам. С чего начать?"></textarea></label>
-    <div class="f2">
-     <label for="q-name">Имя<input id="q-name" type="text" autocomplete="name" maxlength="120"></label>
-     <label for="q-contact">Telegram, почта или телефон<input id="q-contact" type="text" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="чтобы ответить, если не успеем"></label>
-    </div>
-    <label class="chk" for="q-case"><input type="checkbox" id="q-case" checked> <span>Можно разобрать мой случай в эфире (без названия бюро и объекта)</span></label>
-    <label class="chk sm" for="q-ok"><input type="checkbox" id="q-ok"> <span>Согласен на обработку персональных данных по <a href="/privacy/">политике</a></span></label>
-    <input id="q-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-    <div class="row"><button class="btn" type="submit">Отправить вопрос</button></div>
-    <p id="msg" role="status"></p>
-   </form>
-   <div class="done" id="done">
-    <h3>Вопрос у меня</h3>
-    <p>Спасибо. Отвечу в эфире 22 декабря в 11:00. Если появится ещё вопрос, можно отправить снова.</p>
-    <div class="row" style="margin-top:18px"><button class="btn ghost" id="more" type="button">Задать ещё вопрос</button></div>
-   </div>
-  </div>
- </section>
-
- <div class="sign">
-  <img src="/assets/img/fedor_cut.webp" alt="" width="64" height="64" loading="lazy">
-  <div><b>Фёдор Лебедик</b>архитектор и BIM-менеджер, основатель Flow Lab<br><span id="bye">До встречи завтра в 11:00.</span></div>
- </div>
-</div>
-<footer><a href="/efir/">Об эфире</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал Flow Lab</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Написать в Telegram</a><a href="/privacy/">Политика данных</a></footer>
-
-<script>
-(function(){
-var $=function(s){return document.querySelector(s)};
-var goal=function(g){try{ym(115046826,'reachGoal',g)}catch(e){}};
-var START=Date.parse('2026-12-22T11:00:00+03:00'),END=START+60*60*1000,URL_T='https://telemost.yandex.ru/j/02833854918572';
-
-/* имя из ссылки: /efir/22/?n=Ольга */
-var nm='';try{nm=(new URLSearchParams(location.search).get('n')||'').replace(/[<>]/g,'').trim().slice(0,40)}catch(e){}
-if(nm){var el=$('#nm');el.textContent=nm+',';el.hidden=false;$('#q-name').value=nm;$('#ty').textContent='спасибо'}
-/* завтра/сегодня по Москве */
-var msk=new Date(Date.now()+3*36e5).toISOString().slice(0,10);if(msk>='2026-12-22'){$('#day').textContent='Сегодня';$('#bye').textContent='До встречи в 11:00.'}
-
-/* обратный отсчёт */
-var cd=$('#cd');
-function plural(n,a,b,c){n=Math.abs(n)%100;var m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m==1?a:c}
-function tick(){var now=Date.now(),d=START-now;
- if(now>=END){cd.innerHTML='Эфир прошёл. Запись будет в <a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener" style="border-bottom:1px solid rgba(255,255,255,.3)">канале Flow Lab</a>.';return}
- if(d<=0){cd.innerHTML='<span class="live"></span><b>Эфир идёт.</b> Подключайтесь';return}
- var h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),dd=Math.floor(h/24);
- var t=dd>=2?dd+' '+plural(dd,'день','дня','дней'):h>0?h+' '+plural(h,'час','часа','часов')+' '+m+' мин':m+' мин';
- cd.innerHTML='До начала: <b>'+t+'</b>'}
-tick();setInterval(tick,30000);
-
-/* календарь: .ics */
-$('#cal').addEventListener('click',function(){
- var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Flow Lab//efir//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
-  'UID:efir-20261222@flow-lab.pro','DTSTAMP:20261221T120000Z','DTSTART:20261222T080000Z','DTEND:20261222T090000Z',
-  'SUMMARY:Эфир Flow Lab: система автоматизации под ваш проект',
-  'DESCRIPTION:Подключиться: '+URL_T+'\\nВопрос заранее: https://flow-lab.pro/efir/22/#ask',
-  'LOCATION:'+URL_T,'URL:'+URL_T,
-  'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Эфир Flow Lab через 15 минут','END:VALARM',
-  'END:VEVENT','END:VCALENDAR'].join('\r\n');
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='efir-flowlab-22-12.ics';
- document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);goal('efir_cal')});
-$('#join').addEventListener('click',function(){goal('efir_join')});
-
-/* вопрос → тот же бот заявок */
-var LEAD_URL='https://crmotfedi.ru/api/lead',f=$('#qf'),msg=$('#msg');
-f.addEventListener('submit',function(e){e.preventDefault();
- var v=function(id){return $('#'+id).value.trim()},q=v('q-text'),n=v('q-name')||nm,c=v('q-contact'),bt=f.querySelector('.btn');
- if(!q){msg.textContent='Напишите вопрос, хотя бы одной строкой.';$('#q-text').classList.add('bad');$('#q-text').focus();return}
- $('#q-text').classList.remove('bad');
- if(!n){msg.textContent='Подпишитесь, чтобы я знал, к кому обращаться.';$('#q-name').focus();return}
- var tg=c.replace(/^(https?:\/\/)?(t\.me\/|telegram\.me\/)/i,'').replace(/^@/,'');
- var isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c),isPh=!/[A-Za-z@]/.test(c)&&c.replace(/\D/g,'').length>=10,isTg=!isMail&&/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg);
- if(!isMail&&!isPh&&!isTg){msg.textContent='Оставьте Telegram, почту или телефон: отвечу лично, если не успеем в эфире.';$('#q-contact').classList.add('bad');$('#q-contact').focus();return}
- $('#q-contact').classList.remove('bad');
- if(!$('#q-ok').checked){msg.textContent='Нужно согласие на обработку персональных данных.';return}
- msg.textContent='';
- var cc=isMail?c:isPh?c:'Telegram @'+tg;
- var body='ЭФИР 22.12: вопрос\nВопрос: '+q+'\nРазобрать в эфире: '+($('#q-case').checked?'да':'нет');
- var d=new URLSearchParams({name:n,firm:'',contact:cc,msg:body,page:location.pathname,website:v('q-web')});
- bt.disabled=true;bt.textContent='Отправляем…';
- var ok=function(){goal('efir_question');f.style.display='none';$('#done').classList.add('on')};
- var fail=function(){msg.innerHTML='Не получилось отправить. Напишите вопрос в <a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a>, отвечу там же.';bt.disabled=false;bt.textContent='Отправить вопрос'};
- var again=function(){return fetch(LEAD_URL,{method:'POST',mode:'no-cors',body:d}).then(ok).catch(fail)};
- fetch(LEAD_URL,{method:'POST',body:d}).then(function(r){if(!r.ok)throw 0;ok()}).catch(again);
-});
-$('#more').addEventListener('click',function(){$('#done').classList.remove('on');f.style.display='';$('#q-text').value='';var b=f.querySelector('.btn');b.disabled=false;b.textContent='Отправить вопрос';$('#q-text').focus()});
-})();
-</script>
+<nav class="nav" id="nav"><a class="logo" href="/">Flow Lab</a><a class="hide" href="/kak-rabotaem/">Как <i>это </i>работает</a><a class="hide" href="/pro-proekt/">О проекте</a><a class="in" href="https://pult.flow-lab.pro/">Войти</a></nav>
+<header class="ph">
+ <h1>Эфир прошёл</h1>
+ <p class="lead">Спасибо всем, кто был с нами. О следующем эфире напишем в Telegram-канале Flow Lab.</p>
+ <p style="margin-top:32px"><a class="btn" href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Открыть канал</a> <a class="btn ghost" href="/kak-rabotaem/">Как работает система</a></p>
+</header>
+<footer><span>Flow Lab, 2026</span><span class="fl"><a href="mailto:fedor@flow-lab.pro">fedor@flow-lab.pro</a><a href="https://t.me/F_Lebedik" target="_blank" rel="noopener">Telegram</a><a href="https://t.me/Flow_lab_pro" target="_blank" rel="noopener">Канал</a><a href="/avtomatizaciya-revit/">Автоматизация Revit</a><a href="/trebovaniya-k-modeli/">Требования к модели</a><a href="/privacy/">Политика данных</a></span></footer>
+<canvas id="veil"></canvas>
+<script src="/assets/app.js?v=202612251059"></script>
 </body>
 </html>
